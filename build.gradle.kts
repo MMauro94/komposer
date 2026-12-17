@@ -1,0 +1,56 @@
+import jdk.javadoc.internal.Versions
+import kotlin.io.path.div
+
+plugins {
+    // Kotlin stuff
+    alias(libs.plugins.kotlin.jvm)
+    alias(libs.plugins.ksp)
+
+    // Code quality
+    alias(libs.plugins.detekt)
+    alias(libs.plugins.ktlint)
+
+    // Versioning, documentation
+    alias(libs.plugins.gitver)
+    alias(libs.plugins.dokka)
+    alias(libs.plugins.dokka.versioning.gitver)
+}
+
+group = "dev.mmauro"
+version = gitver.currentVersion.get()
+
+repositories {
+    mavenCentral()
+    google()
+}
+
+kotlin {
+    jvmToolchain(21)
+}
+
+ktlint {
+    version.set("2.0.0")
+}
+
+dependencies {
+    // Serialization
+    implementation(libs.kotlinx.serialization.core)
+    implementation(libs.kotlinx.serialization.json)
+
+    // Other Kotlinx libs
+    implementation(libs.kotlinx.datetime)
+    dokkaHtmlPlugin(libs.dokka.versioning)
+
+    // AutoDSL
+    implementation(libs.autodsl.annotations)
+    ksp(libs.autodsl.processor)
+
+    testImplementation(libs.kotest.assertions)
+    testImplementation(libs.kotest.framework)
+    testImplementation(libs.kotest.property)
+}
+
+detekt {
+    config.setFrom(rootDir.toPath() / "detekt.yml")
+    buildUponDefaultConfig = true
+}
