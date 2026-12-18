@@ -8,30 +8,29 @@ import io.kotest.property.arbitrary.arbitrary
 import io.kotest.property.arbitrary.boolean
 import io.kotest.property.arbitrary.element
 import io.kotest.property.arbitrary.list
-import io.kotest.property.arbitrary.map
 import io.kotest.property.arbitrary.orNull
 import io.kotest.property.arbitrary.pattern
-import io.kotest.property.arbitrary.string
 
-fun Arb.Companion.networks() = Arb.map(Arb.networkKey(), Arb.network(), maxSize = 10)
+fun Arb.Companion.networks() = Arb.list(Arb.network(), range = 0..10)
 
 private fun Arb.Companion.network() = arbitrary {
     Network(
-        name = Arb.dockerNetworkName().bind(),
-        driver = Arb.dockerNetworkDriver().orNull().bind(),
+        key = Arb.key().bind(),
+        name = Arb.name().bind(),
+        driver = Arb.driver().orNull().bind(),
         driverOpts = Arb.driverOpts().orNull().bind(),
         external = Arb.boolean().orNull().bind(),
         attachable = Arb.boolean().orNull().bind(),
         enableIpv6 = Arb.boolean().orNull().bind(),
-        ipam = Arb.networkIpam().orNull().bind(),
+        ipam = Arb.ipam().orNull().bind(),
         internal = Arb.boolean().orNull().bind(),
         labels = Arb.labels().orNull().bind(),
     )
 }
 
-private fun Arb.Companion.networkIpam() = arbitrary {
+private fun Arb.Companion.ipam() = arbitrary {
     Network.Ipam(
-        driver = Arb.dockerNetworkDriver().orNull().bind(),
+        driver = Arb.driver().orNull().bind(),
         config = Arb.list(Arb.networkIpamConfig(), range = 0..5).bind(),
     )
 }
@@ -58,9 +57,9 @@ private fun Arb.Companion.networkIpamConfig() = arbitrary {
     )
 }
 
-private fun Arb.Companion.dockerNetworkName() = Arb.pattern("[a-zA-Z0-9][a-zA-Z0-9_.-]*")
+private fun Arb.Companion.name() = Arb.pattern("[a-zA-Z0-9][a-zA-Z0-9_.-]*")
 
-private fun Arb.Companion.dockerNetworkDriver() = Arb.element(
+private fun Arb.Companion.driver() = Arb.element(
     "bridge",
     "host",
     "none",
@@ -69,4 +68,4 @@ private fun Arb.Companion.dockerNetworkDriver() = Arb.element(
     "ipvlan",
 )
 
-private fun Arb.Companion.networkKey() = Arb.pattern("[a-zA-Z0-9][a-zA-Z0-9_.-]*")
+private fun Arb.Companion.key() = Arb.pattern("[a-zA-Z0-9][a-zA-Z0-9_.-]*")

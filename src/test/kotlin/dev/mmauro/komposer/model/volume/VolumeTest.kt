@@ -4,36 +4,32 @@ import dev.mmauro.komposer.driverOpts
 import dev.mmauro.komposer.model.dockerComposeEscapedString
 import dev.mmauro.komposer.model.labels
 import io.kotest.property.Arb
-import io.kotest.property.arbitrary.bind
+import io.kotest.property.arbitrary.arbitrary
 import io.kotest.property.arbitrary.boolean
 import io.kotest.property.arbitrary.flatMap
-import io.kotest.property.arbitrary.map
+import io.kotest.property.arbitrary.list
 import io.kotest.property.arbitrary.orNull
 import io.kotest.property.arbitrary.pattern
 
-fun Arb.Companion.volumes() = Arb.map(Arb.key(), Arb.volume(), maxSize = 10)
+fun Arb.Companion.volumes() = Arb.list(Arb.volume(), range = 0..10)
 
 private fun Arb.Companion.volume() = Arb.boolean().flatMap { external ->
-    if (external) {
-        Arb.name().orNull().map { name ->
+    arbitrary {
+        val key = Arb.key().bind()
+        if (external) {
             Volume(
+                key = key,
                 external = true,
-                name = name,
+                name = Arb.name().orNull().bind(),
             )
-        }
-    } else {
-        Arb.bind(
-            Arb.dockerComposeEscapedString().orNull(),
-            Arb.driverOpts().orNull(),
-            Arb.labels().orNull(),
-            Arb.name().orNull(),
-        ) { driver, driverOpts, labels, name ->
+        } else {
             Volume(
-                driver = driver,
-                driverOpts = driverOpts,
+                key = key,
+                driver = Arb.dockerComposeEscapedString().orNull().bind(),
+                driverOpts = Arb.driverOpts().orNull().bind(),
                 external = false,
-                labels = labels,
-                name = name,
+                labels = Arb.labels().orNull().bind(),
+                name = Arb.name().orNull().bind(),
             )
         }
     }

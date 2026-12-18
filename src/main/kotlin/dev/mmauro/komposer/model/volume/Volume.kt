@@ -2,20 +2,24 @@ package dev.mmauro.komposer.model.volume
 
 import com.faendir.kotlin.autodsl.AutoDsl
 import dev.mmauro.komposer.DockerComposeDsl
+import dev.mmauro.komposer.model.Keyed
 import kotlinx.serialization.Serializable
 
 @Serializable
 @AutoDsl(DockerComposeDsl::class)
 data class Volume(
+    override val key: String,
     val driver: String? = null,
     val driverOpts: Map<String, String>? = null,
     val external: Boolean? = null,
     val labels: Map<String, String>? = null,
     val name: String? = null,
-) {
+) : Keyed {
     init {
         require(external != true || (driver == null && driverOpts.isNullOrEmpty() && labels.isNullOrEmpty())) {
             "External volumes cannot specify driver, driver_opts, or labels"
         }
     }
+
+    internal object ListKeyedSerializer : Keyed.Serializer<Volume>(serializer())
 }
