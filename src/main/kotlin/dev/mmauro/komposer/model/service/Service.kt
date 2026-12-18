@@ -10,6 +10,7 @@ data class Service(
     val build: Build? = null,
     val image: ImageReference? = null,
     val containerName: String? = null,
+    val restart: RestartPolicy? = null,
 )
 
 var ServiceBuilder.imageName: String

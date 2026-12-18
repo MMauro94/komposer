@@ -20,6 +20,7 @@ private fun Arb.Companion.service() = arbitrary {
             Arb.imageReference().bind()
         },
         containerName = Arb.containerName().orNull(0.3).bind(),
+        restart = Arb.restartPolicy().orNull().bind(),
     )
 }
 
