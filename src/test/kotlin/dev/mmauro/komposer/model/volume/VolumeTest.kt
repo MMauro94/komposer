@@ -1,5 +1,6 @@
 package dev.mmauro.komposer.model.volume
 
+import dev.mmauro.komposer.driverOpts
 import dev.mmauro.komposer.model.dockerComposeEscapedString
 import dev.mmauro.komposer.model.labels
 import io.kotest.property.Arb
@@ -41,9 +42,3 @@ private fun Arb.Companion.volume() = Arb.boolean().flatMap { external ->
 private fun Arb.Companion.key() = Arb.pattern("[a-zA-Z0-9._-]+")
 
 private fun Arb.Companion.name() = Arb.pattern("[a-zA-Z0-9][a-zA-Z0-9._-]*")
-
-private fun Arb.Companion.driverOpts() = Arb.map(
-    Arb.dockerComposeEscapedString(minLength = 1),
-    Arb.dockerComposeEscapedString(),
-    maxSize = 100,
-)

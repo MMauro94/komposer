@@ -1,6 +1,7 @@
 package dev.mmauro.komposer
 
 import com.faendir.kotlin.autodsl.AutoDsl
+import dev.mmauro.komposer.model.network.Network
 import dev.mmauro.komposer.model.service.Service
 import dev.mmauro.komposer.model.service.ServiceBuilder
 import dev.mmauro.komposer.model.service.service
@@ -25,6 +26,7 @@ data class DockerCompose(
     val name: String? = null,
     val services: Map<String, Service>,
     val volumes: Map<String, Volume>? = null,
+    val networks: Map<String, Network>? = null,
 ) {
 
     fun serialize(): String {

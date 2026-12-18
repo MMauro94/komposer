@@ -1,0 +1,45 @@
+package dev.mmauro.komposer.model.network
+
+import at.asitplus.cidre.IpAddress
+import at.asitplus.cidre.IpNetwork
+import com.faendir.kotlin.autodsl.AutoDsl
+import dev.mmauro.komposer.DockerComposeDsl
+import dev.mmauro.komposer.serializers.IpAddressSerializer
+import dev.mmauro.komposer.serializers.IpNetworkSerializer
+import kotlinx.serialization.Serializable
+
+@AutoDsl(DockerComposeDsl::class)
+@Serializable
+data class Network(
+    val name: String,
+    val driver: String? = null,
+    val driverOpts: Map<String, String>? = null,
+    val external: Boolean? = null,
+    val attachable: Boolean? = null,
+    val enableIpv6: Boolean? = null,
+    val ipam: Ipam? = null,
+    val internal: Boolean? = null,
+    val labels: Map<String, String>? = null,
+) {
+
+    @AutoDsl(DockerComposeDsl::class)
+    @Serializable
+    data class Ipam(
+        val driver: String? = null,
+        val config: List<Config> = emptyList(),
+    ) {
+
+        @AutoDsl(DockerComposeDsl::class)
+        @Serializable
+        data class Config(
+            @Serializable(with = IpNetworkSerializer::class)
+            val subnet: IpNetwork<*, *>? = null,
+
+            @Serializable(with = IpNetworkSerializer::class)
+            val ipRange: IpNetwork<*, *>? = null,
+
+            @Serializable(with = IpAddressSerializer::class)
+            val gateway: IpAddress<*, *>? = null,
+        )
+    }
+}

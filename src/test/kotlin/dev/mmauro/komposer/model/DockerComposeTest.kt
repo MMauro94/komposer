@@ -1,13 +1,14 @@
 package dev.mmauro.komposer.model
 
 import dev.mmauro.komposer.DockerCompose
+import dev.mmauro.komposer.model.network.networks
 import dev.mmauro.komposer.model.service.services
 import dev.mmauro.komposer.model.volume.volumes
 import dev.mmauro.komposer.validate
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.engine.concurrency.TestExecutionMode
 import io.kotest.property.Arb
-import io.kotest.property.arbitrary.bind
+import io.kotest.property.arbitrary.arbitrary
 import io.kotest.property.arbitrary.orNull
 import io.kotest.property.arbitrary.pattern
 import io.kotest.property.checkAll
@@ -26,15 +27,12 @@ class DockerComposeTest : FunSpec(
     },
 )
 
-private fun Arb.Companion.dockerCompose() = Arb.bind(
-    Arb.dockerProjectName().orNull(),
-    Arb.services(),
-    Arb.volumes(),
-) { name, services, volumes ->
+private fun Arb.Companion.dockerCompose() = arbitrary {
     DockerCompose(
-        name = name,
-        services = services,
-        volumes = volumes,
+        name = Arb.dockerProjectName().bind(),
+        services = Arb.services().bind(),
+        volumes = Arb.volumes().orNull().bind(),
+        networks = Arb.networks().orNull().bind(),
     )
 }
 
