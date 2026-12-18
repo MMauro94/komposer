@@ -1,0 +1,26 @@
+package dev.mmauro.komposer.model.service
+
+import com.faendir.kotlin.autodsl.AutoDsl
+import dev.mmauro.komposer.DockerComposeDsl
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
+
+@Serializable
+@AutoDsl(DockerComposeDsl::class)
+data class DependsOn(
+    val condition: Condition,
+    val restart: Boolean? = null,
+    val required: Boolean? = null,
+) {
+    @Serializable
+    enum class Condition {
+        @SerialName("service_started")
+        STARTED,
+
+        @SerialName("service_healthy")
+        HEALTHY,
+
+        @SerialName("service_completed_successfully")
+        COMPLETED_SUCCESSFULLY,
+    }
+}

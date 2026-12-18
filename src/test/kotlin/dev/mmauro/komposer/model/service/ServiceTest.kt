@@ -1,0 +1,49 @@
+package dev.mmauro.komposer.model.service
+
+import dev.mmauro.komposer.model.ComposeArbsContext
+import io.kotest.property.Arb
+import io.kotest.property.arbitrary.arbitrary
+import io.kotest.property.arbitrary.boolean
+import io.kotest.property.arbitrary.constant
+import io.kotest.property.arbitrary.element
+import io.kotest.property.arbitrary.map
+import io.kotest.property.arbitrary.orNull
+import io.kotest.property.arbitrary.pattern
+
+context(context: ComposeArbsContext)
+fun Arb.Companion.services() = arbitrary {
+    context.serviceKeys.map { key -> service(key).bind() }
+}
+
+context(context: ComposeArbsContext)
+private fun Arb.Companion.service(key: String) = arbitrary {
+    val hasBuild = Arb.boolean().bind()
+
+    Service(
+        key = key,
+        build = if (hasBuild) Arb.build().bind() else null,
+        image = if (hasBuild) {
+            Arb.imageReference().orNull(0.5).bind()
+        } else {
+            Arb.imageReference().bind()
+        },
+        containerName = Arb.containerName().orNull(0.3).bind(),
+        restart = Arb.restartPolicy().orNull().bind(),
+        dependsOn = Arb.dependsOnMap(context.servicesBefore(key)).bind(),
+    )
+}
+
+private fun Arb.Companion.dependsOnMap(availableServices: List<String>): Arb<Map<String, DependsOn>?> =
+    if (availableServices.isEmpty()) {
+        Arb.constant(null)
+    } else {
+        Arb.map(
+            Arb.element(availableServices),
+            Arb.dependsOn(),
+            maxSize = minOf(10, availableServices.size),
+        ).orNull()
+    }
+
+private fun Arb.Companion.containerName() = Arb.pattern("[a-zA-Z0-9][a-zA-Z0-9_.-]{1,62}")
+
+fun Arb.Companion.serviceKey() = Arb.pattern("[a-zA-Z0-9][a-zA-Z0-9_.-]*")

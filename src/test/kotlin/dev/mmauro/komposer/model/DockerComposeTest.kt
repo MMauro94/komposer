@@ -28,12 +28,15 @@ class DockerComposeTest : FunSpec(
 )
 
 private fun Arb.Companion.dockerCompose() = arbitrary {
-    DockerCompose(
-        name = Arb.dockerProjectName().bind(),
-        services = Arb.services().bind(),
-        volumes = Arb.volumes().orNull().bind(),
-        networks = Arb.networks().orNull().bind(),
-    )
+    val context = Arb.composeArbsContext().bind()
+    context(context) {
+        DockerCompose(
+            name = Arb.dockerProjectName().bind(),
+            services = Arb.services().bind(),
+            volumes = Arb.volumes().orNull().bind(),
+            networks = Arb.networks().orNull().bind(),
+        )
+    }
 }
 
 private fun Arb.Companion.dockerProjectName() = Arb.pattern("[a-z0-9][a-z0-9_-]*")

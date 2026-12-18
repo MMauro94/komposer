@@ -1,21 +1,23 @@
 package dev.mmauro.komposer.model.volume
 
 import dev.mmauro.komposer.driverOpts
+import dev.mmauro.komposer.model.ComposeArbsContext
 import dev.mmauro.komposer.model.dockerComposeEscapedString
 import dev.mmauro.komposer.model.labels
 import io.kotest.property.Arb
 import io.kotest.property.arbitrary.arbitrary
 import io.kotest.property.arbitrary.boolean
 import io.kotest.property.arbitrary.flatMap
-import io.kotest.property.arbitrary.list
 import io.kotest.property.arbitrary.orNull
 import io.kotest.property.arbitrary.pattern
 
-fun Arb.Companion.volumes() = Arb.list(Arb.volume(), range = 0..10)
+context(context: ComposeArbsContext)
+fun Arb.Companion.volumes() = arbitrary {
+    context.volumeKeys.map { key -> volume(key).bind() }
+}
 
-private fun Arb.Companion.volume() = Arb.boolean().flatMap { external ->
+private fun Arb.Companion.volume(key: String) = Arb.boolean().flatMap { external ->
     arbitrary {
-        val key = Arb.key().bind()
         if (external) {
             Volume(
                 key = key,
@@ -35,6 +37,6 @@ private fun Arb.Companion.volume() = Arb.boolean().flatMap { external ->
     }
 }
 
-private fun Arb.Companion.key() = Arb.pattern("[a-zA-Z0-9._-]+")
+fun Arb.Companion.volumeKey() = Arb.pattern("[a-zA-Z0-9._-]+")
 
 private fun Arb.Companion.name() = Arb.pattern("[a-zA-Z0-9][a-zA-Z0-9._-]*")

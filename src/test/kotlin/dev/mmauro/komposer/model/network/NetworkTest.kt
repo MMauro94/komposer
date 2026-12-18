@@ -2,7 +2,9 @@ package dev.mmauro.komposer.model.network
 
 import at.asitplus.cidre.IpNetwork
 import dev.mmauro.komposer.driverOpts
+import dev.mmauro.komposer.model.ComposeArbsContext
 import dev.mmauro.komposer.model.labels
+import dev.mmauro.komposer.model.volume.volume
 import io.kotest.property.Arb
 import io.kotest.property.arbitrary.arbitrary
 import io.kotest.property.arbitrary.boolean
@@ -11,11 +13,14 @@ import io.kotest.property.arbitrary.list
 import io.kotest.property.arbitrary.orNull
 import io.kotest.property.arbitrary.pattern
 
-fun Arb.Companion.networks() = Arb.list(Arb.network(), range = 0..10)
+context(context: ComposeArbsContext)
+fun Arb.Companion.networks() = arbitrary {
+    context.networkKeys.map { key -> network(key).bind() }
+}
 
-private fun Arb.Companion.network() = arbitrary {
+private fun Arb.Companion.network(key: String) = arbitrary {
     Network(
-        key = Arb.key().bind(),
+        key = key,
         name = Arb.name().bind(),
         driver = Arb.driver().orNull().bind(),
         driverOpts = Arb.driverOpts().orNull().bind(),
@@ -68,4 +73,4 @@ private fun Arb.Companion.driver() = Arb.element(
     "ipvlan",
 )
 
-private fun Arb.Companion.key() = Arb.pattern("[a-zA-Z0-9][a-zA-Z0-9_.-]*")
+fun Arb.Companion.networkKey() = Arb.pattern("[a-zA-Z0-9][a-zA-Z0-9_.-]*")
