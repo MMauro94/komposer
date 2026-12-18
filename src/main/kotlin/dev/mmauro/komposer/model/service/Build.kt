@@ -1,0 +1,15 @@
+package dev.mmauro.komposer.model.service
+
+import com.faendir.kotlin.autodsl.AutoDsl
+import dev.mmauro.komposer.DockerComposeDsl
+import dev.mmauro.komposer.serializers.PathSerializer
+import kotlinx.serialization.Serializable
+import java.nio.file.Path
+
+@AutoDsl(DockerComposeDsl::class)
+@Serializable
+data class Build(
+    @Serializable(with = PathSerializer::class)
+    val context: Path? = null,
+    val tags: List<String>? = null,
+)

@@ -1,5 +1,6 @@
 [versions]
 autodsl = "3.3.0"
+cidre = "0.4.0"
 detekt = "2.0.0-alpha.7"
 dokka = "2.3.1"
 gitver = "0.3.0"
@@ -14,10 +15,12 @@ ktlint-plugin = "15.0.0"
 [libraries]
 autodsl-annotations = { module = "com.faendir.kotlin.autodsl:annotations", version.ref = "autodsl" }
 autodsl-processor = { module = "com.faendir.kotlin.autodsl:processor", version.ref = "autodsl" }
+cidre = { module = "at.asitplus:cidre", version.ref = "cidre" }
 dokka-versioning = { module = "org.jetbrains.dokka:versioning-plugin", version.ref = "dokka" }
 kotest-assertions = { module = "io.kotest:kotest-assertions-core", version.ref = "kotest" }
 kotest-framework = { module = "io.kotest:kotest-framework-engine", version.ref = "kotest" }
 kotest-property = { module = "io.kotest:kotest-property", version.ref = "kotest" }
+kotest-runner-junit6 = { module = "io.kotest:kotest-runner-junit6", version.ref = "kotest" }
 kotlinx-datetime = { module = "org.jetbrains.kotlinx:kotlinx-datetime", version.ref = "kotlinx-datetime" }
 kotlinx-serialization-core = { module = "org.jetbrains.kotlinx:kotlinx-serialization-core", version.ref = "kotlinx-serialization" }
 kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinx-serialization" }
@@ -29,4 +32,5 @@ dokka-versioning-gitver = { id = "dev.mmauro.dokka-versioning-gitver", version.r
 gitver = { id = "dev.mmauro.gitver", version.ref = "gitver" }
 ktlint = { id = "org.jlleitschuh.gradle.ktlint", version.ref = "ktlint-plugin" }
 kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
+kotlinx-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
 ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
