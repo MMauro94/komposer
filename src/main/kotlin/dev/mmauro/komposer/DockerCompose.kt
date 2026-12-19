@@ -1,6 +1,7 @@
 package dev.mmauro.komposer
 
 import com.faendir.kotlin.autodsl.AutoDsl
+import dev.mmauro.komposer.model.Keyed
 import dev.mmauro.komposer.model.network.Network
 import dev.mmauro.komposer.model.network.NetworkBuilder
 import dev.mmauro.komposer.model.service.Service
@@ -31,12 +32,27 @@ data class DockerCompose(
     val networks: List<Network>? = null,
 ) {
 
+    init {
+        requireNoDuplicates("services", services)
+        requireNoDuplicates("volumes", volumes)
+        requireNoDuplicates("networks", networks)
+    }
+
     fun serialize(): String {
         return JSON.encodeToString(this)
     }
 
     fun serialize(file: Path) {
         file.writeText(serialize())
+    }
+
+    companion object {
+        private fun <T : Keyed> requireNoDuplicates(what: String, list: List<T>?) {
+            if (list != null) {
+                val counts = list.groupingBy { it.key }.eachCount().filterValues { it > 1 }
+                require(counts.isEmpty()) { "Duplicate $what found: ${counts.keys}" }
+            }
+        }
     }
 }
 
