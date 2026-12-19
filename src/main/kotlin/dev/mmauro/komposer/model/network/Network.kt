@@ -3,6 +3,7 @@ package dev.mmauro.komposer.model.network
 import at.asitplus.cidre.IpAddress
 import at.asitplus.cidre.IpNetwork
 import com.faendir.kotlin.autodsl.AutoDsl
+import dev.mmauro.komposer.DockerComposeBuilder
 import dev.mmauro.komposer.DockerComposeDsl
 import dev.mmauro.komposer.model.Keyed
 import dev.mmauro.komposer.model.service.Service
@@ -47,4 +48,11 @@ data class Network(
     }
 
     internal object ListKeyedSerializer : Keyed.Serializer<Network>(serializer())
+}
+
+fun DockerComposeBuilder.network(key: String, initializer: NetworkBuilder.() -> Unit): Network {
+    return network {
+        this.key = key
+        initializer()
+    }
 }

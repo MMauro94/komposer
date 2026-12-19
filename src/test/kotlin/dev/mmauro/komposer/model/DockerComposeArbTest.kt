@@ -13,7 +13,7 @@ import io.kotest.property.arbitrary.orNull
 import io.kotest.property.arbitrary.pattern
 import io.kotest.property.checkAll
 
-class DockerComposeTest : FunSpec(
+class DockerComposeArbTest : FunSpec(
     {
         testExecutionMode = TestExecutionMode.Concurrent
 

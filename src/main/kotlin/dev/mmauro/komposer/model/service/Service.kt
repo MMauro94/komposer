@@ -1,6 +1,7 @@
 package dev.mmauro.komposer.model.service
 
 import com.faendir.kotlin.autodsl.AutoDsl
+import dev.mmauro.komposer.DockerComposeBuilder
 import dev.mmauro.komposer.DockerComposeDsl
 import dev.mmauro.komposer.model.Keyed
 import kotlinx.serialization.Serializable
@@ -14,23 +15,16 @@ data class Service(
     val containerName: String? = null,
     val restart: RestartPolicy? = null,
     val dependsOn: Map<String, DependsOn>? = null,
+    val envFile: List<EnvFile>? = null,
+    val environment: Map<String, String>? = null,
 ) : Keyed {
 
     internal object ListKeyedSerializer : Keyed.Serializer<Service>(serializer())
 }
 
-var ServiceBuilder.imageName: String
-    get() = image.toString()
-    set(value) {
-        this.image = ImageReference(value)
+fun DockerComposeBuilder.service(key: String, initializer: ServiceBuilder.() -> Unit): Service {
+    return service {
+        this.key = key
+        initializer()
     }
-
-fun ServiceBuilder.dependsOn(service: String, initializer: DependsOnBuilder.() -> Unit): DependsOn {
-    return dependsOn(initializer).also {
-        dependsOn = dependsOn?.plus(service to it)
-    }
-}
-
-fun ServiceBuilder.dependsOn(service: Service, initializer: DependsOnBuilder.() -> Unit): DependsOn {
-    return dependsOn(service.key, initializer)
 }

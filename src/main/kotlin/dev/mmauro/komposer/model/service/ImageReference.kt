@@ -59,3 +59,9 @@ data class ImageReference(
         }
     }
 }
+
+var ServiceBuilder.imageName: String?
+    get() = image?.name
+    set(value) {
+        this.image = value?.let { ImageReference(it) }
+    }

@@ -24,3 +24,13 @@ data class DependsOn(
         COMPLETED_SUCCESSFULLY,
     }
 }
+
+fun ServiceBuilder.dependsOn(service: String, initializer: DependsOnBuilder.() -> Unit): DependsOn {
+    return dependsOn(initializer).also {
+        dependsOn = dependsOn?.plus(service to it)
+    }
+}
+
+fun ServiceBuilder.dependsOn(service: Service, initializer: DependsOnBuilder.() -> Unit): DependsOn {
+    return dependsOn(service.key, initializer)
+}

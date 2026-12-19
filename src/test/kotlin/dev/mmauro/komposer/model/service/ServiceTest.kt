@@ -1,11 +1,13 @@
 package dev.mmauro.komposer.model.service
 
 import dev.mmauro.komposer.model.ComposeArbsContext
+import dev.mmauro.komposer.model.dockerComposeEscapedString
 import io.kotest.property.Arb
 import io.kotest.property.arbitrary.arbitrary
 import io.kotest.property.arbitrary.boolean
 import io.kotest.property.arbitrary.constant
 import io.kotest.property.arbitrary.element
+import io.kotest.property.arbitrary.filter
 import io.kotest.property.arbitrary.map
 import io.kotest.property.arbitrary.orNull
 import io.kotest.property.arbitrary.pattern
@@ -30,6 +32,11 @@ private fun Arb.Companion.service(key: String) = arbitrary {
         containerName = Arb.containerName().orNull(0.3).bind(),
         restart = Arb.restartPolicy().orNull().bind(),
         dependsOn = Arb.dependsOnMap(context.servicesBefore(key)).bind(),
+        environment = Arb.map(
+            Arb.dockerComposeEscapedString().filter { it.isNotEmpty() },
+            Arb.dockerComposeEscapedString(),
+            maxSize = 10,
+        ).orNull().bind(),
     )
 }
 

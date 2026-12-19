@@ -1,0 +1,23 @@
+package dev.mmauro.komposer.model.service
+
+import com.faendir.kotlin.autodsl.AutoDsl
+import dev.mmauro.komposer.DockerComposeDsl
+import dev.mmauro.komposer.serializers.PathSerializer
+import kotlinx.serialization.Serializable
+import java.nio.file.Path
+
+@AutoDsl(DockerComposeDsl::class)
+@Serializable
+data class EnvFile(
+    @Serializable(with = PathSerializer::class)
+    val path: Path,
+    val required: Boolean? = null,
+)
+
+fun ServiceBuilder.envFile(path: Path, required: Boolean? = null) = this.envFile {
+    this.path = path
+}
+
+fun ServiceBuilder.environment(name: String, value: String) {
+    environment = environment?.plus(name to value)
+}

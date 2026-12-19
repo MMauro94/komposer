@@ -3,11 +3,8 @@ package dev.mmauro.komposer
 import com.faendir.kotlin.autodsl.AutoDsl
 import dev.mmauro.komposer.model.Keyed
 import dev.mmauro.komposer.model.network.Network
-import dev.mmauro.komposer.model.network.NetworkBuilder
 import dev.mmauro.komposer.model.service.Service
-import dev.mmauro.komposer.model.service.ServiceBuilder
 import dev.mmauro.komposer.model.volume.Volume
-import dev.mmauro.komposer.model.volume.VolumeBuilder
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonNamingStrategy
@@ -53,26 +50,5 @@ data class DockerCompose(
                 require(counts.isEmpty()) { "Duplicate $what found: ${counts.keys}" }
             }
         }
-    }
-}
-
-fun DockerComposeBuilder.service(key: String, initializer: ServiceBuilder.() -> Unit): Service {
-    return service {
-        this.key = key
-        initializer()
-    }
-}
-
-fun DockerComposeBuilder.network(key: String, initializer: NetworkBuilder.() -> Unit): Network {
-    return network {
-        this.key = key
-        initializer()
-    }
-}
-
-fun DockerComposeBuilder.volume(key: String, initializer: VolumeBuilder.() -> Unit): Volume {
-    return volume {
-        this.key = key
-        initializer()
     }
 }

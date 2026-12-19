@@ -1,6 +1,7 @@
 package dev.mmauro.komposer.model.volume
 
 import com.faendir.kotlin.autodsl.AutoDsl
+import dev.mmauro.komposer.DockerComposeBuilder
 import dev.mmauro.komposer.DockerComposeDsl
 import dev.mmauro.komposer.model.Keyed
 import kotlinx.serialization.Serializable
@@ -22,4 +23,11 @@ data class Volume(
     }
 
     internal object ListKeyedSerializer : Keyed.Serializer<Volume>(serializer())
+}
+
+fun DockerComposeBuilder.volume(key: String, initializer: VolumeBuilder.() -> Unit): Volume {
+    return volume {
+        this.key = key
+        initializer()
+    }
 }
