@@ -16,8 +16,9 @@ data class EnvFile(
 
 fun ServiceBuilder.envFile(path: Path, required: Boolean? = null) = this.envFile {
     this.path = path
+    this.required = required
 }
 
 fun ServiceBuilder.environment(name: String, value: String) {
-    environment = environment?.plus(name to value)
+    environment = environment.orEmpty().plus(name to value)
 }

@@ -52,7 +52,7 @@ data class ImageReference(
     }
 
     object Serializer : KSerializerUnsupportedDeserialization<ImageReference> {
-        override val descriptor = PrimitiveSerialDescriptor("DockerImageReference", PrimitiveKind.STRING)
+        override val descriptor = PrimitiveSerialDescriptor("ImageReference", PrimitiveKind.STRING)
 
         override fun serialize(encoder: Encoder, value: ImageReference) {
             encoder.encodeString(value.toString())

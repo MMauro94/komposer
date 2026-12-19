@@ -20,7 +20,7 @@ class DockerComposeExamplesTest : FunSpec(
                 val db = service("db") {
                     image {
                         name = "postgres"
-                        tag = " 18"
+                        tag = "18"
                     }
                     restart = UnlessStopped
                 }

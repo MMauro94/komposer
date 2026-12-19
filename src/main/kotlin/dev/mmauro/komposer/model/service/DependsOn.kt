@@ -27,7 +27,7 @@ data class DependsOn(
 
 fun ServiceBuilder.dependsOn(service: String, initializer: DependsOnBuilder.() -> Unit): DependsOn {
     return dependsOn(initializer).also {
-        dependsOn = dependsOn?.plus(service to it)
+        dependsOn = dependsOn.orEmpty().plus(service to it)
     }
 }
 
