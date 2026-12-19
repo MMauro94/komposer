@@ -8,20 +8,25 @@ import dev.mmauro.komposer.model.workload.Build
 import dev.mmauro.komposer.model.workload.DependsOn
 import dev.mmauro.komposer.model.workload.EnvFile
 import dev.mmauro.komposer.model.workload.ImageReference
+import dev.mmauro.komposer.model.workload.PortBinding
+import dev.mmauro.komposer.model.workload.PortExposure
+import dev.mmauro.komposer.model.workload.Workload
 import kotlinx.serialization.Serializable
 
 @Serializable
 @AutoDsl(DockerComposeDsl::class)
 data class Service(
     override val key: String,
-    val build: Build? = null,
-    val image: ImageReference? = null,
+    override val build: Build? = null,
+    override val image: ImageReference? = null,
     val containerName: String? = null,
     val restart: RestartPolicy? = null,
-    val dependsOn: Map<String, DependsOn>? = null,
-    val envFile: List<EnvFile>? = null,
-    val environment: Map<String, String>? = null,
-) : Keyed {
+    override val dependsOn: Map<String, DependsOn>? = null,
+    override val envFile: List<EnvFile>? = null,
+    override val environment: Map<String, String>? = null,
+    override val ports: List<PortBinding>? = null,
+    override val expose: List<PortExposure>? = null,
+) : Keyed, Workload {
 
     internal object ListKeyedSerializer : Keyed.Serializer<Service>(serializer())
 }

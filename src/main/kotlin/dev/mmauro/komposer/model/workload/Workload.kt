@@ -1,0 +1,14 @@
+package dev.mmauro.komposer.model.workload
+
+/**
+ * Properties shared by services and jobs (`container_spec` and `workload_spec` in the compose spec).
+ */
+interface Workload {
+    val build: Build?
+    val image: ImageReference?
+    val dependsOn: Map<String, DependsOn>?
+    val envFile: List<EnvFile>?
+    val environment: Map<String, String>?
+    val ports: List<PortBinding>?
+    val expose: List<PortExposure>?
+}

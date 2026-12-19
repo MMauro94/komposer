@@ -6,12 +6,15 @@ import dev.mmauro.komposer.model.workload.DependsOn
 import dev.mmauro.komposer.model.workload.build
 import dev.mmauro.komposer.model.workload.dependsOn
 import dev.mmauro.komposer.model.workload.imageReference
+import dev.mmauro.komposer.model.workload.portBinding
+import dev.mmauro.komposer.model.workload.portExposure
 import io.kotest.property.Arb
 import io.kotest.property.arbitrary.arbitrary
 import io.kotest.property.arbitrary.boolean
 import io.kotest.property.arbitrary.constant
 import io.kotest.property.arbitrary.element
 import io.kotest.property.arbitrary.filter
+import io.kotest.property.arbitrary.list
 import io.kotest.property.arbitrary.map
 import io.kotest.property.arbitrary.orNull
 import io.kotest.property.arbitrary.pattern
@@ -41,6 +44,8 @@ private fun Arb.Companion.service(key: String) = arbitrary {
             Arb.dockerComposeEscapedString(),
             maxSize = 10,
         ).orNull().bind(),
+        ports = Arb.list(Arb.portBinding(), 0..5).orNull().bind(),
+        expose = Arb.list(Arb.portExposure(), 0..5).orNull().bind(),
     )
 }
 
