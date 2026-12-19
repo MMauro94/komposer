@@ -45,6 +45,7 @@ dependencies {
     implementation(libs.autodsl.annotations)
     ksp(libs.autodsl.processor)
 
+    api(libs.bytesize)
     api(libs.cidre)
 
     testImplementation(libs.kotest.assertions)

@@ -3,14 +3,29 @@ package dev.mmauro.komposer.model
 import dev.mmauro.komposer.dockerCompose
 import dev.mmauro.komposer.model.service.RestartPolicy.UnlessStopped
 import dev.mmauro.komposer.model.service.service
+import dev.mmauro.komposer.model.volume.volume
+import dev.mmauro.komposer.model.workload.BindMount
 import dev.mmauro.komposer.model.workload.DependsOn.Condition.HEALTHY
+import dev.mmauro.komposer.model.workload.VolumeMount
+import dev.mmauro.komposer.model.workload.bindMount
 import dev.mmauro.komposer.model.workload.dependsOn
 import dev.mmauro.komposer.model.workload.envFile
 import dev.mmauro.komposer.model.workload.environment
 import dev.mmauro.komposer.model.workload.imageName
+import dev.mmauro.komposer.model.workload.mount
+import dev.mmauro.komposer.model.workload.volumeMount
 import dev.mmauro.komposer.validate
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.engine.spec.tempfile
+import io.kotest.matchers.collections.shouldBeEmpty
+import io.kotest.matchers.collections.shouldBeSingle
+import io.kotest.matchers.collections.shouldHaveSize
+import io.kotest.matchers.nulls.shouldNotBeNull
+import io.kotest.matchers.should
+import io.kotest.matchers.shouldBe
+import io.kotest.matchers.types.shouldBeInstanceOf
+import java.nio.file.Path
+import kotlin.io.path.Path
 
 class DockerComposeExamplesTest : FunSpec(
     {
@@ -23,8 +38,11 @@ class DockerComposeExamplesTest : FunSpec(
                         tag = "18"
                     }
                     restart = UnlessStopped
+
+                    bindMount(source = Path("/path/on/host"), target = Path("/path/in/container"))
                 }
 
+                val dataVolume = volume("data") { name = "app_data" }
                 service("app") {
                     imageName = "service"
 
@@ -33,10 +51,27 @@ class DockerComposeExamplesTest : FunSpec(
                     }
                     envFile(env.toPath())
                     environment("ENV", "value")
+
+                    dataVolume.mount {
+                        target = Path("/data")
+                    }
                 }
             }
 
             compose.validate()
+
+            compose.services shouldHaveSize 2
+            compose.services.first() should {
+                it.key shouldBe "db"
+                it.image.shouldNotBeNull().toString() shouldBe "postgres:18"
+                it.volumes.shouldNotBeNull().shouldBeSingle().shouldBeInstanceOf<BindMount>()
+            }
+
+            compose.services.last() should {
+                it.key shouldBe "app"
+                it.environment shouldBe mapOf("ENV" to "value")
+                it.volumes.shouldNotBeNull().shouldBeSingle().shouldBeInstanceOf<VolumeMount>()
+            }
         }
     },
 )

@@ -33,7 +33,8 @@ private fun Arb.Companion.dockerCompose() = arbitrary {
         DockerCompose(
             name = Arb.dockerProjectName().bind(),
             services = Arb.services().bind(),
-            volumes = Arb.volumes().orNull().bind(),
+            // Services may reference these volumes, so they can only be omitted when there are none
+            volumes = if (context.volumeKeys.isEmpty()) Arb.volumes().orNull().bind() else Arb.volumes().bind(),
             networks = Arb.networks().orNull().bind(),
         )
     }

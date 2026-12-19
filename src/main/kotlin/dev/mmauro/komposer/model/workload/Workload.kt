@@ -11,4 +11,5 @@ interface Workload {
     val environment: Map<String, String>?
     val ports: List<PortBinding>?
     val expose: List<PortExposure>?
+    val volumes: List<Mount>?
 }

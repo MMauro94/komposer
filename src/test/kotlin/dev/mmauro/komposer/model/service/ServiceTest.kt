@@ -6,6 +6,7 @@ import dev.mmauro.komposer.model.workload.DependsOn
 import dev.mmauro.komposer.model.workload.build
 import dev.mmauro.komposer.model.workload.dependsOn
 import dev.mmauro.komposer.model.workload.imageReference
+import dev.mmauro.komposer.model.workload.mounts
 import dev.mmauro.komposer.model.workload.portBinding
 import dev.mmauro.komposer.model.workload.portExposure
 import io.kotest.property.Arb
@@ -46,6 +47,7 @@ private fun Arb.Companion.service(key: String) = arbitrary {
         ).orNull().bind(),
         ports = Arb.list(Arb.portBinding(), 0..5).orNull().bind(),
         expose = Arb.list(Arb.portExposure(), 0..5).orNull().bind(),
+        volumes = Arb.mounts().orNull().bind(),
     )
 }
 

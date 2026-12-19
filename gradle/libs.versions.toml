@@ -1,5 +1,6 @@
 [versions]
 autodsl = "3.3.0"
+bytesize = "2.4.0"
 cidre = "0.4.0"
 detekt = "2.0.0-alpha.7"
 dokka = "2.3.1"
@@ -15,6 +16,7 @@ ktlint-plugin = "15.0.0"
 [libraries]
 autodsl-annotations = { module = "com.faendir.kotlin.autodsl:annotations", version.ref = "autodsl" }
 autodsl-processor = { module = "com.faendir.kotlin.autodsl:processor", version.ref = "autodsl" }
+bytesize = { module = "me.saket.bytesize:bytesize", version.ref = "bytesize" }
 cidre = { module = "at.asitplus:cidre", version.ref = "cidre" }
 dokka-versioning = { module = "org.jetbrains.dokka:versioning-plugin", version.ref = "dokka" }
 kotest-assertions = { module = "io.kotest:kotest-assertions-core", version.ref = "kotest" }
