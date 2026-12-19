@@ -1,4 +1,4 @@
-package dev.mmauro.komposer.model.service
+package dev.mmauro.komposer.model.workload
 
 import io.kotest.property.Arb
 import io.kotest.property.arbitrary.arbitrary

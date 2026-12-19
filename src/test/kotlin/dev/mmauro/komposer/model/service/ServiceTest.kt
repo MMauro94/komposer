@@ -2,6 +2,10 @@ package dev.mmauro.komposer.model.service
 
 import dev.mmauro.komposer.model.ComposeArbsContext
 import dev.mmauro.komposer.model.dockerComposeEscapedString
+import dev.mmauro.komposer.model.workload.DependsOn
+import dev.mmauro.komposer.model.workload.build
+import dev.mmauro.komposer.model.workload.dependsOn
+import dev.mmauro.komposer.model.workload.imageReference
 import io.kotest.property.Arb
 import io.kotest.property.arbitrary.arbitrary
 import io.kotest.property.arbitrary.boolean

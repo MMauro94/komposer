@@ -1,4 +1,4 @@
-package dev.mmauro.komposer.model.service
+package dev.mmauro.komposer.model.workload
 
 import com.faendir.kotlin.autodsl.AutoDsl
 import dev.mmauro.komposer.DockerComposeDsl
