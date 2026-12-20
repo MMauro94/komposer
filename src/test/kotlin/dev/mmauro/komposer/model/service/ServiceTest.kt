@@ -2,6 +2,7 @@ package dev.mmauro.komposer.model.service
 
 import dev.mmauro.komposer.model.ComposeArbsContext
 import dev.mmauro.komposer.model.dockerComposeEscapedString
+import dev.mmauro.komposer.model.labels
 import dev.mmauro.komposer.model.workload.Capability
 import dev.mmauro.komposer.model.workload.DependsOn
 import dev.mmauro.komposer.model.workload.build
@@ -24,10 +25,14 @@ import io.kotest.property.arbitrary.element
 import io.kotest.property.arbitrary.enum
 import io.kotest.property.arbitrary.filter
 import io.kotest.property.arbitrary.list
+import io.kotest.property.arbitrary.long
 import io.kotest.property.arbitrary.map
 import io.kotest.property.arbitrary.orNull
 import io.kotest.property.arbitrary.pattern
 import io.kotest.property.arbitrary.set
+import me.saket.bytesize.binaryBytes
+
+private const val MAX_SHM_SIZE = 1L shl 30
 
 context(context: ComposeArbsContext)
 fun Arb.Companion.services() = arbitrary {
@@ -66,6 +71,12 @@ private fun Arb.Companion.service(key: String) = arbitrary {
         capAdd = Arb.set(Arb.enum<Capability>(), 0..5).orNull().bind(),
         capDrop = Arb.set(Arb.enum<Capability>(), 0..5).orNull().bind(),
         healthcheck = Arb.healthCheck().orNull().bind(),
+        hostname = Arb.pattern("[a-z0-9]([a-z0-9-]{0,30}[a-z0-9])?").orNull().bind(),
+        command = Arb.list(Arb.dockerComposeEscapedString(), 0..5).orNull().bind(),
+        privileged = Arb.boolean().orNull().bind(),
+        shmSize = Arb.long(0L..MAX_SHM_SIZE).map { it.binaryBytes }.orNull().bind(),
+        user = Arb.pattern("[a-z_][a-z0-9_-]{0,15}(:[a-z_][a-z0-9_-]{0,15})?").orNull().bind(),
+        labels = Arb.labels().orNull().bind(),
     )
 }
 

@@ -19,7 +19,9 @@ import dev.mmauro.komposer.model.workload.PortBinding
 import dev.mmauro.komposer.model.workload.PortExposure
 import dev.mmauro.komposer.model.workload.Ulimits
 import dev.mmauro.komposer.model.workload.Workload
+import dev.mmauro.komposer.serializers.ByteSizeSerializer
 import kotlinx.serialization.Serializable
+import me.saket.bytesize.ByteSize
 
 @Serializable
 @AutoDsl(DockerComposeDsl::class)
@@ -44,6 +46,13 @@ data class Service(
     override val capAdd: Set<Capability>? = null,
     override val capDrop: Set<Capability>? = null,
     override val healthcheck: HealthCheck? = null,
+    override val hostname: String? = null,
+    override val command: List<String>? = null,
+    override val privileged: Boolean? = null,
+    @Serializable(with = ByteSizeSerializer::class)
+    override val shmSize: ByteSize? = null,
+    override val user: String? = null,
+    override val labels: Map<String, String>? = null,
 ) : Keyed, Workload {
 
     init {

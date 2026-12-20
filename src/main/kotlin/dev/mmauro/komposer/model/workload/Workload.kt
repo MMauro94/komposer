@@ -1,5 +1,7 @@
 package dev.mmauro.komposer.model.workload
 
+import me.saket.bytesize.ByteSize
+
 /**
  * Properties shared by services and jobs (`container_spec` and `workload_spec` in the compose spec).
  */
@@ -20,4 +22,10 @@ interface Workload {
     val capAdd: Set<Capability>?
     val capDrop: Set<Capability>?
     val healthcheck: HealthCheck?
+    val hostname: String?
+    val command: List<String>?
+    val privileged: Boolean?
+    val shmSize: ByteSize?
+    val user: String?
+    val labels: Map<String, String>?
 }
