@@ -1,21 +1,20 @@
 package dev.mmauro.komposer.model.workload
 
 import dev.mmauro.komposer.model.ComposeArbsContext
+import dev.mmauro.komposer.model.absolutePath
+import dev.mmauro.komposer.model.relativePath
 import io.kotest.property.Arb
 import io.kotest.property.arbitrary.arbitrary
 import io.kotest.property.arbitrary.boolean
 import io.kotest.property.arbitrary.choice
 import io.kotest.property.arbitrary.element
 import io.kotest.property.arbitrary.enum
-import io.kotest.property.arbitrary.file
-import io.kotest.property.arbitrary.filter
 import io.kotest.property.arbitrary.int
 import io.kotest.property.arbitrary.list
 import io.kotest.property.arbitrary.long
 import io.kotest.property.arbitrary.map
 import io.kotest.property.arbitrary.orNull
 import me.saket.bytesize.binaryBytes
-import kotlin.io.path.Path
 
 private const val MAX_TMPFS_SIZE = 1L shl 30
 private const val MAX_MODE = 0xFFF
@@ -71,10 +70,3 @@ private fun Arb.Companion.tmpfsMount() = arbitrary {
         }.orNull().bind(),
     )
 }
-
-private fun Arb.Companion.relativePath() = Arb.file()
-    .map { it.path.trimStart('/').replace("$", "$$") }
-    .filter { it.isNotEmpty() }
-    .map { Path(it) }
-
-private fun Arb.Companion.absolutePath() = Arb.relativePath().map { Path("/").resolve(it) }
