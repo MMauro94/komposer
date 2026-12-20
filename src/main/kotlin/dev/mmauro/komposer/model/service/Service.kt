@@ -11,6 +11,7 @@ import dev.mmauro.komposer.model.workload.EnvFile
 import dev.mmauro.komposer.model.workload.ImageReference
 import dev.mmauro.komposer.model.workload.Mount
 import dev.mmauro.komposer.model.workload.NetworkMode
+import dev.mmauro.komposer.model.workload.PidMode
 import dev.mmauro.komposer.model.workload.PortBinding
 import dev.mmauro.komposer.model.workload.PortExposure
 import dev.mmauro.komposer.model.workload.Ulimits
@@ -34,6 +35,7 @@ data class Service(
     override val networkMode: NetworkMode? = null,
     override val devices: List<Device>? = null,
     override val ulimits: Ulimits? = null,
+    override val pid: PidMode? = null,
 ) : Keyed, Workload {
 
     internal object ListKeyedSerializer : Keyed.Serializer<Service>(serializer())

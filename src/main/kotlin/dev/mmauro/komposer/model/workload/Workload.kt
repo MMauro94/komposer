@@ -15,4 +15,5 @@ interface Workload {
     val networkMode: NetworkMode?
     val devices: List<Device>?
     val ulimits: Ulimits?
+    val pid: PidMode?
 }

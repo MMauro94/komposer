@@ -9,6 +9,7 @@ import dev.mmauro.komposer.model.workload.device
 import dev.mmauro.komposer.model.workload.imageReference
 import dev.mmauro.komposer.model.workload.mounts
 import dev.mmauro.komposer.model.workload.networkMode
+import dev.mmauro.komposer.model.workload.pidMode
 import dev.mmauro.komposer.model.workload.portBinding
 import dev.mmauro.komposer.model.workload.portExposure
 import dev.mmauro.komposer.model.workload.ulimits
@@ -54,6 +55,7 @@ private fun Arb.Companion.service(key: String) = arbitrary {
         networkMode = Arb.networkMode(context.servicesBefore(key)).orNull().bind(),
         devices = Arb.list(Arb.device(), 0..5).orNull().bind(),
         ulimits = Arb.ulimits().orNull().bind(),
+        pid = Arb.pidMode().orNull().bind(),
     )
 }
 
