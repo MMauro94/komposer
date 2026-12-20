@@ -31,7 +31,7 @@ data class Network(
     @Serializable
     data class Ipam(
         val driver: String? = null,
-        val config: List<Config> = emptyList(),
+        val config: List<Config>? = null,
         val options: Map<String, String>? = null,
     ) {
 

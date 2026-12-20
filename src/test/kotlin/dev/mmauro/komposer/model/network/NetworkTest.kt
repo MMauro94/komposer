@@ -39,7 +39,7 @@ private fun Arb.Companion.network(key: String) = arbitrary {
 private fun Arb.Companion.ipam() = arbitrary {
     Network.Ipam(
         driver = Arb.driver().orNull().bind(),
-        config = Arb.list(Arb.networkIpamConfig(), range = 0..5).bind(),
+        config = Arb.list(Arb.networkIpamConfig(), range = 0..5).orNull().bind(),
         options = Arb.driverOpts().orNull().bind(),
     )
 }
