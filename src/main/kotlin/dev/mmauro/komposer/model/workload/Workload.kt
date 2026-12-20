@@ -13,6 +13,7 @@ interface Workload {
     val expose: List<PortExposure>?
     val volumes: List<Mount>?
     val networkMode: NetworkMode?
+    val networks: List<NetworkAttachment>?
     val devices: List<Device>?
     val ulimits: Ulimits?
     val pid: PidMode?

@@ -10,6 +10,7 @@ import dev.mmauro.komposer.model.workload.device
 import dev.mmauro.komposer.model.workload.healthCheck
 import dev.mmauro.komposer.model.workload.imageReference
 import dev.mmauro.komposer.model.workload.mounts
+import dev.mmauro.komposer.model.workload.networkAttachments
 import dev.mmauro.komposer.model.workload.networkMode
 import dev.mmauro.komposer.model.workload.pidMode
 import dev.mmauro.komposer.model.workload.portBinding
@@ -36,6 +37,7 @@ fun Arb.Companion.services() = arbitrary {
 context(context: ComposeArbsContext)
 private fun Arb.Companion.service(key: String) = arbitrary {
     val hasBuild = Arb.boolean().bind()
+    val networkMode = Arb.networkMode(context.servicesBefore(key)).orNull().bind()
 
     Service(
         key = key,
@@ -56,7 +58,8 @@ private fun Arb.Companion.service(key: String) = arbitrary {
         ports = Arb.list(Arb.portBinding(), 0..5).orNull().bind(),
         expose = Arb.list(Arb.portExposure(), 0..5).orNull().bind(),
         volumes = Arb.mounts().orNull().bind(),
-        networkMode = Arb.networkMode(context.servicesBefore(key)).orNull().bind(),
+        networkMode = networkMode,
+        networks = if (networkMode == null) Arb.networkAttachments().bind() else null,
         devices = Arb.list(Arb.device(), 0..5).orNull().bind(),
         ulimits = Arb.ulimits().orNull().bind(),
         pid = Arb.pidMode().orNull().bind(),

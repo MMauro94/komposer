@@ -12,6 +12,7 @@ import dev.mmauro.komposer.model.workload.EnvFile
 import dev.mmauro.komposer.model.workload.HealthCheck
 import dev.mmauro.komposer.model.workload.ImageReference
 import dev.mmauro.komposer.model.workload.Mount
+import dev.mmauro.komposer.model.workload.NetworkAttachment
 import dev.mmauro.komposer.model.workload.NetworkMode
 import dev.mmauro.komposer.model.workload.PidMode
 import dev.mmauro.komposer.model.workload.PortBinding
@@ -35,6 +36,8 @@ data class Service(
     override val expose: List<PortExposure>? = null,
     override val volumes: List<Mount>? = null,
     override val networkMode: NetworkMode? = null,
+    @Serializable(with = NetworkAttachment.ListKeyedSerializer::class)
+    override val networks: List<NetworkAttachment>? = null,
     override val devices: List<Device>? = null,
     override val ulimits: Ulimits? = null,
     override val pid: PidMode? = null,
@@ -42,6 +45,10 @@ data class Service(
     override val capDrop: Set<Capability>? = null,
     override val healthcheck: HealthCheck? = null,
 ) : Keyed, Workload {
+
+    init {
+        require(networkMode == null || networks.isNullOrEmpty()) { "network_mode and networks must not be both set" }
+    }
 
     internal object ListKeyedSerializer : Keyed.Serializer<Service>(serializer())
 }

@@ -21,3 +21,27 @@ object IpAddressSerializer : KSerializer<IpAddress<*, *>> {
         return IpAddress(decoder.decodeString())
     }
 }
+
+object IpV4AddressSerializer : KSerializer<IpAddress.V4> {
+    override val descriptor = PrimitiveSerialDescriptor("IpV4Address", PrimitiveKind.STRING)
+
+    override fun serialize(encoder: Encoder, value: IpAddress.V4) {
+        encoder.encodeString(value.toString())
+    }
+
+    override fun deserialize(decoder: Decoder): IpAddress.V4 {
+        return IpAddress.V4(decoder.decodeString())
+    }
+}
+
+object IpV6AddressSerializer : KSerializer<IpAddress.V6> {
+    override val descriptor = PrimitiveSerialDescriptor("IpV6Address", PrimitiveKind.STRING)
+
+    override fun serialize(encoder: Encoder, value: IpAddress.V6) {
+        encoder.encodeString(value.toString())
+    }
+
+    override fun deserialize(decoder: Decoder): IpAddress.V6 {
+        return IpAddress.V6(decoder.decodeString())
+    }
+}

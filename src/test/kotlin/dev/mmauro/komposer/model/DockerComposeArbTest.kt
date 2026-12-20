@@ -35,7 +35,8 @@ private fun Arb.Companion.dockerCompose() = arbitrary {
             services = Arb.services().bind(),
             // Services may reference these volumes, so they can only be omitted when there are none
             volumes = if (context.volumeKeys.isEmpty()) Arb.volumes().orNull().bind() else Arb.volumes().bind(),
-            networks = Arb.networks().orNull().bind(),
+            // Services may reference these networks, so they can only be omitted when there are none
+            networks = if (context.networkKeys.isEmpty()) Arb.networks().orNull().bind() else Arb.networks().bind(),
         )
     }
 }
