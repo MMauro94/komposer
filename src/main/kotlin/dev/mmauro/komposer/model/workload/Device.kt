@@ -1,0 +1,98 @@
+package dev.mmauro.komposer.model.workload
+
+import com.faendir.kotlin.autodsl.AutoDsl
+import dev.mmauro.komposer.DockerComposeDsl
+import dev.mmauro.komposer.model.service.ServiceBuilder
+import dev.mmauro.komposer.serializers.KSerializerUnsupportedDeserialization
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.descriptors.PrimitiveKind
+import kotlinx.serialization.descriptors.PrimitiveSerialDescriptor
+import kotlinx.serialization.encoding.Encoder
+import java.nio.file.Path
+import kotlin.io.path.invariantSeparatorsPathString
+
+@Serializable(with = Device.Serializer::class)
+sealed interface Device {
+
+    object Serializer : KSerializerUnsupportedDeserialization<Device> {
+        override val descriptor = PrimitiveSerialDescriptor("Device", PrimitiveKind.STRING)
+
+        override fun serialize(encoder: Encoder, value: Device) {
+            encoder.encodeString(value.toString())
+        }
+    }
+}
+
+/**
+ * `HOST_PATH[:CONTAINER_PATH][:CGROUP_PERMISSIONS]`. A missing [containerPath] means the same as [hostPath].
+ */
+@AutoDsl(DockerComposeDsl::class)
+data class DeviceBinding(
+    val hostPath: Path,
+    val containerPath: Path? = null,
+    val permissions: Set<CgroupPermission>? = null,
+) : Device {
+
+    init {
+        require(permissions == null || permissions.isNotEmpty()) { "device permissions must not be empty" }
+    }
+
+    override fun toString() = buildString {
+        append(hostPath.invariantSeparatorsPathString)
+        if (containerPath != null || permissions != null) {
+            append(':')
+            append((containerPath ?: hostPath).invariantSeparatorsPathString)
+        }
+        if (permissions != null) {
+            append(':')
+            CgroupPermission.entries.filter { it in permissions }.forEach { append(it.code) }
+        }
+    }
+
+    enum class CgroupPermission(val code: Char) {
+        READ('r'),
+        WRITE('w'),
+        MKNOD('m'),
+    }
+}
+
+/**
+ * A [CDI](https://github.com/cncf-tags/container-device-interface) device: `VENDOR/CLASS=NAME`.
+ */
+@AutoDsl(DockerComposeDsl::class)
+data class CdiDevice(
+    val vendor: String,
+    val deviceClass: String,
+    val name: String,
+) : Device {
+
+    override fun toString() = "$vendor/$deviceClass=$name"
+}
+
+fun ServiceBuilder.device(initializer: DeviceBindingBuilder.() -> Unit): DeviceBinding {
+    return DeviceBindingBuilder().apply(initializer).build().also {
+        devices = devices.orEmpty() + it
+    }
+}
+
+fun ServiceBuilder.device(host: Path, container: Path? = null, permissions: Set<DeviceBinding.CgroupPermission>? = null): DeviceBinding {
+    return device {
+        this.hostPath = host
+        this.containerPath = container
+        this.permissions = permissions
+    }
+}
+
+fun ServiceBuilder.cdiDevice(initializer: CdiDeviceBuilder.() -> Unit): CdiDevice {
+    return CdiDeviceBuilder().apply(initializer).build().also {
+        devices = devices.orEmpty() + it
+    }
+}
+
+fun ServiceBuilder.cdiDevice(vendor: String, deviceClass: String, name: String): CdiDevice {
+    return cdiDevice {
+        this.vendor = vendor
+        this.deviceClass = deviceClass
+        this.name = name
+    }
+}

@@ -13,4 +13,5 @@ interface Workload {
     val expose: List<PortExposure>?
     val volumes: List<Mount>?
     val networkMode: NetworkMode?
+    val devices: List<Device>?
 }

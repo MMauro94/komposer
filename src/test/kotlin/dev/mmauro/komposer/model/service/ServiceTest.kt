@@ -5,6 +5,7 @@ import dev.mmauro.komposer.model.dockerComposeEscapedString
 import dev.mmauro.komposer.model.workload.DependsOn
 import dev.mmauro.komposer.model.workload.build
 import dev.mmauro.komposer.model.workload.dependsOn
+import dev.mmauro.komposer.model.workload.device
 import dev.mmauro.komposer.model.workload.imageReference
 import dev.mmauro.komposer.model.workload.mounts
 import dev.mmauro.komposer.model.workload.networkMode
@@ -50,6 +51,7 @@ private fun Arb.Companion.service(key: String) = arbitrary {
         expose = Arb.list(Arb.portExposure(), 0..5).orNull().bind(),
         volumes = Arb.mounts().orNull().bind(),
         networkMode = Arb.networkMode(context.servicesBefore(key)).orNull().bind(),
+        devices = Arb.list(Arb.device(), 0..5).orNull().bind(),
     )
 }
 

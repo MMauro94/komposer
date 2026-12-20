@@ -6,6 +6,7 @@ import dev.mmauro.komposer.DockerComposeDsl
 import dev.mmauro.komposer.model.Keyed
 import dev.mmauro.komposer.model.workload.Build
 import dev.mmauro.komposer.model.workload.DependsOn
+import dev.mmauro.komposer.model.workload.Device
 import dev.mmauro.komposer.model.workload.EnvFile
 import dev.mmauro.komposer.model.workload.ImageReference
 import dev.mmauro.komposer.model.workload.Mount
@@ -30,6 +31,7 @@ data class Service(
     override val expose: List<PortExposure>? = null,
     override val volumes: List<Mount>? = null,
     override val networkMode: NetworkMode? = null,
+    override val devices: List<Device>? = null,
 ) : Keyed, Workload {
 
     internal object ListKeyedSerializer : Keyed.Serializer<Service>(serializer())
