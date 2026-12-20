@@ -7,6 +7,7 @@ import dev.mmauro.komposer.model.labels
 import io.kotest.property.Arb
 import io.kotest.property.arbitrary.arbitrary
 import io.kotest.property.arbitrary.boolean
+import io.kotest.property.arbitrary.filter
 import io.kotest.property.arbitrary.flatMap
 import io.kotest.property.arbitrary.orNull
 import io.kotest.property.arbitrary.pattern
@@ -38,5 +39,7 @@ private fun Arb.Companion.volume(key: String) = Arb.boolean().flatMap { external
 }
 
 fun Arb.Companion.volumeKey() = Arb.pattern("[a-zA-Z0-9._-]+")
+    // keys starting with x- are compose extensions
+    .filter { !it.startsWith("x-") }
 
 private fun Arb.Companion.name() = Arb.pattern("[a-zA-Z0-9][a-zA-Z0-9._-]*")

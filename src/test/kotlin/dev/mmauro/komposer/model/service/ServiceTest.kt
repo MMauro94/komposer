@@ -80,3 +80,5 @@ private fun Arb.Companion.dependsOnMap(availableServices: List<String>): Arb<Map
 private fun Arb.Companion.containerName() = Arb.pattern("[a-zA-Z0-9][a-zA-Z0-9_.-]{1,62}")
 
 fun Arb.Companion.serviceKey() = Arb.pattern("[a-zA-Z0-9][a-zA-Z0-9_.-]*")
+    // keys starting with x- are compose extensions
+    .filter { !it.startsWith("x-") }
