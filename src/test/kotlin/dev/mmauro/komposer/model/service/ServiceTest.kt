@@ -11,6 +11,7 @@ import dev.mmauro.komposer.model.workload.mounts
 import dev.mmauro.komposer.model.workload.networkMode
 import dev.mmauro.komposer.model.workload.portBinding
 import dev.mmauro.komposer.model.workload.portExposure
+import dev.mmauro.komposer.model.workload.ulimits
 import io.kotest.property.Arb
 import io.kotest.property.arbitrary.arbitrary
 import io.kotest.property.arbitrary.boolean
@@ -52,6 +53,7 @@ private fun Arb.Companion.service(key: String) = arbitrary {
         volumes = Arb.mounts().orNull().bind(),
         networkMode = Arb.networkMode(context.servicesBefore(key)).orNull().bind(),
         devices = Arb.list(Arb.device(), 0..5).orNull().bind(),
+        ulimits = Arb.ulimits().orNull().bind(),
     )
 }
 

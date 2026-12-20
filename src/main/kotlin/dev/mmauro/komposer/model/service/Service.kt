@@ -13,6 +13,7 @@ import dev.mmauro.komposer.model.workload.Mount
 import dev.mmauro.komposer.model.workload.NetworkMode
 import dev.mmauro.komposer.model.workload.PortBinding
 import dev.mmauro.komposer.model.workload.PortExposure
+import dev.mmauro.komposer.model.workload.Ulimits
 import dev.mmauro.komposer.model.workload.Workload
 import kotlinx.serialization.Serializable
 
@@ -32,6 +33,7 @@ data class Service(
     override val volumes: List<Mount>? = null,
     override val networkMode: NetworkMode? = null,
     override val devices: List<Device>? = null,
+    override val ulimits: Ulimits? = null,
 ) : Keyed, Workload {
 
     internal object ListKeyedSerializer : Keyed.Serializer<Service>(serializer())

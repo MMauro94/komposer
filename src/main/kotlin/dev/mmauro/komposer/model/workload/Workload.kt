@@ -14,4 +14,5 @@ interface Workload {
     val volumes: List<Mount>?
     val networkMode: NetworkMode?
     val devices: List<Device>?
+    val ulimits: Ulimits?
 }
