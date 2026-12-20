@@ -11,6 +11,7 @@ import io.kotest.property.arbitrary.boolean
 import io.kotest.property.arbitrary.element
 import io.kotest.property.arbitrary.filter
 import io.kotest.property.arbitrary.list
+import io.kotest.property.arbitrary.map
 import io.kotest.property.arbitrary.orNull
 import io.kotest.property.arbitrary.pattern
 
@@ -22,11 +23,12 @@ fun Arb.Companion.networks() = arbitrary {
 private fun Arb.Companion.network(key: String) = arbitrary {
     Network(
         key = key,
-        name = Arb.name().bind(),
+        name = Arb.name().orNull().bind(),
         driver = Arb.driver().orNull().bind(),
         driverOpts = Arb.driverOpts().orNull().bind(),
         external = Arb.boolean().orNull().bind(),
         attachable = Arb.boolean().orNull().bind(),
+        enableIpv4 = Arb.boolean().orNull().bind(),
         enableIpv6 = Arb.boolean().orNull().bind(),
         ipam = Arb.ipam().orNull().bind(),
         internal = Arb.boolean().orNull().bind(),
@@ -38,6 +40,7 @@ private fun Arb.Companion.ipam() = arbitrary {
     Network.Ipam(
         driver = Arb.driver().orNull().bind(),
         config = Arb.list(Arb.networkIpamConfig(), range = 0..5).bind(),
+        options = Arb.driverOpts().orNull().bind(),
     )
 }
 
@@ -56,10 +59,13 @@ private fun Arb.Companion.networkIpamConfig() = arbitrary {
         null
     }
 
+    val auxAddress = if (subnet is IpNetwork.V4) Arb.ipv4Address() else Arb.ipv6Address()
+
     Network.Ipam.Config(
         subnet = subnet,
         ipRange = ipRange,
         gateway = gateway,
+        auxAddresses = Arb.map(Arb.name(), auxAddress, maxSize = 3).orNull().bind(),
     )
 }
 

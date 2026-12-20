@@ -15,11 +15,12 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class Network(
     override val key: String,
-    val name: String,
+    val name: String? = null,
     val driver: String? = null,
     val driverOpts: Map<String, String>? = null,
     val external: Boolean? = null,
     val attachable: Boolean? = null,
+    val enableIpv4: Boolean? = null,
     val enableIpv6: Boolean? = null,
     val ipam: Ipam? = null,
     val internal: Boolean? = null,
@@ -31,6 +32,7 @@ data class Network(
     data class Ipam(
         val driver: String? = null,
         val config: List<Config> = emptyList(),
+        val options: Map<String, String>? = null,
     ) {
 
         @AutoDsl(DockerComposeDsl::class)
@@ -44,6 +46,12 @@ data class Network(
 
             @Serializable(with = IpAddressSerializer::class)
             val gateway: IpAddress<*, *>? = null,
+
+            val auxAddresses: Map<
+                String,
+                @Serializable(with = IpAddressSerializer::class)
+                IpAddress<*, *>,
+                >? = null,
         )
     }
 
