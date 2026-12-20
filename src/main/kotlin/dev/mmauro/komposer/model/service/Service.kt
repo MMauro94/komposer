@@ -5,6 +5,7 @@ import dev.mmauro.komposer.DockerComposeBuilder
 import dev.mmauro.komposer.DockerComposeDsl
 import dev.mmauro.komposer.model.Keyed
 import dev.mmauro.komposer.model.workload.Build
+import dev.mmauro.komposer.model.workload.Capability
 import dev.mmauro.komposer.model.workload.DependsOn
 import dev.mmauro.komposer.model.workload.Device
 import dev.mmauro.komposer.model.workload.EnvFile
@@ -36,6 +37,8 @@ data class Service(
     override val devices: List<Device>? = null,
     override val ulimits: Ulimits? = null,
     override val pid: PidMode? = null,
+    override val capAdd: Set<Capability>? = null,
+    override val capDrop: Set<Capability>? = null,
 ) : Keyed, Workload {
 
     internal object ListKeyedSerializer : Keyed.Serializer<Service>(serializer())

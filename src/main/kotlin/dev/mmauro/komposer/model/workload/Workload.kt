@@ -16,4 +16,6 @@ interface Workload {
     val devices: List<Device>?
     val ulimits: Ulimits?
     val pid: PidMode?
+    val capAdd: Set<Capability>?
+    val capDrop: Set<Capability>?
 }

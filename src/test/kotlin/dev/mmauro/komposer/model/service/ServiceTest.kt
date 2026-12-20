@@ -2,6 +2,7 @@ package dev.mmauro.komposer.model.service
 
 import dev.mmauro.komposer.model.ComposeArbsContext
 import dev.mmauro.komposer.model.dockerComposeEscapedString
+import dev.mmauro.komposer.model.workload.Capability
 import dev.mmauro.komposer.model.workload.DependsOn
 import dev.mmauro.komposer.model.workload.build
 import dev.mmauro.komposer.model.workload.dependsOn
@@ -18,11 +19,13 @@ import io.kotest.property.arbitrary.arbitrary
 import io.kotest.property.arbitrary.boolean
 import io.kotest.property.arbitrary.constant
 import io.kotest.property.arbitrary.element
+import io.kotest.property.arbitrary.enum
 import io.kotest.property.arbitrary.filter
 import io.kotest.property.arbitrary.list
 import io.kotest.property.arbitrary.map
 import io.kotest.property.arbitrary.orNull
 import io.kotest.property.arbitrary.pattern
+import io.kotest.property.arbitrary.set
 
 context(context: ComposeArbsContext)
 fun Arb.Companion.services() = arbitrary {
@@ -56,6 +59,8 @@ private fun Arb.Companion.service(key: String) = arbitrary {
         devices = Arb.list(Arb.device(), 0..5).orNull().bind(),
         ulimits = Arb.ulimits().orNull().bind(),
         pid = Arb.pidMode().orNull().bind(),
+        capAdd = Arb.set(Arb.enum<Capability>(), 0..5).orNull().bind(),
+        capDrop = Arb.set(Arb.enum<Capability>(), 0..5).orNull().bind(),
     )
 }
 
