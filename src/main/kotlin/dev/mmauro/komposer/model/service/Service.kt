@@ -9,6 +9,7 @@ import dev.mmauro.komposer.model.workload.DependsOn
 import dev.mmauro.komposer.model.workload.EnvFile
 import dev.mmauro.komposer.model.workload.ImageReference
 import dev.mmauro.komposer.model.workload.Mount
+import dev.mmauro.komposer.model.workload.NetworkMode
 import dev.mmauro.komposer.model.workload.PortBinding
 import dev.mmauro.komposer.model.workload.PortExposure
 import dev.mmauro.komposer.model.workload.Workload
@@ -28,6 +29,7 @@ data class Service(
     override val ports: List<PortBinding>? = null,
     override val expose: List<PortExposure>? = null,
     override val volumes: List<Mount>? = null,
+    override val networkMode: NetworkMode? = null,
 ) : Keyed, Workload {
 
     internal object ListKeyedSerializer : Keyed.Serializer<Service>(serializer())

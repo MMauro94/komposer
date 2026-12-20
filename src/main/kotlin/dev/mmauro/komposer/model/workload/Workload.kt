@@ -12,4 +12,5 @@ interface Workload {
     val ports: List<PortBinding>?
     val expose: List<PortExposure>?
     val volumes: List<Mount>?
+    val networkMode: NetworkMode?
 }
