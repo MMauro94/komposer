@@ -18,4 +18,5 @@ interface Workload {
     val pid: PidMode?
     val capAdd: Set<Capability>?
     val capDrop: Set<Capability>?
+    val healthcheck: HealthCheck?
 }

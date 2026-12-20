@@ -9,6 +9,7 @@ import dev.mmauro.komposer.model.workload.Capability
 import dev.mmauro.komposer.model.workload.DependsOn
 import dev.mmauro.komposer.model.workload.Device
 import dev.mmauro.komposer.model.workload.EnvFile
+import dev.mmauro.komposer.model.workload.HealthCheck
 import dev.mmauro.komposer.model.workload.ImageReference
 import dev.mmauro.komposer.model.workload.Mount
 import dev.mmauro.komposer.model.workload.NetworkMode
@@ -39,6 +40,7 @@ data class Service(
     override val pid: PidMode? = null,
     override val capAdd: Set<Capability>? = null,
     override val capDrop: Set<Capability>? = null,
+    override val healthcheck: HealthCheck? = null,
 ) : Keyed, Workload {
 
     internal object ListKeyedSerializer : Keyed.Serializer<Service>(serializer())

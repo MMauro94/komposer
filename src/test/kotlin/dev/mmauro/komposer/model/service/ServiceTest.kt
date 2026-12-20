@@ -7,6 +7,7 @@ import dev.mmauro.komposer.model.workload.DependsOn
 import dev.mmauro.komposer.model.workload.build
 import dev.mmauro.komposer.model.workload.dependsOn
 import dev.mmauro.komposer.model.workload.device
+import dev.mmauro.komposer.model.workload.healthCheck
 import dev.mmauro.komposer.model.workload.imageReference
 import dev.mmauro.komposer.model.workload.mounts
 import dev.mmauro.komposer.model.workload.networkMode
@@ -61,6 +62,7 @@ private fun Arb.Companion.service(key: String) = arbitrary {
         pid = Arb.pidMode().orNull().bind(),
         capAdd = Arb.set(Arb.enum<Capability>(), 0..5).orNull().bind(),
         capDrop = Arb.set(Arb.enum<Capability>(), 0..5).orNull().bind(),
+        healthcheck = Arb.healthCheck().orNull().bind(),
     )
 }
 
