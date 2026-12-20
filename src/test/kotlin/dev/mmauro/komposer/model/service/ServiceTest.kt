@@ -1,6 +1,7 @@
 package dev.mmauro.komposer.model.service
 
 import dev.mmauro.komposer.model.ComposeArbsContext
+import dev.mmauro.komposer.model.absolutePath
 import dev.mmauro.komposer.model.dockerComposeEscapedString
 import dev.mmauro.komposer.model.labels
 import dev.mmauro.komposer.model.workload.Capability
@@ -16,6 +17,7 @@ import dev.mmauro.komposer.model.workload.networkMode
 import dev.mmauro.komposer.model.workload.pidMode
 import dev.mmauro.komposer.model.workload.portBinding
 import dev.mmauro.komposer.model.workload.portExposure
+import dev.mmauro.komposer.model.workload.signal
 import dev.mmauro.komposer.model.workload.ulimits
 import io.kotest.property.Arb
 import io.kotest.property.arbitrary.arbitrary
@@ -24,6 +26,7 @@ import io.kotest.property.arbitrary.constant
 import io.kotest.property.arbitrary.element
 import io.kotest.property.arbitrary.enum
 import io.kotest.property.arbitrary.filter
+import io.kotest.property.arbitrary.int
 import io.kotest.property.arbitrary.list
 import io.kotest.property.arbitrary.long
 import io.kotest.property.arbitrary.map
@@ -31,8 +34,13 @@ import io.kotest.property.arbitrary.orNull
 import io.kotest.property.arbitrary.pattern
 import io.kotest.property.arbitrary.set
 import me.saket.bytesize.binaryBytes
+import kotlin.time.Duration.Companion.milliseconds
 
 private const val MAX_SHM_SIZE = 1L shl 30
+private const val MAX_STOP_GRACE_PERIOD_MILLIS = 10L * 60 * 1000
+
+/** `0o777` */
+private const val MAX_UMASK = 0x1FF
 
 context(context: ComposeArbsContext)
 fun Arb.Companion.services() = arbitrary {
@@ -77,6 +85,15 @@ private fun Arb.Companion.service(key: String) = arbitrary {
         shmSize = Arb.long(0L..MAX_SHM_SIZE).map { it.binaryBytes }.orNull().bind(),
         user = Arb.pattern("[a-z_][a-z0-9_-]{0,15}(:[a-z_][a-z0-9_-]{0,15})?").orNull().bind(),
         labels = Arb.labels().orNull().bind(),
+        entrypoint = Arb.list(Arb.dockerComposeEscapedString(), 0..5).orNull().bind(),
+        workingDir = Arb.absolutePath().orNull().bind(),
+        init = Arb.boolean().orNull().bind(),
+        readOnly = Arb.boolean().orNull().bind(),
+        stdinOpen = Arb.boolean().orNull().bind(),
+        tty = Arb.boolean().orNull().bind(),
+        stopSignal = Arb.signal().orNull().bind(),
+        stopGracePeriod = Arb.long(1L..MAX_STOP_GRACE_PERIOD_MILLIS).map { it.milliseconds }.orNull().bind(),
+        umask = Arb.int(0..MAX_UMASK).map { it.toUShort() }.orNull().bind(),
     )
 }
 

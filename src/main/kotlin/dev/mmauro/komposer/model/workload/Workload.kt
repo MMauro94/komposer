@@ -1,6 +1,8 @@
 package dev.mmauro.komposer.model.workload
 
 import me.saket.bytesize.ByteSize
+import java.nio.file.Path
+import kotlin.time.Duration
 
 /**
  * Properties shared by services and jobs (`container_spec` and `workload_spec` in the compose spec).
@@ -28,4 +30,13 @@ interface Workload {
     val shmSize: ByteSize?
     val user: String?
     val labels: Map<String, String>?
+    val entrypoint: List<String>?
+    val workingDir: Path?
+    val init: Boolean?
+    val readOnly: Boolean?
+    val stdinOpen: Boolean?
+    val tty: Boolean?
+    val stopSignal: Signal?
+    val stopGracePeriod: Duration?
+    val umask: UShort?
 }

@@ -17,11 +17,16 @@ import dev.mmauro.komposer.model.workload.NetworkMode
 import dev.mmauro.komposer.model.workload.PidMode
 import dev.mmauro.komposer.model.workload.PortBinding
 import dev.mmauro.komposer.model.workload.PortExposure
+import dev.mmauro.komposer.model.workload.Signal
 import dev.mmauro.komposer.model.workload.Ulimits
 import dev.mmauro.komposer.model.workload.Workload
 import dev.mmauro.komposer.serializers.ByteSizeSerializer
+import dev.mmauro.komposer.serializers.DurationSerializer
+import dev.mmauro.komposer.serializers.PathSerializer
 import kotlinx.serialization.Serializable
 import me.saket.bytesize.ByteSize
+import java.nio.file.Path
+import kotlin.time.Duration
 
 @Serializable
 @AutoDsl(DockerComposeDsl::class)
@@ -53,6 +58,17 @@ data class Service(
     override val shmSize: ByteSize? = null,
     override val user: String? = null,
     override val labels: Map<String, String>? = null,
+    override val entrypoint: List<String>? = null,
+    @Serializable(with = PathSerializer::class)
+    override val workingDir: Path? = null,
+    override val init: Boolean? = null,
+    override val readOnly: Boolean? = null,
+    override val stdinOpen: Boolean? = null,
+    override val tty: Boolean? = null,
+    override val stopSignal: Signal? = null,
+    @Serializable(with = DurationSerializer::class)
+    override val stopGracePeriod: Duration? = null,
+    override val umask: UShort? = null,
 ) : Keyed, Workload {
 
     init {
