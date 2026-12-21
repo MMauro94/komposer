@@ -17,7 +17,7 @@ private val JSON = Json {
     encodeDefaults = false
 }
 
-@AutoDsl(DockerComposeDsl::class)
+@AutoDsl(KomposerDsl::class)
 @Serializable
 public data class DockerCompose(
     val name: String? = null,

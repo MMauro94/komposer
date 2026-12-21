@@ -2,7 +2,7 @@ package dev.mmauro.komposer.model.workload
 
 import at.asitplus.cidre.IpAddress
 import com.faendir.kotlin.autodsl.AutoDsl
-import dev.mmauro.komposer.DockerComposeDsl
+import dev.mmauro.komposer.KomposerDsl
 import dev.mmauro.komposer.model.Keyed
 import dev.mmauro.komposer.model.KeyedListSerializer
 import dev.mmauro.komposer.serializers.IpAddressSerializer
@@ -14,7 +14,7 @@ import kotlinx.serialization.Serializable
  * Attaches a workload to the top-level network with the given [key].
  */
 @Serializable
-@AutoDsl(DockerComposeDsl::class)
+@AutoDsl(KomposerDsl::class)
 public data class NetworkAttachment(
     override val key: String,
     val aliases: List<String>? = null,

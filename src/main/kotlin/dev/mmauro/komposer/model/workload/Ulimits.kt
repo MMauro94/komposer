@@ -1,7 +1,7 @@
 package dev.mmauro.komposer.model.workload
 
 import com.faendir.kotlin.autodsl.AutoDsl
-import dev.mmauro.komposer.DockerComposeDsl
+import dev.mmauro.komposer.KomposerDsl
 import dev.mmauro.komposer.serializers.KSerializerUnsupportedDeserialization
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
@@ -18,7 +18,7 @@ import kotlin.time.Duration.Companion.seconds
  * Resource limits for each process in the container (`setrlimit`). Values are passed to the kernel as-is.
  */
 @Serializable
-@AutoDsl(DockerComposeDsl::class)
+@AutoDsl(KomposerDsl::class)
 public data class Ulimits(
     /** Address space. */
     @SerialName("as")

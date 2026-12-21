@@ -4,7 +4,7 @@ import at.asitplus.cidre.IpAddress
 import at.asitplus.cidre.IpNetwork
 import com.faendir.kotlin.autodsl.AutoDsl
 import dev.mmauro.komposer.DockerComposeBuilder
-import dev.mmauro.komposer.DockerComposeDsl
+import dev.mmauro.komposer.KomposerDsl
 import dev.mmauro.komposer.model.Keyed
 import dev.mmauro.komposer.model.KeyedListSerializer
 import dev.mmauro.komposer.model.service.Service
@@ -13,7 +13,7 @@ import dev.mmauro.komposer.serializers.IpNetworkSerializer
 import dev.mmauro.komposer.serializers.StringKeyValueListSerializer
 import kotlinx.serialization.Serializable
 
-@AutoDsl(DockerComposeDsl::class)
+@AutoDsl(KomposerDsl::class)
 @Serializable
 public data class Network(
     override val key: String,
@@ -30,7 +30,7 @@ public data class Network(
     val labels: Map<String, String>? = null,
 ) : Keyed {
 
-    @AutoDsl(DockerComposeDsl::class)
+    @AutoDsl(KomposerDsl::class)
     @Serializable
     public data class Ipam(
         val driver: IpamDriver? = null,
@@ -38,7 +38,7 @@ public data class Network(
         val options: Map<String, String>? = null,
     ) {
 
-        @AutoDsl(DockerComposeDsl::class)
+        @AutoDsl(KomposerDsl::class)
         @Serializable
         public data class Config(
             @Serializable(with = IpNetworkSerializer::class)

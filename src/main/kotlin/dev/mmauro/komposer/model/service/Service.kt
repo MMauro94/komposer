@@ -3,7 +3,7 @@ package dev.mmauro.komposer.model.service
 import at.asitplus.cidre.IpAddress
 import com.faendir.kotlin.autodsl.AutoDsl
 import dev.mmauro.komposer.DockerComposeBuilder
-import dev.mmauro.komposer.DockerComposeDsl
+import dev.mmauro.komposer.KomposerDsl
 import dev.mmauro.komposer.model.Keyed
 import dev.mmauro.komposer.model.KeyedListSerializer
 import dev.mmauro.komposer.model.workload.Build
@@ -37,7 +37,7 @@ import java.nio.file.Path
 import kotlin.time.Duration
 
 @Serializable
-@AutoDsl(DockerComposeDsl::class)
+@AutoDsl(KomposerDsl::class)
 public data class Service(
     override val key: String,
     override val build: Build? = null,

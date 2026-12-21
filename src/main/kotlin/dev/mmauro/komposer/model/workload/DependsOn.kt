@@ -1,14 +1,14 @@
 package dev.mmauro.komposer.model.workload
 
 import com.faendir.kotlin.autodsl.AutoDsl
-import dev.mmauro.komposer.DockerComposeDsl
+import dev.mmauro.komposer.KomposerDsl
 import dev.mmauro.komposer.model.service.Service
 import dev.mmauro.komposer.model.service.ServiceBuilder
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
 @Serializable
-@AutoDsl(DockerComposeDsl::class)
+@AutoDsl(KomposerDsl::class)
 public data class DependsOn(
     val condition: Condition,
     val restart: Boolean? = null,

@@ -1,7 +1,7 @@
 package dev.mmauro.komposer.model.workload
 
 import com.faendir.kotlin.autodsl.AutoDsl
-import dev.mmauro.komposer.DockerComposeDsl
+import dev.mmauro.komposer.KomposerDsl
 import dev.mmauro.komposer.model.service.ServiceBuilder
 import dev.mmauro.komposer.serializers.KSerializerUnsupportedDeserialization
 import kotlinx.serialization.Serializable
@@ -10,7 +10,7 @@ import kotlinx.serialization.descriptors.PrimitiveSerialDescriptor
 import kotlinx.serialization.encoding.Encoder
 
 @Serializable(with = PortExposure.Serializer::class)
-@AutoDsl(DockerComposeDsl::class)
+@AutoDsl(KomposerDsl::class)
 public data class PortExposure(
     val port: PortRange,
     val protocol: NetworkProtocol? = null,

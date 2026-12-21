@@ -1,7 +1,7 @@
 package dev.mmauro.komposer.model.workload
 
 import com.faendir.kotlin.autodsl.AutoDsl
-import dev.mmauro.komposer.DockerComposeDsl
+import dev.mmauro.komposer.KomposerDsl
 import dev.mmauro.komposer.model.service.ServiceBuilder
 import dev.mmauro.komposer.serializers.KSerializerUnsupportedDeserialization
 import kotlinx.serialization.Serializable
@@ -17,7 +17,7 @@ public sealed interface Device
 /**
  * `HOST_PATH[:CONTAINER_PATH][:CGROUP_PERMISSIONS]`. A missing [containerPath] means the same as [hostPath].
  */
-@AutoDsl(DockerComposeDsl::class)
+@AutoDsl(KomposerDsl::class)
 public data class DeviceBinding(
     val hostPath: Path,
     val containerPath: Path? = null,
@@ -50,7 +50,7 @@ public data class DeviceBinding(
 /**
  * A [CDI](https://github.com/cncf-tags/container-device-interface) device: `VENDOR/CLASS=NAME`.
  */
-@AutoDsl(DockerComposeDsl::class)
+@AutoDsl(KomposerDsl::class)
 public data class CdiDevice(
     val vendor: String,
     val deviceClass: String,

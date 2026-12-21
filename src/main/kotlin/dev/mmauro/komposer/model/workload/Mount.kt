@@ -3,7 +3,7 @@
 package dev.mmauro.komposer.model.workload
 
 import com.faendir.kotlin.autodsl.AutoDsl
-import dev.mmauro.komposer.DockerComposeDsl
+import dev.mmauro.komposer.KomposerDsl
 import dev.mmauro.komposer.model.service.ServiceBuilder
 import dev.mmauro.komposer.model.service.service
 import dev.mmauro.komposer.model.volume.Volume
@@ -23,7 +23,7 @@ public sealed interface Mount {
 
 @Serializable
 @SerialName("bind")
-@AutoDsl(DockerComposeDsl::class)
+@AutoDsl(KomposerDsl::class)
 public data class BindMount(
     val source: Path,
     override val target: Path,
@@ -33,7 +33,7 @@ public data class BindMount(
 ) : Mount {
 
     @Serializable
-    @AutoDsl(DockerComposeDsl::class)
+    @AutoDsl(KomposerDsl::class)
     public data class BindOptions(
         val propagation: PropagationMode? = null,
         val createHostPath: Boolean? = null,
@@ -63,7 +63,7 @@ public data class BindMount(
 
 @Serializable
 @SerialName("volume")
-@AutoDsl(DockerComposeDsl::class)
+@AutoDsl(KomposerDsl::class)
 public data class VolumeMount(
     @SerialName("source")
     val volumeName: String,
@@ -74,7 +74,7 @@ public data class VolumeMount(
 ) : Mount {
 
     @Serializable
-    @AutoDsl(DockerComposeDsl::class)
+    @AutoDsl(KomposerDsl::class)
     public data class VolumeOptions(
         val nocopy: Boolean? = null,
         val subpath: Path? = null,
@@ -83,7 +83,7 @@ public data class VolumeMount(
 
 @Serializable
 @SerialName("tmpfs")
-@AutoDsl(DockerComposeDsl::class)
+@AutoDsl(KomposerDsl::class)
 public data class TmpfsMount(
     override val target: Path,
     override val readOnly: Boolean? = null,
@@ -92,7 +92,7 @@ public data class TmpfsMount(
 ) : Mount {
 
     @Serializable
-    @AutoDsl(DockerComposeDsl::class)
+    @AutoDsl(KomposerDsl::class)
     public data class TmpfsOptions(
         @Serializable(with = ByteSizeSerializer::class)
         val size: ByteSize? = null,
