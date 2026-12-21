@@ -10,6 +10,7 @@ import io.kotest.property.Arb
 import io.kotest.property.arbitrary.arbitrary
 import io.kotest.property.arbitrary.boolean
 import io.kotest.property.arbitrary.choice
+import io.kotest.property.arbitrary.constant
 import io.kotest.property.arbitrary.element
 import io.kotest.property.arbitrary.filter
 import io.kotest.property.arbitrary.list
@@ -40,7 +41,7 @@ private fun Arb.Companion.network(key: String) = arbitrary {
 
 private fun Arb.Companion.ipam() = arbitrary {
     Network.Ipam(
-        driver = Arb.driver().orNull().bind(),
+        driver = Arb.ipamDriver().orNull().bind(),
         config = Arb.list(Arb.networkIpamConfig(), range = 0..5).orNull().bind(),
         options = Arb.driverOpts().orNull().bind(),
     )
@@ -74,15 +75,6 @@ private fun Arb.Companion.networkIpamConfig() = arbitrary {
 
 private fun Arb.Companion.name() = Arb.pattern("[a-zA-Z0-9][a-zA-Z0-9_.-]*")
 
-private fun Arb.Companion.driver() = Arb.element(
-    "bridge",
-    "host",
-    "none",
-    "overlay",
-    "macvlan",
-    "ipvlan",
-)
-
 private fun Arb.Companion.networkDriver(): Arb<NetworkDriver> = Arb.choice(
     Arb.element(
         NetworkDriver.Bridge,
@@ -93,6 +85,11 @@ private fun Arb.Companion.networkDriver(): Arb<NetworkDriver> = Arb.choice(
         NetworkDriver.Ipvlan,
     ),
     Arb.pluginName().map { NetworkDriver.Plugin(it) },
+)
+
+private fun Arb.Companion.ipamDriver(): Arb<IpamDriver> = Arb.choice(
+    Arb.constant(IpamDriver.Default),
+    Arb.pluginName().map { IpamDriver.Plugin(it) },
 )
 
 fun Arb.Companion.networkKey() = Arb.pattern("[a-zA-Z0-9][a-zA-Z0-9_.-]*")

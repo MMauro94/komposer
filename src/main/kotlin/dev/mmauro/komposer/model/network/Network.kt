@@ -32,7 +32,7 @@ data class Network(
     @AutoDsl(DockerComposeDsl::class)
     @Serializable
     data class Ipam(
-        val driver: String? = null,
+        val driver: IpamDriver? = null,
         val config: List<Config>? = null,
         val options: Map<String, String>? = null,
     ) {
