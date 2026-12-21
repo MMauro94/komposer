@@ -2,11 +2,12 @@ package dev.mmauro.komposer.model.workload
 
 import io.kotest.property.Arb
 import io.kotest.property.arbitrary.arbitrary
+import io.kotest.property.arbitrary.choice
+import io.kotest.property.arbitrary.domain
 import io.kotest.property.arbitrary.file
 import io.kotest.property.arbitrary.list
 import io.kotest.property.arbitrary.map
 import io.kotest.property.arbitrary.orNull
-import kotlin.io.path.Path
 
 fun Arb.Companion.build() = arbitrary {
     Build(
@@ -16,4 +17,7 @@ fun Arb.Companion.build() = arbitrary {
     )
 }
 
-private fun Arb.Companion.context() = Arb.file().map { Path(it.toString().replace("$", "$$")) }
+private fun Arb.Companion.context() = Arb.choice(
+    Arb.file().map { it.toString().replace("$", "$$") },
+    Arb.domain().map { "https://$it/repo.git" },
+)
