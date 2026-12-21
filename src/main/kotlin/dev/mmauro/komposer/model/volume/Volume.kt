@@ -11,7 +11,7 @@ import kotlinx.serialization.Serializable
 @AutoDsl(DockerComposeDsl::class)
 data class Volume(
     override val key: String,
-    val driver: String? = null,
+    val driver: VolumeDriver? = null,
     val driverOpts: Map<String, String>? = null,
     val external: Boolean? = null,
     @Serializable(with = KeyValueListSerializer::class)
