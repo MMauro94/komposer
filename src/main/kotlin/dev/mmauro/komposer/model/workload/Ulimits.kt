@@ -123,8 +123,8 @@ public data class Ulimits(
     })
 }
 
-@Suppress("UnusedReceiverParameter")
-public fun <T : Comparable<T>> UlimitsBuilder.limit(value: T): Ulimits.Limit<T> = Ulimits.Limit(value, value)
+context(_: UlimitsBuilder)
+public fun <T : Comparable<T>> limit(value: T): Ulimits.Limit<T> = Ulimits.Limit(value, value)
 
-@Suppress("UnusedReceiverParameter")
-public fun <T : Comparable<T>> UlimitsBuilder.unlimited(): Ulimits.Limit<T> = Ulimits.Limit(null, null)
+context(_: UlimitsBuilder)
+public fun <T : Comparable<T>> unlimited(): Ulimits.Limit<T> = Ulimits.Limit(null, null)
