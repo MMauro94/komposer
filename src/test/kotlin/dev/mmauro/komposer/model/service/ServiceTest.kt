@@ -7,6 +7,7 @@ import dev.mmauro.komposer.model.labels
 import dev.mmauro.komposer.model.network.ipAddress
 import dev.mmauro.komposer.model.workload.Capability
 import dev.mmauro.komposer.model.workload.DependsOn
+import dev.mmauro.komposer.model.workload.Percent
 import dev.mmauro.komposer.model.workload.build
 import dev.mmauro.komposer.model.workload.dependsOn
 import dev.mmauro.komposer.model.workload.device
@@ -107,7 +108,7 @@ private fun Arb.Companion.service(key: String) = arbitrary {
         extraHosts = Arb.extraHosts().orNull().bind(),
         macAddress = Arb.pattern("([0-9a-f]{2}:){5}[0-9a-f]{2}").orNull().bind(),
         cpuCount = Arb.long(1L..64L).orNull().bind(),
-        cpuPercent = Arb.int(0..100).orNull().bind(),
+        cpuPercent = Arb.int(0..100).map { Percent(it) }.orNull().bind(),
         cpuShares = Arb.long(2L..262_144L).orNull().bind(),
         cpuPeriod = Arb.long(1_000L..1_000_000L).map { it.microseconds }.orNull().bind(),
         cpuQuota = Arb.long(1_000L..1_000_000L).map { it.microseconds }.orNull().bind(),
@@ -118,7 +119,7 @@ private fun Arb.Companion.service(key: String) = arbitrary {
         memLimit = Arb.long(0L..MAX_MEMORY).map { it.binaryBytes }.orNull().bind(),
         memReservation = Arb.long(0L..MAX_MEMORY).map { it.binaryBytes }.orNull().bind(),
         memswapLimit = Arb.long(0L..MAX_MEMORY).map { it.binaryBytes }.orNull().bind(),
-        memSwappiness = Arb.int(0..100).orNull().bind(),
+        memSwappiness = Arb.int(0..100).map { Percent(it) }.orNull().bind(),
         oomKillDisable = Arb.boolean().orNull().bind(),
         oomScoreAdj = Arb.int(-1000..1000).orNull().bind(),
         pidsLimit = Arb.long(-1L..4096L).orNull().bind(),

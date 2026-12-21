@@ -47,7 +47,7 @@ public interface Workload {
     public val extraHosts: Map<String, Set<HostAddress>>?
     public val macAddress: String?
     public val cpuCount: Long?
-    public val cpuPercent: Int?
+    public val cpuPercent: Percent?
     public val cpuShares: Long?
     public val cpuPeriod: Duration?
     public val cpuQuota: Duration?
@@ -58,7 +58,7 @@ public interface Workload {
     public val memLimit: ByteSize?
     public val memReservation: ByteSize?
     public val memswapLimit: ByteSize?
-    public val memSwappiness: Int?
+    public val memSwappiness: Percent?
     public val oomKillDisable: Boolean?
     public val oomScoreAdj: Int?
     public val pidsLimit: Long?

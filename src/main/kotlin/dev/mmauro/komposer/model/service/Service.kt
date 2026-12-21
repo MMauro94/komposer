@@ -19,6 +19,7 @@ import dev.mmauro.komposer.model.workload.ImageReference
 import dev.mmauro.komposer.model.workload.Mount
 import dev.mmauro.komposer.model.workload.NetworkAttachment
 import dev.mmauro.komposer.model.workload.NetworkMode
+import dev.mmauro.komposer.model.workload.Percent
 import dev.mmauro.komposer.model.workload.PidMode
 import dev.mmauro.komposer.model.workload.PortBinding
 import dev.mmauro.komposer.model.workload.PortExposure
@@ -94,7 +95,7 @@ public data class Service(
     override val extraHosts: Map<String, Set<HostAddress>>? = null,
     override val macAddress: String? = null,
     override val cpuCount: Long? = null,
-    override val cpuPercent: Int? = null,
+    override val cpuPercent: Percent? = null,
     override val cpuShares: Long? = null,
     @Serializable(with = MicrosecondsSerializer::class)
     override val cpuPeriod: Duration? = null,
@@ -112,7 +113,7 @@ public data class Service(
     override val memReservation: ByteSize? = null,
     @Serializable(with = ByteSizeSerializer::class)
     override val memswapLimit: ByteSize? = null,
-    override val memSwappiness: Int? = null,
+    override val memSwappiness: Percent? = null,
     override val oomKillDisable: Boolean? = null,
     override val oomScoreAdj: Int? = null,
     override val pidsLimit: Long? = null,
@@ -120,8 +121,6 @@ public data class Service(
 
     init {
         require(networkMode == null || networks.isNullOrEmpty()) { "network_mode and networks must not be both set" }
-        require(cpuPercent == null || cpuPercent in 0..100) { "cpu_percent must be in 0..100" }
-        require(memSwappiness == null || memSwappiness in 0..100) { "mem_swappiness must be in 0..100" }
         require(oomScoreAdj == null || oomScoreAdj in MIN_OOM_SCORE_ADJ..MAX_OOM_SCORE_ADJ) {
             "oom_score_adj must be in $MIN_OOM_SCORE_ADJ..$MAX_OOM_SCORE_ADJ"
         }
