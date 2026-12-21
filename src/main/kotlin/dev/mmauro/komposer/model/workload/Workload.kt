@@ -55,4 +55,11 @@ public interface Workload {
     public val cpuRtRuntime: Duration?
     public val cpus: Double?
     public val cpuset: String?
+    public val memLimit: ByteSize?
+    public val memReservation: ByteSize?
+    public val memswapLimit: ByteSize?
+    public val memSwappiness: Int?
+    public val oomKillDisable: Boolean?
+    public val oomScoreAdj: Int?
+    public val pidsLimit: Long?
 }

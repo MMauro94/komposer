@@ -37,6 +37,9 @@ import me.saket.bytesize.ByteSize
 import java.nio.file.Path
 import kotlin.time.Duration
 
+private const val MIN_OOM_SCORE_ADJ = -1000
+private const val MAX_OOM_SCORE_ADJ = 1000
+
 @Serializable
 @AutoDsl(KomposerDsl::class)
 public data class Service(
@@ -103,11 +106,25 @@ public data class Service(
     override val cpuRtRuntime: Duration? = null,
     override val cpus: Double? = null,
     override val cpuset: String? = null,
+    @Serializable(with = ByteSizeSerializer::class)
+    override val memLimit: ByteSize? = null,
+    @Serializable(with = ByteSizeSerializer::class)
+    override val memReservation: ByteSize? = null,
+    @Serializable(with = ByteSizeSerializer::class)
+    override val memswapLimit: ByteSize? = null,
+    override val memSwappiness: Int? = null,
+    override val oomKillDisable: Boolean? = null,
+    override val oomScoreAdj: Int? = null,
+    override val pidsLimit: Long? = null,
 ) : Keyed, Workload {
 
     init {
         require(networkMode == null || networks.isNullOrEmpty()) { "network_mode and networks must not be both set" }
         require(cpuPercent == null || cpuPercent in 0..100) { "cpu_percent must be in 0..100" }
+        require(memSwappiness == null || memSwappiness in 0..100) { "mem_swappiness must be in 0..100" }
+        require(oomScoreAdj == null || oomScoreAdj in MIN_OOM_SCORE_ADJ..MAX_OOM_SCORE_ADJ) {
+            "oom_score_adj must be in $MIN_OOM_SCORE_ADJ..$MAX_OOM_SCORE_ADJ"
+        }
     }
 
     internal object ListKeyedSerializer : KeyedListSerializer<Service>(serializer())

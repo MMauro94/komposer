@@ -43,6 +43,7 @@ import kotlin.time.Duration.Companion.microseconds
 import kotlin.time.Duration.Companion.milliseconds
 
 private const val MAX_SHM_SIZE = 1L shl 30
+private const val MAX_MEMORY = 1L shl 34
 private const val MAX_STOP_GRACE_PERIOD_MILLIS = 10L * 60 * 1000
 
 context(context: ComposeArbsContext)
@@ -114,6 +115,13 @@ private fun Arb.Companion.service(key: String) = arbitrary {
         cpuRtRuntime = Arb.long(1_000L..1_000_000L).map { it.microseconds }.orNull().bind(),
         cpus = Arb.int(1..800).map { it / 100.0 }.orNull().bind(),
         cpuset = Arb.element("0", "0-3", "0,2", "1-2,4").orNull().bind(),
+        memLimit = Arb.long(0L..MAX_MEMORY).map { it.binaryBytes }.orNull().bind(),
+        memReservation = Arb.long(0L..MAX_MEMORY).map { it.binaryBytes }.orNull().bind(),
+        memswapLimit = Arb.long(0L..MAX_MEMORY).map { it.binaryBytes }.orNull().bind(),
+        memSwappiness = Arb.int(0..100).orNull().bind(),
+        oomKillDisable = Arb.boolean().orNull().bind(),
+        oomScoreAdj = Arb.int(-1000..1000).orNull().bind(),
+        pidsLimit = Arb.long(-1L..4096L).orNull().bind(),
     )
 }
 
