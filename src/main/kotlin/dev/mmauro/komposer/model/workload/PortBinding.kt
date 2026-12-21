@@ -3,6 +3,7 @@ package dev.mmauro.komposer.model.workload
 import at.asitplus.cidre.IpAddress
 import com.faendir.kotlin.autodsl.AutoDsl
 import dev.mmauro.komposer.KomposerDsl
+import dev.mmauro.komposer.model.service.ServiceBuilder
 import dev.mmauro.komposer.serializers.KSerializerUnsupportedDeserialization
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.descriptors.PrimitiveKind
@@ -45,5 +46,17 @@ public data class PortBinding(
             }
             encoder.encodeString(encoded)
         }
+    }
+}
+
+public fun ServiceBuilder.port(
+    hostPort: UShort,
+    containerPort: UShort,
+    initializer: PortBindingBuilder.() -> Unit = {},
+): PortBinding {
+    return port {
+        this.hostPort = PortRange(Port(hostPort))
+        this.containerPort = PortRange(Port(containerPort))
+        initializer()
     }
 }
