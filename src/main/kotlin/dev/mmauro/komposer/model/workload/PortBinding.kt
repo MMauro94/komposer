@@ -18,7 +18,6 @@ public data class PortBinding(
     val protocol: NetworkProtocol? = null,
 ) {
     init {
-        require(hostIp == null || hostPort != null) { "host IP requires a host port" }
         require(hostPort == null || hostPort.size == containerPort.size || containerPort.size == 1u) {
             "host and container port ranges must have the same size, or the container port must be a single port"
         }
@@ -29,13 +28,13 @@ public data class PortBinding(
 
         override fun serialize(encoder: Encoder, value: PortBinding) {
             val encoded = buildString {
-                if (value.hostPort != null) {
+                if (value.hostIp != null || value.hostPort != null) {
                     when (value.hostIp) {
                         is IpAddress.V6 -> append("[${value.hostIp}]:")
                         is IpAddress.V4 -> append("${value.hostIp}:")
                         else -> Unit
                     }
-                    append(value.hostPort.toString())
+                    value.hostPort?.let { append(it.toString()) }
                     append(':')
                 }
                 append(value.containerPort.toString())
