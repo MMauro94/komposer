@@ -10,10 +10,11 @@ plugins {
     alias(libs.plugins.detekt)
     alias(libs.plugins.ktlint)
 
-    // Versioning, documentation
+    // Versioning, documentation, publishing
     alias(libs.plugins.gitver)
     alias(libs.plugins.dokka)
     alias(libs.plugins.dokka.versioning.gitver)
+    alias(libs.plugins.mavenPublish)
 }
 
 group = "dev.mmauro"
@@ -65,4 +66,40 @@ detekt {
 
 tasks.test {
     useJUnitPlatform()
+}
+
+mavenPublishing {
+    publishToMavenCentral()
+    signAllPublications()
+
+    coordinates(project.group.toString(), project.name, project.version.toString())
+
+    pom {
+        name = "komposer"
+        description = "Type-safe Kotlin DSL for writing Docker Compose files."
+        inceptionYear = "2026"
+        url = "https://github.com/MMauro94/komposer/"
+        licenses {
+            license {
+                name = "GNU General Public License v3.0"
+                url = "https://www.gnu.org/licenses/gpl-3.0.html"
+                distribution = "https://www.gnu.org/licenses/gpl-3.0.html"
+            }
+        }
+        developers {
+            developer {
+                id = "MMauro94"
+                name = "Mauro Molin"
+                email = "molin.mauro@gmail.com"
+                url = "https://github.com/MMauro94"
+                organization = "Mauro94"
+                organizationUrl = "https://github.com/Mauro94"
+            }
+        }
+        scm {
+            url = "https://github.com/MMauro94/komposer"
+            connection = "scm:git:git://github.com/MMauro94/komposer.git"
+            developerConnection = "scm:git:ssh://github.com:MMauro94/komposer.git"
+        }
+    }
 }

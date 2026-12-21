@@ -12,6 +12,7 @@ kotlinx-serialization = "1.13.0"
 kotest = "6.2.7"
 ksp = "2.3.16"
 ktlint-plugin = "15.0.0"
+mavenPublish = "0.37.0"
 
 [libraries]
 autodsl-annotations = { module = "com.faendir.kotlin.autodsl:annotations", version.ref = "autodsl" }
@@ -36,3 +37,4 @@ ktlint = { id = "org.jlleitschuh.gradle.ktlint", version.ref = "ktlint-plugin" }
 kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
 kotlinx-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
 ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
+mavenPublish = { id = "com.vanniktech.maven.publish", version.ref = "mavenPublish" }
