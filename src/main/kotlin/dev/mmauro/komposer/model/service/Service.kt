@@ -24,8 +24,8 @@ import dev.mmauro.komposer.model.workload.User
 import dev.mmauro.komposer.model.workload.Workload
 import dev.mmauro.komposer.serializers.ByteSizeSerializer
 import dev.mmauro.komposer.serializers.DurationSerializer
-import dev.mmauro.komposer.serializers.KeyValueListSerializer
 import dev.mmauro.komposer.serializers.PathSerializer
+import dev.mmauro.komposer.serializers.StringKeyValueListSerializer
 import kotlinx.serialization.Serializable
 import me.saket.bytesize.ByteSize
 import java.nio.file.Path
@@ -41,7 +41,7 @@ data class Service(
     val restart: RestartPolicy? = null,
     override val dependsOn: Map<String, DependsOn>? = null,
     override val envFile: List<EnvFile>? = null,
-    @Serializable(with = KeyValueListSerializer::class)
+    @Serializable(with = StringKeyValueListSerializer::class)
     override val environment: Map<String, String>? = null,
     override val ports: List<PortBinding>? = null,
     override val expose: List<PortExposure>? = null,
@@ -61,7 +61,7 @@ data class Service(
     @Serializable(with = ByteSizeSerializer::class)
     override val shmSize: ByteSize? = null,
     override val user: User? = null,
-    @Serializable(with = KeyValueListSerializer::class)
+    @Serializable(with = StringKeyValueListSerializer::class)
     override val labels: Map<String, String>? = null,
     override val entrypoint: List<String>? = null,
     @Serializable(with = PathSerializer::class)

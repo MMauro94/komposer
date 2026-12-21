@@ -4,7 +4,7 @@ import com.faendir.kotlin.autodsl.AutoDsl
 import dev.mmauro.komposer.DockerComposeBuilder
 import dev.mmauro.komposer.DockerComposeDsl
 import dev.mmauro.komposer.model.Keyed
-import dev.mmauro.komposer.serializers.KeyValueListSerializer
+import dev.mmauro.komposer.serializers.StringKeyValueListSerializer
 import kotlinx.serialization.Serializable
 
 @Serializable
@@ -14,7 +14,7 @@ data class Volume(
     val driver: VolumeDriver? = null,
     val driverOpts: Map<String, String>? = null,
     val external: Boolean? = null,
-    @Serializable(with = KeyValueListSerializer::class)
+    @Serializable(with = StringKeyValueListSerializer::class)
     val labels: Map<String, String>? = null,
     val name: String? = null,
 ) : Keyed {

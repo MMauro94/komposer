@@ -9,7 +9,7 @@ import dev.mmauro.komposer.model.Keyed
 import dev.mmauro.komposer.model.service.Service
 import dev.mmauro.komposer.serializers.IpAddressSerializer
 import dev.mmauro.komposer.serializers.IpNetworkSerializer
-import dev.mmauro.komposer.serializers.KeyValueListSerializer
+import dev.mmauro.komposer.serializers.StringKeyValueListSerializer
 import kotlinx.serialization.Serializable
 
 @AutoDsl(DockerComposeDsl::class)
@@ -25,7 +25,7 @@ data class Network(
     val enableIpv6: Boolean? = null,
     val ipam: Ipam? = null,
     val internal: Boolean? = null,
-    @Serializable(with = KeyValueListSerializer::class)
+    @Serializable(with = StringKeyValueListSerializer::class)
     val labels: Map<String, String>? = null,
 ) : Keyed {
 
