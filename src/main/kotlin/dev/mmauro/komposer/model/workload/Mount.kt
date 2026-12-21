@@ -96,17 +96,10 @@ data class TmpfsMount(
     data class TmpfsOptions(
         @Serializable(with = ByteSizeSerializer::class)
         val size: ByteSize? = null,
-        /** Unix permission bits, e.g. `"1777".toUShort(8)`. */
-        val mode: UShort? = null,
+        val mode: FileMode? = null,
     ) {
         init {
             require(size == null || size.inWholeBytes >= 0) { "tmpfs size must not be negative: $size" }
-            require(mode == null || mode <= MAX_MODE) { "invalid tmpfs mode: ${mode?.toString(radix = 8)}" }
-        }
-
-        companion object {
-            /** `0o7777` */
-            private const val MAX_MODE: UShort = 0xFFFu
         }
     }
 }

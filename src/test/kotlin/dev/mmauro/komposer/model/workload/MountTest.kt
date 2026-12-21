@@ -9,7 +9,6 @@ import io.kotest.property.arbitrary.boolean
 import io.kotest.property.arbitrary.choice
 import io.kotest.property.arbitrary.element
 import io.kotest.property.arbitrary.enum
-import io.kotest.property.arbitrary.int
 import io.kotest.property.arbitrary.list
 import io.kotest.property.arbitrary.long
 import io.kotest.property.arbitrary.map
@@ -17,7 +16,6 @@ import io.kotest.property.arbitrary.orNull
 import me.saket.bytesize.binaryBytes
 
 private const val MAX_TMPFS_SIZE = 1L shl 30
-private const val MAX_MODE = 0xFFF
 
 /** Mounts with unique targets. Volume mounts only reference volumes in [ComposeArbsContext.volumeKeys]. */
 context(context: ComposeArbsContext)
@@ -65,7 +63,7 @@ private fun Arb.Companion.tmpfsMount() = arbitrary {
         options = arbitrary {
             TmpfsMount.TmpfsOptions(
                 size = Arb.long(0L..MAX_TMPFS_SIZE).map { it.binaryBytes }.orNull().bind(),
-                mode = Arb.int(0..MAX_MODE).map { it.toUShort() }.orNull().bind(),
+                mode = Arb.fileMode().orNull().bind(),
             )
         }.orNull().bind(),
     )

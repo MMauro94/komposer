@@ -9,6 +9,7 @@ import dev.mmauro.komposer.model.workload.Capability
 import dev.mmauro.komposer.model.workload.DependsOn
 import dev.mmauro.komposer.model.workload.Device
 import dev.mmauro.komposer.model.workload.EnvFile
+import dev.mmauro.komposer.model.workload.FileMode
 import dev.mmauro.komposer.model.workload.HealthCheck
 import dev.mmauro.komposer.model.workload.ImageReference
 import dev.mmauro.komposer.model.workload.Mount
@@ -71,7 +72,7 @@ data class Service(
     override val stopSignal: Signal? = null,
     @Serializable(with = DurationSerializer::class)
     override val stopGracePeriod: Duration? = null,
-    override val umask: UShort? = null,
+    override val umask: FileMode? = null,
 ) : Keyed, Workload {
 
     init {

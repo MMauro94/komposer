@@ -9,6 +9,7 @@ import dev.mmauro.komposer.model.workload.DependsOn
 import dev.mmauro.komposer.model.workload.build
 import dev.mmauro.komposer.model.workload.dependsOn
 import dev.mmauro.komposer.model.workload.device
+import dev.mmauro.komposer.model.workload.fileMode
 import dev.mmauro.komposer.model.workload.healthCheck
 import dev.mmauro.komposer.model.workload.imageReference
 import dev.mmauro.komposer.model.workload.mounts
@@ -26,7 +27,6 @@ import io.kotest.property.arbitrary.constant
 import io.kotest.property.arbitrary.element
 import io.kotest.property.arbitrary.enum
 import io.kotest.property.arbitrary.filter
-import io.kotest.property.arbitrary.int
 import io.kotest.property.arbitrary.list
 import io.kotest.property.arbitrary.long
 import io.kotest.property.arbitrary.map
@@ -38,9 +38,6 @@ import kotlin.time.Duration.Companion.milliseconds
 
 private const val MAX_SHM_SIZE = 1L shl 30
 private const val MAX_STOP_GRACE_PERIOD_MILLIS = 10L * 60 * 1000
-
-/** `0o777` */
-private const val MAX_UMASK = 0x1FF
 
 context(context: ComposeArbsContext)
 fun Arb.Companion.services() = arbitrary {
@@ -94,7 +91,7 @@ private fun Arb.Companion.service(key: String) = arbitrary {
         tty = Arb.boolean().orNull().bind(),
         stopSignal = Arb.signal().orNull().bind(),
         stopGracePeriod = Arb.long(1L..MAX_STOP_GRACE_PERIOD_MILLIS).map { it.milliseconds }.orNull().bind(),
-        umask = Arb.int(0..MAX_UMASK).map { it.toUShort() }.orNull().bind(),
+        umask = Arb.fileMode().orNull().bind(),
     )
 }
 

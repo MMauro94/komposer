@@ -38,5 +38,5 @@ interface Workload {
     val tty: Boolean?
     val stopSignal: Signal?
     val stopGracePeriod: Duration?
-    val umask: UShort?
+    val umask: FileMode?
 }
