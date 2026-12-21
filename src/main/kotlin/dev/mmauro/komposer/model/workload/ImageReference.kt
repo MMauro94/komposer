@@ -15,6 +15,7 @@ data class ImageReference(
     val name: String,
     val registry: String? = null,
     val tag: String? = null,
+    val digest: String? = null,
 ) {
 
     override fun toString() = buildString {
@@ -26,6 +27,10 @@ data class ImageReference(
         if (tag != null) {
             append(':')
             append(tag)
+        }
+        if (digest != null) {
+            append('@')
+            append(digest)
         }
     }
 
