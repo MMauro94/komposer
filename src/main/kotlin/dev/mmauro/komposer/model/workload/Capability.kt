@@ -6,7 +6,7 @@ import kotlinx.serialization.Serializable
  * Linux [capabilities](https://man7.org/linux/man-pages/man7/capabilities.7.html), without the `CAP_` prefix.
  */
 @Serializable
-enum class Capability {
+public enum class Capability {
     ALL,
     AUDIT_CONTROL,
     AUDIT_READ,

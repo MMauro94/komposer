@@ -1,6 +1,6 @@
 package dev.mmauro.komposer.model.workload
 
-enum class NetworkProtocol {
+public enum class NetworkProtocol {
     TCP,
     UDP,
 }

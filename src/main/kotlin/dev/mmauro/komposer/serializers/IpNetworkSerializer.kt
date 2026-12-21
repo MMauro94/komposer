@@ -8,7 +8,7 @@ import kotlinx.serialization.descriptors.SerialDescriptor
 import kotlinx.serialization.encoding.Decoder
 import kotlinx.serialization.encoding.Encoder
 
-object IpNetworkSerializer : KSerializer<IpNetwork<*, *>> {
+internal object IpNetworkSerializer : KSerializer<IpNetwork<*, *>> {
 
     override val descriptor: SerialDescriptor =
         PrimitiveSerialDescriptor("IpNetwork", PrimitiveKind.STRING)

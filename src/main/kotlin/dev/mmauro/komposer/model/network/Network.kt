@@ -6,6 +6,7 @@ import com.faendir.kotlin.autodsl.AutoDsl
 import dev.mmauro.komposer.DockerComposeBuilder
 import dev.mmauro.komposer.DockerComposeDsl
 import dev.mmauro.komposer.model.Keyed
+import dev.mmauro.komposer.model.KeyedListSerializer
 import dev.mmauro.komposer.model.service.Service
 import dev.mmauro.komposer.serializers.IpAddressSerializer
 import dev.mmauro.komposer.serializers.IpNetworkSerializer
@@ -14,7 +15,7 @@ import kotlinx.serialization.Serializable
 
 @AutoDsl(DockerComposeDsl::class)
 @Serializable
-data class Network(
+public data class Network(
     override val key: String,
     val name: String? = null,
     val driver: NetworkDriver? = null,
@@ -31,7 +32,7 @@ data class Network(
 
     @AutoDsl(DockerComposeDsl::class)
     @Serializable
-    data class Ipam(
+    public data class Ipam(
         val driver: IpamDriver? = null,
         val config: List<Config>? = null,
         val options: Map<String, String>? = null,
@@ -39,7 +40,7 @@ data class Network(
 
         @AutoDsl(DockerComposeDsl::class)
         @Serializable
-        data class Config(
+        public data class Config(
             @Serializable(with = IpNetworkSerializer::class)
             val subnet: IpNetwork<*, *>? = null,
 
@@ -57,10 +58,10 @@ data class Network(
         )
     }
 
-    internal object ListKeyedSerializer : Keyed.Serializer<Network>(serializer())
+    internal object ListKeyedSerializer : KeyedListSerializer<Network>(serializer())
 }
 
-fun DockerComposeBuilder.network(key: String, initializer: NetworkBuilder.() -> Unit): Network {
+public fun DockerComposeBuilder.network(key: String, initializer: NetworkBuilder.() -> Unit): Network {
     return network {
         this.key = key
         initializer()

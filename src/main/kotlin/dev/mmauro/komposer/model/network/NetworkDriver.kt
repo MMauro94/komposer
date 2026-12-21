@@ -6,42 +6,42 @@ import kotlinx.serialization.descriptors.PrimitiveKind
 import kotlinx.serialization.descriptors.PrimitiveSerialDescriptor
 import kotlinx.serialization.encoding.Encoder
 
-@Serializable(with = NetworkDriver.Serializer::class)
-sealed interface NetworkDriver {
+@Serializable(with = NetworkDriverSerializer::class)
+public sealed interface NetworkDriver {
 
-    data object Bridge : NetworkDriver {
-        override fun toString() = "bridge"
+    public data object Bridge : NetworkDriver {
+        override fun toString(): String = "bridge"
     }
 
-    data object Host : NetworkDriver {
-        override fun toString() = "host"
+    public data object Host : NetworkDriver {
+        override fun toString(): String = "host"
     }
 
-    data object None : NetworkDriver {
-        override fun toString() = "none"
+    public data object None : NetworkDriver {
+        override fun toString(): String = "none"
     }
 
-    data object Overlay : NetworkDriver {
-        override fun toString() = "overlay"
+    public data object Overlay : NetworkDriver {
+        override fun toString(): String = "overlay"
     }
 
-    data object Macvlan : NetworkDriver {
-        override fun toString() = "macvlan"
+    public data object Macvlan : NetworkDriver {
+        override fun toString(): String = "macvlan"
     }
 
-    data object Ipvlan : NetworkDriver {
-        override fun toString() = "ipvlan"
+    public data object Ipvlan : NetworkDriver {
+        override fun toString(): String = "ipvlan"
     }
 
-    data class Plugin(val name: String) : NetworkDriver {
-        override fun toString() = name
+    public data class Plugin(val name: String) : NetworkDriver {
+        override fun toString(): String = name
     }
+}
 
-    object Serializer : KSerializerUnsupportedDeserialization<NetworkDriver> {
-        override val descriptor = PrimitiveSerialDescriptor("NetworkDriver", PrimitiveKind.STRING)
+internal object NetworkDriverSerializer : KSerializerUnsupportedDeserialization<NetworkDriver> {
+    override val descriptor = PrimitiveSerialDescriptor("NetworkDriver", PrimitiveKind.STRING)
 
-        override fun serialize(encoder: Encoder, value: NetworkDriver) {
-            encoder.encodeString(value.toString())
-        }
+    override fun serialize(encoder: Encoder, value: NetworkDriver) {
+        encoder.encodeString(value.toString())
     }
 }

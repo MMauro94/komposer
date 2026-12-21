@@ -6,22 +6,22 @@ import kotlinx.serialization.descriptors.PrimitiveKind
 import kotlinx.serialization.descriptors.PrimitiveSerialDescriptor
 import kotlinx.serialization.encoding.Encoder
 
-@Serializable(with = IpamDriver.Serializer::class)
-sealed interface IpamDriver {
+@Serializable(with = IpamDriverSerializer::class)
+public sealed interface IpamDriver {
 
-    data object Default : IpamDriver {
-        override fun toString() = "default"
+    public data object Default : IpamDriver {
+        override fun toString(): String = "default"
     }
 
-    data class Plugin(val name: String) : IpamDriver {
-        override fun toString() = name
+    public data class Plugin(val name: String) : IpamDriver {
+        override fun toString(): String = name
     }
+}
 
-    object Serializer : KSerializerUnsupportedDeserialization<IpamDriver> {
-        override val descriptor = PrimitiveSerialDescriptor("IpamDriver", PrimitiveKind.STRING)
+internal object IpamDriverSerializer : KSerializerUnsupportedDeserialization<IpamDriver> {
+    override val descriptor = PrimitiveSerialDescriptor("IpamDriver", PrimitiveKind.STRING)
 
-        override fun serialize(encoder: Encoder, value: IpamDriver) {
-            encoder.encodeString(value.toString())
-        }
+    override fun serialize(encoder: Encoder, value: IpamDriver) {
+        encoder.encodeString(value.toString())
     }
 }

@@ -8,7 +8,7 @@ import kotlin.time.Duration
 private const val NANOS_IN_MICRO = 1_000
 private const val MICROS_IN_MILLI = 1_000
 
-object DurationSerializer : KSerializerUnsupportedDeserialization<Duration> {
+internal object DurationSerializer : KSerializerUnsupportedDeserialization<Duration> {
     override val descriptor = PrimitiveSerialDescriptor("Duration", PrimitiveKind.STRING)
 
     override fun serialize(encoder: Encoder, value: Duration) {

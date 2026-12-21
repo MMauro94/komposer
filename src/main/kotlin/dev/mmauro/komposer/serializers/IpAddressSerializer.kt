@@ -8,7 +8,7 @@ import kotlinx.serialization.descriptors.SerialDescriptor
 import kotlinx.serialization.encoding.Decoder
 import kotlinx.serialization.encoding.Encoder
 
-object IpAddressSerializer : KSerializer<IpAddress<*, *>> {
+internal object IpAddressSerializer : KSerializer<IpAddress<*, *>> {
 
     override val descriptor: SerialDescriptor =
         PrimitiveSerialDescriptor("IpAddress", PrimitiveKind.STRING)
@@ -22,7 +22,7 @@ object IpAddressSerializer : KSerializer<IpAddress<*, *>> {
     }
 }
 
-object IpV4AddressSerializer : KSerializer<IpAddress.V4> {
+internal object IpV4AddressSerializer : KSerializer<IpAddress.V4> {
     override val descriptor = PrimitiveSerialDescriptor("IpV4Address", PrimitiveKind.STRING)
 
     override fun serialize(encoder: Encoder, value: IpAddress.V4) {
@@ -34,7 +34,7 @@ object IpV4AddressSerializer : KSerializer<IpAddress.V4> {
     }
 }
 
-object IpV6AddressSerializer : KSerializer<IpAddress.V6> {
+internal object IpV6AddressSerializer : KSerializer<IpAddress.V6> {
     override val descriptor = PrimitiveSerialDescriptor("IpV6Address", PrimitiveKind.STRING)
 
     override fun serialize(encoder: Encoder, value: IpAddress.V6) {

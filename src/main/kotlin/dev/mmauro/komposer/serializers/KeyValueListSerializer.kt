@@ -8,7 +8,7 @@ import kotlinx.serialization.encoding.Encoder
  * Writes a map as a list of `key=value`, one entry per value. Unlike the map form, it can hold keys starting with
  * `x-`, which compose would read as extensions.
  */
-open class KeyValueListSerializer<V>(
+internal open class KeyValueListSerializer<V>(
     private val values: (V) -> List<Any>,
 ) : KSerializerUnsupportedDeserialization<Map<String, V>> {
     private val delegate = ListSerializer(String.serializer())
@@ -20,4 +20,4 @@ open class KeyValueListSerializer<V>(
     }
 }
 
-object StringKeyValueListSerializer : KeyValueListSerializer<String>({ listOf(it) })
+internal object StringKeyValueListSerializer : KeyValueListSerializer<String>({ listOf(it) })

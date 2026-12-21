@@ -19,7 +19,7 @@ private val JSON = Json {
 
 @AutoDsl(DockerComposeDsl::class)
 @Serializable
-data class DockerCompose(
+public data class DockerCompose(
     val name: String? = null,
     @Serializable(with = Service.ListKeyedSerializer::class)
     val services: List<Service>,
@@ -35,15 +35,15 @@ data class DockerCompose(
         requireNoDuplicates("networks", networks)
     }
 
-    fun serialize(): String {
+    public fun serialize(): String {
         return JSON.encodeToString(this)
     }
 
-    fun serialize(file: Path) {
+    public fun serialize(file: Path) {
         file.writeText(serialize())
     }
 
-    companion object {
+    public companion object {
         private fun <T : Keyed> requireNoDuplicates(what: String, list: List<T>?) {
             if (list != null) {
                 val counts = list.groupingBy { it.key }.eachCount().filterValues { it > 1 }

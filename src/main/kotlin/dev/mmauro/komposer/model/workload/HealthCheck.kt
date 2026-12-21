@@ -12,7 +12,7 @@ import kotlin.time.Duration
 
 @Serializable
 @AutoDsl(DockerComposeDsl::class)
-data class HealthCheck(
+public data class HealthCheck(
     val test: Test? = null,
     @Serializable(with = DurationSerializer::class)
     val interval: Duration? = null,
@@ -26,15 +26,15 @@ data class HealthCheck(
 ) {
 
     /** The command that checks the container. Exit code 0 means healthy, 1 means unhealthy. */
-    @Serializable(with = Test.Serializer::class)
-    sealed interface Test {
+    @Serializable(with = HealthCheckTestSerializer::class)
+    public sealed interface Test {
 
         /** Disables the healthcheck set by the image. */
-        data object None : Test
+        public data object None : Test
 
         /** Runs [command] directly, without a shell. */
-        data class Cmd(val command: List<String>) : Test {
-            constructor(vararg command: String) : this(command.toList())
+        public data class Cmd(val command: List<String>) : Test {
+            public constructor(vararg command: String) : this(command.toList())
 
             init {
                 require(command.isNotEmpty()) { "command must not be empty" }
@@ -42,24 +42,24 @@ data class HealthCheck(
         }
 
         /** Runs [command] with the container's default shell. */
-        data class Shell(val command: String) : Test {
+        public data class Shell(val command: String) : Test {
             init {
                 require(command.isNotEmpty()) { "command must not be empty" }
             }
         }
+    }
+}
 
-        object Serializer : KSerializerUnsupportedDeserialization<Test> {
-            private val delegate = ListSerializer(String.serializer())
-            override val descriptor = delegate.descriptor
+internal object HealthCheckTestSerializer : KSerializerUnsupportedDeserialization<HealthCheck.Test> {
+    private val delegate = ListSerializer(String.serializer())
+    override val descriptor = delegate.descriptor
 
-            override fun serialize(encoder: Encoder, value: Test) {
-                val encoded = when (value) {
-                    None -> listOf("NONE")
-                    is Cmd -> listOf("CMD") + value.command
-                    is Shell -> listOf("CMD-SHELL", value.command)
-                }
-                encoder.encodeSerializableValue(delegate, encoded)
-            }
+    override fun serialize(encoder: Encoder, value: HealthCheck.Test) {
+        val encoded = when (value) {
+            HealthCheck.Test.None -> listOf("NONE")
+            is HealthCheck.Test.Cmd -> listOf("CMD") + value.command
+            is HealthCheck.Test.Shell -> listOf("CMD-SHELL", value.command)
         }
+        encoder.encodeSerializableValue(delegate, encoded)
     }
 }

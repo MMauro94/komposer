@@ -4,6 +4,7 @@ import at.asitplus.cidre.IpAddress
 import com.faendir.kotlin.autodsl.AutoDsl
 import dev.mmauro.komposer.DockerComposeDsl
 import dev.mmauro.komposer.model.Keyed
+import dev.mmauro.komposer.model.KeyedListSerializer
 import dev.mmauro.komposer.serializers.IpAddressSerializer
 import dev.mmauro.komposer.serializers.IpV4AddressSerializer
 import dev.mmauro.komposer.serializers.IpV6AddressSerializer
@@ -14,7 +15,7 @@ import kotlinx.serialization.Serializable
  */
 @Serializable
 @AutoDsl(DockerComposeDsl::class)
-data class NetworkAttachment(
+public data class NetworkAttachment(
     override val key: String,
     val aliases: List<String>? = null,
     val useServiceNameAlias: Boolean? = null,
@@ -33,7 +34,7 @@ data class NetworkAttachment(
     val gwPriority: Int? = null,
 ) : Keyed {
 
-    internal object ListKeyedSerializer : Keyed.Serializer<NetworkAttachment>(serializer())
+    internal object ListKeyedSerializer : KeyedListSerializer<NetworkAttachment>(serializer())
 }
 
-fun Workload.hasNetwork(key: String) = networks.orEmpty().any { it.key == key }
+public fun Workload.hasNetwork(key: String): Boolean = networks.orEmpty().any { it.key == key }

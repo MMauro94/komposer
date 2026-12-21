@@ -6,28 +6,28 @@ import kotlinx.serialization.descriptors.PrimitiveKind
 import kotlinx.serialization.descriptors.PrimitiveSerialDescriptor
 import kotlinx.serialization.encoding.Encoder
 
-@Serializable(with = RestartPolicy.Serializer::class)
-sealed interface RestartPolicy {
+@Serializable(with = RestartPolicySerializer::class)
+public sealed interface RestartPolicy {
 
-    data object No : RestartPolicy
+    public data object No : RestartPolicy
 
-    data class OnFailure(val maxRetries: Int? = null) : RestartPolicy
+    public data class OnFailure(val maxRetries: Int? = null) : RestartPolicy
 
-    data object Always : RestartPolicy
+    public data object Always : RestartPolicy
 
-    data object UnlessStopped : RestartPolicy
+    public data object UnlessStopped : RestartPolicy
+}
 
-    object Serializer : KSerializerUnsupportedDeserialization<RestartPolicy> {
-        override val descriptor = PrimitiveSerialDescriptor("RestartPolicy", PrimitiveKind.STRING)
+internal object RestartPolicySerializer : KSerializerUnsupportedDeserialization<RestartPolicy> {
+    override val descriptor = PrimitiveSerialDescriptor("RestartPolicy", PrimitiveKind.STRING)
 
-        override fun serialize(encoder: Encoder, value: RestartPolicy) {
-            val encoded = when (value) {
-                No -> "no"
-                Always -> "always"
-                is OnFailure -> "on-failure" + value.maxRetries?.let { ":$it" }.orEmpty()
-                UnlessStopped -> "unless-stopped"
-            }
-            encoder.encodeString(encoded)
+    override fun serialize(encoder: Encoder, value: RestartPolicy) {
+        val encoded = when (value) {
+            RestartPolicy.No -> "no"
+            RestartPolicy.Always -> "always"
+            is RestartPolicy.OnFailure -> "on-failure" + value.maxRetries?.let { ":$it" }.orEmpty()
+            RestartPolicy.UnlessStopped -> "unless-stopped"
         }
+        encoder.encodeString(encoded)
     }
 }

@@ -29,6 +29,7 @@ kotlin {
     compilerOptions {
         allWarningsAsErrors = true
     }
+    explicitApi()
 }
 
 ktlint {

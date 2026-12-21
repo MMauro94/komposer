@@ -19,7 +19,7 @@ import kotlin.time.Duration.Companion.seconds
  */
 @Serializable
 @AutoDsl(DockerComposeDsl::class)
-data class Ulimits(
+public data class Ulimits(
     /** Address space. */
     @SerialName("as")
     @Serializable(with = ByteSizeLimitSerializer::class)
@@ -74,7 +74,7 @@ data class Ulimits(
     /**
      * A `null` value means unlimited. If [soft] is unlimited, [hard] must be unlimited too.
      */
-    data class Limit<T : Comparable<T>>(val soft: T?, val hard: T?) {
+    public data class Limit<T : Comparable<T>>(val soft: T?, val hard: T?) {
         init {
             require(soft != null || hard == null) { "soft limit must not be unlimited when hard limit is set" }
             require(soft == null || hard == null || soft <= hard) { "soft limit must not exceed hard limit" }
@@ -82,7 +82,7 @@ data class Ulimits(
     }
 
     /** Writes a [Limit] as `{soft, hard}` in the unit given by [toLong], with `-1` for unlimited. */
-    abstract class LimitSerializer<T : Comparable<T>>(
+    internal abstract class LimitSerializer<T : Comparable<T>>(
         serialName: String,
         private val toLong: (T) -> Long,
     ) : KSerializerUnsupportedDeserialization<Limit<T>> {
@@ -110,21 +110,21 @@ data class Ulimits(
         }
     }
 
-    object ByteSizeLimitSerializer : LimitSerializer<ByteSize>("ByteSizeLimit", ByteSize::inWholeBytes)
+    internal object ByteSizeLimitSerializer : LimitSerializer<ByteSize>("ByteSizeLimit", ByteSize::inWholeBytes)
 
-    object CountLimitSerializer : LimitSerializer<Long>("CountLimit", { it })
+    internal object CountLimitSerializer : LimitSerializer<Long>("CountLimit", { it })
 
-    object SecondsLimitSerializer : LimitSerializer<Duration>("SecondsLimit", { duration ->
+    internal object SecondsLimitSerializer : LimitSerializer<Duration>("SecondsLimit", { duration ->
         duration.inWholeSeconds.also { require(it.seconds == duration) { "limit must be whole seconds" } }
     })
 
-    object MicrosecondsLimitSerializer : LimitSerializer<Duration>("MicrosecondsLimit", { duration ->
+    internal object MicrosecondsLimitSerializer : LimitSerializer<Duration>("MicrosecondsLimit", { duration ->
         duration.inWholeMicroseconds.also { require(it.microseconds == duration) { "limit must be whole microseconds" } }
     })
 }
 
 @Suppress("UnusedReceiverParameter")
-fun <T : Comparable<T>> UlimitsBuilder.limit(value: T) = Ulimits.Limit(value, value)
+public fun <T : Comparable<T>> UlimitsBuilder.limit(value: T): Ulimits.Limit<T> = Ulimits.Limit(value, value)
 
 @Suppress("UnusedReceiverParameter")
-fun <T : Comparable<T>> UlimitsBuilder.unlimited() = Ulimits.Limit<T>(null, null)
+public fun <T : Comparable<T>> UlimitsBuilder.unlimited(): Ulimits.Limit<T> = Ulimits.Limit(null, null)

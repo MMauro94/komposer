@@ -11,7 +11,7 @@ import kotlinx.serialization.encoding.Encoder
 
 @Serializable(with = PortBinding.Serializer::class)
 @AutoDsl(DockerComposeDsl::class)
-data class PortBinding(
+public data class PortBinding(
     val hostIp: IpAddress<*, *>? = null,
     val hostPort: PortRange? = null,
     val containerPort: PortRange,
@@ -24,7 +24,7 @@ data class PortBinding(
         }
     }
 
-    object Serializer : KSerializerUnsupportedDeserialization<PortBinding> {
+    internal object Serializer : KSerializerUnsupportedDeserialization<PortBinding> {
         override val descriptor = PrimitiveSerialDescriptor("PortBinding", PrimitiveKind.STRING)
 
         override fun serialize(encoder: Encoder, value: PortBinding) {

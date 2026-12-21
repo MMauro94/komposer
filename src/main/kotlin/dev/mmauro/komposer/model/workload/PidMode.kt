@@ -6,22 +6,22 @@ import kotlinx.serialization.descriptors.PrimitiveKind
 import kotlinx.serialization.descriptors.PrimitiveSerialDescriptor
 import kotlinx.serialization.encoding.Encoder
 
-@Serializable(with = PidMode.Serializer::class)
-sealed interface PidMode {
+@Serializable(with = PidModeSerializer::class)
+public sealed interface PidMode {
 
-    data object Host : PidMode
+    public data object Host : PidMode
 
-    data class Container(val container: String) : PidMode
+    public data class Container(val container: String) : PidMode
+}
 
-    object Serializer : KSerializerUnsupportedDeserialization<PidMode> {
-        override val descriptor = PrimitiveSerialDescriptor("PidMode", PrimitiveKind.STRING)
+internal object PidModeSerializer : KSerializerUnsupportedDeserialization<PidMode> {
+    override val descriptor = PrimitiveSerialDescriptor("PidMode", PrimitiveKind.STRING)
 
-        override fun serialize(encoder: Encoder, value: PidMode) {
-            val encoded = when (value) {
-                Host -> "host"
-                is Container -> "container:${value.container}"
-            }
-            encoder.encodeString(encoded)
+    override fun serialize(encoder: Encoder, value: PidMode) {
+        val encoded = when (value) {
+            PidMode.Host -> "host"
+            is PidMode.Container -> "container:${value.container}"
         }
+        encoder.encodeString(encoded)
     }
 }

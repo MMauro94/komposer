@@ -18,7 +18,7 @@ private val UNITS = listOf(
  * Serializes a [ByteSize] as a compose byte value: `"1gb"` when it is an exact number of GiB, MiB or KiB, otherwise
  * as its number of bytes.
  */
-object ByteSizeSerializer : KSerializerUnsupportedDeserialization<ByteSize> {
+internal object ByteSizeSerializer : KSerializerUnsupportedDeserialization<ByteSize> {
     override val descriptor = PrimitiveSerialDescriptor("ByteSize", PrimitiveKind.STRING)
 
     override fun serialize(encoder: Encoder, value: ByteSize) {

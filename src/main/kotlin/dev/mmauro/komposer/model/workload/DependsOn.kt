@@ -9,13 +9,13 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 @AutoDsl(DockerComposeDsl::class)
-data class DependsOn(
+public data class DependsOn(
     val condition: Condition,
     val restart: Boolean? = null,
     val required: Boolean? = null,
 ) {
     @Serializable
-    enum class Condition {
+    public enum class Condition {
         @SerialName("service_started")
         STARTED,
 
@@ -27,12 +27,12 @@ data class DependsOn(
     }
 }
 
-fun ServiceBuilder.dependsOn(service: String, initializer: DependsOnBuilder.() -> Unit): DependsOn {
+public fun ServiceBuilder.dependsOn(service: String, initializer: DependsOnBuilder.() -> Unit): DependsOn {
     return dependsOn(initializer).also {
         dependsOn = dependsOn.orEmpty().plus(service to it)
     }
 }
 
-fun ServiceBuilder.dependsOn(service: Service, initializer: DependsOnBuilder.() -> Unit): DependsOn {
+public fun ServiceBuilder.dependsOn(service: Service, initializer: DependsOnBuilder.() -> Unit): DependsOn {
     return dependsOn(service.key, initializer)
 }

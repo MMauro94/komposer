@@ -11,14 +11,14 @@ import kotlinx.serialization.encoding.Encoder
 
 @AutoDsl(DockerComposeDsl::class)
 @Serializable(with = ImageReference.Serializer::class)
-data class ImageReference(
+public data class ImageReference(
     val name: String,
     val registry: String? = null,
     val tag: String? = null,
     val digest: String? = null,
 ) {
 
-    override fun toString() = buildString {
+    override fun toString(): String = buildString {
         if (registry != null) {
             append(registry)
             append('/')
@@ -34,30 +34,34 @@ data class ImageReference(
         }
     }
 
-    companion object {
+    public companion object {
         private const val GITHUB_REGISTRY_HOSTNAME = "ghcr.io"
         private const val LINUXSERVER_REGISTRY_HOSTNAME = "lscr.io"
 
-        fun github(
+        public fun github(
             name: String,
             tag: String? = null,
-        ) = ImageReference(
-            name = name,
-            registry = GITHUB_REGISTRY_HOSTNAME,
-            tag = tag,
-        )
+        ): ImageReference {
+            return ImageReference(
+                name = name,
+                registry = GITHUB_REGISTRY_HOSTNAME,
+                tag = tag,
+            )
+        }
 
-        fun linuxserver(
+        public fun linuxserver(
             packageName: String,
             tag: String? = null,
-        ) = ImageReference(
-            name = "linuxserver/$packageName",
-            registry = LINUXSERVER_REGISTRY_HOSTNAME,
-            tag = tag,
-        )
+        ): ImageReference {
+            return ImageReference(
+                name = "linuxserver/$packageName",
+                registry = LINUXSERVER_REGISTRY_HOSTNAME,
+                tag = tag,
+            )
+        }
     }
 
-    object Serializer : KSerializerUnsupportedDeserialization<ImageReference> {
+    internal object Serializer : KSerializerUnsupportedDeserialization<ImageReference> {
         override val descriptor = PrimitiveSerialDescriptor("ImageReference", PrimitiveKind.STRING)
 
         override fun serialize(encoder: Encoder, value: ImageReference) {
@@ -66,7 +70,7 @@ data class ImageReference(
     }
 }
 
-var ServiceBuilder.imageName: String?
+public var ServiceBuilder.imageName: String?
     get() = image?.name
     set(value) {
         this.image = value?.let { ImageReference(it) }

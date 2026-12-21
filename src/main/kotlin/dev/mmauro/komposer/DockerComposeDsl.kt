@@ -1,4 +1,4 @@
 package dev.mmauro.komposer
 
 @DslMarker
-annotation class DockerComposeDsl
+public annotation class DockerComposeDsl

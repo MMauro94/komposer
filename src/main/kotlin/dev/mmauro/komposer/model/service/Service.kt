@@ -5,6 +5,7 @@ import com.faendir.kotlin.autodsl.AutoDsl
 import dev.mmauro.komposer.DockerComposeBuilder
 import dev.mmauro.komposer.DockerComposeDsl
 import dev.mmauro.komposer.model.Keyed
+import dev.mmauro.komposer.model.KeyedListSerializer
 import dev.mmauro.komposer.model.workload.Build
 import dev.mmauro.komposer.model.workload.Capability
 import dev.mmauro.komposer.model.workload.DependsOn
@@ -37,7 +38,7 @@ import kotlin.time.Duration
 
 @Serializable
 @AutoDsl(DockerComposeDsl::class)
-data class Service(
+public data class Service(
     override val key: String,
     override val build: Build? = null,
     override val image: ImageReference? = null,
@@ -94,10 +95,10 @@ data class Service(
         require(networkMode == null || networks.isNullOrEmpty()) { "network_mode and networks must not be both set" }
     }
 
-    internal object ListKeyedSerializer : Keyed.Serializer<Service>(serializer())
+    internal object ListKeyedSerializer : KeyedListSerializer<Service>(serializer())
 }
 
-fun DockerComposeBuilder.service(key: String, initializer: ServiceBuilder.() -> Unit): Service {
+public fun DockerComposeBuilder.service(key: String, initializer: ServiceBuilder.() -> Unit): Service {
     return service {
         this.key = key
         initializer()

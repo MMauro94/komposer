@@ -7,14 +7,14 @@ import kotlinx.serialization.descriptors.PrimitiveSerialDescriptor
 import kotlinx.serialization.encoding.Encoder
 
 @Serializable(with = User.Serializer::class)
-data class User(
+public data class User(
     val user: String,
     val group: String? = null,
 ) {
 
-    override fun toString() = if (group == null) user else "$user:$group"
+    override fun toString(): String = if (group == null) user else "$user:$group"
 
-    object Serializer : KSerializerUnsupportedDeserialization<User> {
+    internal object Serializer : KSerializerUnsupportedDeserialization<User> {
         override val descriptor = PrimitiveSerialDescriptor("User", PrimitiveKind.STRING)
 
         override fun serialize(encoder: Encoder, value: User) {

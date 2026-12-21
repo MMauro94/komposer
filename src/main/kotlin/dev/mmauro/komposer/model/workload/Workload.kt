@@ -8,42 +8,42 @@ import kotlin.time.Duration
 /**
  * Properties shared by services and jobs (`container_spec` and `workload_spec` in the compose spec).
  */
-interface Workload {
-    val build: Build?
-    val image: ImageReference?
-    val dependsOn: Map<String, DependsOn>?
-    val envFile: List<EnvFile>?
-    val environment: Map<String, String>?
-    val ports: List<PortBinding>?
-    val expose: List<PortExposure>?
-    val volumes: List<Mount>?
-    val networkMode: NetworkMode?
-    val networks: List<NetworkAttachment>?
-    val devices: List<Device>?
-    val ulimits: Ulimits?
-    val pid: PidMode?
-    val capAdd: Set<Capability>?
-    val capDrop: Set<Capability>?
-    val healthcheck: HealthCheck?
-    val hostname: String?
-    val command: List<String>?
-    val privileged: Boolean?
-    val shmSize: ByteSize?
-    val user: User?
-    val labels: Map<String, String>?
-    val entrypoint: List<String>?
-    val workingDir: Path?
-    val init: Boolean?
-    val readOnly: Boolean?
-    val stdinOpen: Boolean?
-    val tty: Boolean?
-    val stopSignal: Signal?
-    val stopGracePeriod: Duration?
-    val umask: FileMode?
-    val dns: Set<IpAddress<*, *>>?
-    val dnsOpt: Set<String>?
-    val dnsSearch: Set<String>?
-    val domainname: String?
-    val extraHosts: Map<String, Set<HostAddress>>?
-    val macAddress: String?
+public interface Workload {
+    public val build: Build?
+    public val image: ImageReference?
+    public val dependsOn: Map<String, DependsOn>?
+    public val envFile: List<EnvFile>?
+    public val environment: Map<String, String>?
+    public val ports: List<PortBinding>?
+    public val expose: List<PortExposure>?
+    public val volumes: List<Mount>?
+    public val networkMode: NetworkMode?
+    public val networks: List<NetworkAttachment>?
+    public val devices: List<Device>?
+    public val ulimits: Ulimits?
+    public val pid: PidMode?
+    public val capAdd: Set<Capability>?
+    public val capDrop: Set<Capability>?
+    public val healthcheck: HealthCheck?
+    public val hostname: String?
+    public val command: List<String>?
+    public val privileged: Boolean?
+    public val shmSize: ByteSize?
+    public val user: User?
+    public val labels: Map<String, String>?
+    public val entrypoint: List<String>?
+    public val workingDir: Path?
+    public val init: Boolean?
+    public val readOnly: Boolean?
+    public val stdinOpen: Boolean?
+    public val tty: Boolean?
+    public val stopSignal: Signal?
+    public val stopGracePeriod: Duration?
+    public val umask: FileMode?
+    public val dns: Set<IpAddress<*, *>>?
+    public val dnsOpt: Set<String>?
+    public val dnsSearch: Set<String>?
+    public val domainname: String?
+    public val extraHosts: Map<String, Set<HostAddress>>?
+    public val macAddress: String?
 }

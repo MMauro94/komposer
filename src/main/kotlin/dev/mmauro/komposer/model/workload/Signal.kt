@@ -6,10 +6,10 @@ import kotlinx.serialization.descriptors.PrimitiveKind
 import kotlinx.serialization.descriptors.PrimitiveSerialDescriptor
 import kotlinx.serialization.encoding.Encoder
 
-@Serializable(with = Signal.Serializer::class)
-sealed interface Signal {
+@Serializable(with = SignalSerializer::class)
+public sealed interface Signal {
 
-    enum class Standard : Signal {
+    public enum class Standard : Signal {
         SIGHUP,
         SIGINT,
         SIGQUIT,
@@ -43,30 +43,30 @@ sealed interface Signal {
         SIGSYS,
     }
 
-    data class RealTime(val offset: Int) : Signal {
+    public data class RealTime(val offset: Int) : Signal {
         init {
             require(offset in 0..MAX_OFFSET) { "real-time signal offset must be in 0..$MAX_OFFSET" }
         }
 
         // Docker only knows SIGRTMIN+0..15 and SIGRTMAX-14..0 by name
-        override fun toString() = when {
+        override fun toString(): String = when {
             offset == 0 -> "SIGRTMIN"
             offset <= MAX_RTMIN_OFFSET -> "SIGRTMIN+$offset"
             offset == MAX_OFFSET -> "SIGRTMAX"
             else -> "SIGRTMAX-${MAX_OFFSET - offset}"
         }
 
-        companion object {
-            const val MAX_OFFSET = 30
+        public companion object {
+            public const val MAX_OFFSET: Int = 30
             private const val MAX_RTMIN_OFFSET = 15
         }
     }
+}
 
-    object Serializer : KSerializerUnsupportedDeserialization<Signal> {
-        override val descriptor = PrimitiveSerialDescriptor("Signal", PrimitiveKind.STRING)
+internal object SignalSerializer : KSerializerUnsupportedDeserialization<Signal> {
+    override val descriptor = PrimitiveSerialDescriptor("Signal", PrimitiveKind.STRING)
 
-        override fun serialize(encoder: Encoder, value: Signal) {
-            encoder.encodeString(value.toString())
-        }
+    override fun serialize(encoder: Encoder, value: Signal) {
+        encoder.encodeString(value.toString())
     }
 }

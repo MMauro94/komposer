@@ -8,7 +8,7 @@ import java.nio.file.Path
 
 @AutoDsl(DockerComposeDsl::class)
 @Serializable
-data class Build(
+public data class Build(
     @Serializable(with = PathSerializer::class)
     val context: Path? = null,
     val tags: List<ImageReference>? = null,

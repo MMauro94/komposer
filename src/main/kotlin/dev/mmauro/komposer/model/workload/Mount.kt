@@ -16,15 +16,15 @@ import me.saket.bytesize.ByteSize
 import java.nio.file.Path
 
 @Serializable
-sealed interface Mount {
-    val target: Path
-    val readOnly: Boolean?
+public sealed interface Mount {
+    public val target: Path
+    public val readOnly: Boolean?
 }
 
 @Serializable
 @SerialName("bind")
 @AutoDsl(DockerComposeDsl::class)
-data class BindMount(
+public data class BindMount(
     val source: Path,
     override val target: Path,
     override val readOnly: Boolean? = null,
@@ -34,13 +34,13 @@ data class BindMount(
 
     @Serializable
     @AutoDsl(DockerComposeDsl::class)
-    data class BindOptions(
+    public data class BindOptions(
         val propagation: PropagationMode? = null,
         val createHostPath: Boolean? = null,
     )
 
     @Serializable
-    enum class PropagationMode {
+    public enum class PropagationMode {
         @SerialName("shared")
         SHARED,
 
@@ -64,7 +64,7 @@ data class BindMount(
 @Serializable
 @SerialName("volume")
 @AutoDsl(DockerComposeDsl::class)
-data class VolumeMount(
+public data class VolumeMount(
     @SerialName("source")
     val volumeName: String,
     override val target: Path,
@@ -75,7 +75,7 @@ data class VolumeMount(
 
     @Serializable
     @AutoDsl(DockerComposeDsl::class)
-    data class VolumeOptions(
+    public data class VolumeOptions(
         val nocopy: Boolean? = null,
         val subpath: Path? = null,
     )
@@ -84,7 +84,7 @@ data class VolumeMount(
 @Serializable
 @SerialName("tmpfs")
 @AutoDsl(DockerComposeDsl::class)
-data class TmpfsMount(
+public data class TmpfsMount(
     override val target: Path,
     override val readOnly: Boolean? = null,
     @SerialName("tmpfs")
@@ -93,7 +93,7 @@ data class TmpfsMount(
 
     @Serializable
     @AutoDsl(DockerComposeDsl::class)
-    data class TmpfsOptions(
+    public data class TmpfsOptions(
         @Serializable(with = ByteSizeSerializer::class)
         val size: ByteSize? = null,
         val mode: FileMode? = null,
@@ -104,13 +104,13 @@ data class TmpfsMount(
     }
 }
 
-fun ServiceBuilder.bindMount(initializer: BindMountBuilder.() -> Unit): BindMount {
+public fun ServiceBuilder.bindMount(initializer: BindMountBuilder.() -> Unit): BindMount {
     return BindMountBuilder().apply(initializer).build().also {
         volumes = volumes.orEmpty() + it
     }
 }
 
-fun ServiceBuilder.bindMount(source: Path, target: Path = source, initializer: BindMountBuilder.() -> Unit = {}): BindMount {
+public fun ServiceBuilder.bindMount(source: Path, target: Path = source, initializer: BindMountBuilder.() -> Unit = {}): BindMount {
     return bindMount {
         this.source = source
         this.target = target
@@ -118,14 +118,14 @@ fun ServiceBuilder.bindMount(source: Path, target: Path = source, initializer: B
     }
 }
 
-fun ServiceBuilder.volumeMount(initializer: VolumeMountBuilder.() -> Unit): VolumeMount {
+public fun ServiceBuilder.volumeMount(initializer: VolumeMountBuilder.() -> Unit): VolumeMount {
     return VolumeMountBuilder().apply(initializer).build().also {
         volumes = volumes.orEmpty() + it
     }
 }
 
 context(serviceBuilder: ServiceBuilder)
-fun Volume.mount(initializer: VolumeMountBuilder.() -> Unit): VolumeMount {
+public fun Volume.mount(initializer: VolumeMountBuilder.() -> Unit): VolumeMount {
     val volumeName = this.key
     return serviceBuilder.volumeMount {
         this.volumeName = volumeName
@@ -133,7 +133,7 @@ fun Volume.mount(initializer: VolumeMountBuilder.() -> Unit): VolumeMount {
     }
 }
 
-fun ServiceBuilder.tmpfsMount(initializer: TmpfsMountBuilder.() -> Unit): TmpfsMount {
+public fun ServiceBuilder.tmpfsMount(initializer: TmpfsMountBuilder.() -> Unit): TmpfsMount {
     return TmpfsMountBuilder().apply(initializer).build().also {
         volumes = volumes.orEmpty() + it
     }

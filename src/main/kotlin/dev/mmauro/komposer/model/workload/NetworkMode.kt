@@ -7,30 +7,30 @@ import kotlinx.serialization.descriptors.PrimitiveSerialDescriptor
 import kotlinx.serialization.encoding.Encoder
 import dev.mmauro.komposer.model.service.Service as ComposeService
 
-@Serializable(with = NetworkMode.Serializer::class)
-sealed interface NetworkMode {
+@Serializable(with = NetworkModeSerializer::class)
+public sealed interface NetworkMode {
 
-    data object None : NetworkMode
+    public data object None : NetworkMode
 
-    data object Host : NetworkMode
+    public data object Host : NetworkMode
 
-    data class Service(val service: String) : NetworkMode {
-        constructor(service: ComposeService) : this(service.key)
+    public data class Service(val service: String) : NetworkMode {
+        public constructor(service: ComposeService) : this(service.key)
     }
 
-    data class Container(val container: String) : NetworkMode
+    public data class Container(val container: String) : NetworkMode
+}
 
-    object Serializer : KSerializerUnsupportedDeserialization<NetworkMode> {
-        override val descriptor = PrimitiveSerialDescriptor("NetworkMode", PrimitiveKind.STRING)
+internal object NetworkModeSerializer : KSerializerUnsupportedDeserialization<NetworkMode> {
+    override val descriptor = PrimitiveSerialDescriptor("NetworkMode", PrimitiveKind.STRING)
 
-        override fun serialize(encoder: Encoder, value: NetworkMode) {
-            val encoded = when (value) {
-                None -> "none"
-                Host -> "host"
-                is Service -> "service:${value.service}"
-                is Container -> "container:${value.container}"
-            }
-            encoder.encodeString(encoded)
+    override fun serialize(encoder: Encoder, value: NetworkMode) {
+        val encoded = when (value) {
+            NetworkMode.None -> "none"
+            NetworkMode.Host -> "host"
+            is NetworkMode.Service -> "service:${value.service}"
+            is NetworkMode.Container -> "container:${value.container}"
         }
+        encoder.encodeString(encoded)
     }
 }

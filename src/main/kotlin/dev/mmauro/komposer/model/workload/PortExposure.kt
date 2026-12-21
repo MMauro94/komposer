@@ -11,12 +11,12 @@ import kotlinx.serialization.encoding.Encoder
 
 @Serializable(with = PortExposure.Serializer::class)
 @AutoDsl(DockerComposeDsl::class)
-data class PortExposure(
+public data class PortExposure(
     val port: PortRange,
     val protocol: NetworkProtocol? = null,
 ) {
 
-    object Serializer : KSerializerUnsupportedDeserialization<PortExposure> {
+    internal object Serializer : KSerializerUnsupportedDeserialization<PortExposure> {
         override val descriptor = PrimitiveSerialDescriptor("PortExposure", PrimitiveKind.STRING)
 
         override fun serialize(encoder: Encoder, value: PortExposure) {
@@ -32,7 +32,7 @@ data class PortExposure(
     }
 }
 
-fun ServiceBuilder.expose(port: UShort, protocol: NetworkProtocol? = null): PortExposure {
+public fun ServiceBuilder.expose(port: UShort, protocol: NetworkProtocol? = null): PortExposure {
     return expose {
         this.port = PortRange(Port(port))
         this.protocol = protocol
