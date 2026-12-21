@@ -64,7 +64,8 @@ private fun Arb.Companion.service(key: String) = arbitrary {
         restart = Arb.restartPolicy().orNull().bind(),
         dependsOn = Arb.dependsOnMap(context.servicesBefore(key)).bind(),
         environment = Arb.map(
-            Arb.dockerComposeEscapedString().filter { it.isNotEmpty() },
+            // the list form splits on '=' and rejects names with trailing spaces
+            Arb.dockerComposeEscapedString().filter { it.isNotEmpty() && '=' !in it && it == it.trimEnd() },
             Arb.dockerComposeEscapedString(),
             maxSize = 10,
         ).orNull().bind(),
