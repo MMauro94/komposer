@@ -17,7 +17,7 @@ import kotlinx.serialization.Serializable
 data class Network(
     override val key: String,
     val name: String? = null,
-    val driver: String? = null,
+    val driver: NetworkDriver? = null,
     val driverOpts: Map<String, String>? = null,
     val external: Boolean? = null,
     val attachable: Boolean? = null,

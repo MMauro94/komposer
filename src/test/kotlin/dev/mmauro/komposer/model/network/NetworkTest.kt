@@ -5,9 +5,11 @@ import dev.mmauro.komposer.driverOpts
 import dev.mmauro.komposer.model.ComposeArbsContext
 import dev.mmauro.komposer.model.labels
 import dev.mmauro.komposer.model.volume.volume
+import dev.mmauro.komposer.pluginName
 import io.kotest.property.Arb
 import io.kotest.property.arbitrary.arbitrary
 import io.kotest.property.arbitrary.boolean
+import io.kotest.property.arbitrary.choice
 import io.kotest.property.arbitrary.element
 import io.kotest.property.arbitrary.filter
 import io.kotest.property.arbitrary.list
@@ -24,7 +26,7 @@ private fun Arb.Companion.network(key: String) = arbitrary {
     Network(
         key = key,
         name = Arb.name().orNull().bind(),
-        driver = Arb.driver().orNull().bind(),
+        driver = Arb.networkDriver().orNull().bind(),
         driverOpts = Arb.driverOpts().orNull().bind(),
         external = Arb.boolean().orNull().bind(),
         attachable = Arb.boolean().orNull().bind(),
@@ -79,6 +81,18 @@ private fun Arb.Companion.driver() = Arb.element(
     "overlay",
     "macvlan",
     "ipvlan",
+)
+
+private fun Arb.Companion.networkDriver(): Arb<NetworkDriver> = Arb.choice(
+    Arb.element(
+        NetworkDriver.Bridge,
+        NetworkDriver.Host,
+        NetworkDriver.None,
+        NetworkDriver.Overlay,
+        NetworkDriver.Macvlan,
+        NetworkDriver.Ipvlan,
+    ),
+    Arb.pluginName().map { NetworkDriver.Plugin(it) },
 )
 
 fun Arb.Companion.networkKey() = Arb.pattern("[a-zA-Z0-9][a-zA-Z0-9_.-]*")
