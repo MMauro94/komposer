@@ -65,7 +65,8 @@ private fun Arb.Companion.networkIpamConfig() = arbitrary {
         subnet = subnet,
         ipRange = ipRange,
         gateway = gateway,
-        auxAddresses = Arb.map(Arb.name(), auxAddress, maxSize = 3).orNull().bind(),
+        // keys starting with x- are compose extensions, and aux_addresses has no list form
+        auxAddresses = Arb.map(Arb.name().filter { !it.startsWith("x-") }, auxAddress, maxSize = 3).orNull().bind(),
     )
 }
 
