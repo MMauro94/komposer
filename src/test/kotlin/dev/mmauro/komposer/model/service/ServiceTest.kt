@@ -31,6 +31,7 @@ import io.kotest.property.arbitrary.domain
 import io.kotest.property.arbitrary.element
 import io.kotest.property.arbitrary.enum
 import io.kotest.property.arbitrary.filter
+import io.kotest.property.arbitrary.int
 import io.kotest.property.arbitrary.list
 import io.kotest.property.arbitrary.long
 import io.kotest.property.arbitrary.map
@@ -38,6 +39,7 @@ import io.kotest.property.arbitrary.orNull
 import io.kotest.property.arbitrary.pattern
 import io.kotest.property.arbitrary.set
 import me.saket.bytesize.binaryBytes
+import kotlin.time.Duration.Companion.microseconds
 import kotlin.time.Duration.Companion.milliseconds
 
 private const val MAX_SHM_SIZE = 1L shl 30
@@ -48,6 +50,7 @@ fun Arb.Companion.services() = arbitrary {
     context.serviceKeys.map { key -> service(key).bind() }
 }
 
+@Suppress("LongMethod")
 context(context: ComposeArbsContext)
 private fun Arb.Companion.service(key: String) = arbitrary {
     val hasBuild = Arb.boolean().bind()
@@ -102,6 +105,15 @@ private fun Arb.Companion.service(key: String) = arbitrary {
         domainname = Arb.domain().orNull().bind(),
         extraHosts = Arb.extraHosts().orNull().bind(),
         macAddress = Arb.pattern("([0-9a-f]{2}:){5}[0-9a-f]{2}").orNull().bind(),
+        cpuCount = Arb.long(1L..64L).orNull().bind(),
+        cpuPercent = Arb.int(0..100).orNull().bind(),
+        cpuShares = Arb.long(2L..262_144L).orNull().bind(),
+        cpuPeriod = Arb.long(1_000L..1_000_000L).map { it.microseconds }.orNull().bind(),
+        cpuQuota = Arb.long(1_000L..1_000_000L).map { it.microseconds }.orNull().bind(),
+        cpuRtPeriod = Arb.long(1_000L..1_000_000L).map { it.microseconds }.orNull().bind(),
+        cpuRtRuntime = Arb.long(1_000L..1_000_000L).map { it.microseconds }.orNull().bind(),
+        cpus = Arb.int(1..800).map { it / 100.0 }.orNull().bind(),
+        cpuset = Arb.element("0", "0-3", "0,2", "1-2,4").orNull().bind(),
     )
 }
 

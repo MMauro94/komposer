@@ -29,6 +29,7 @@ import dev.mmauro.komposer.model.workload.Workload
 import dev.mmauro.komposer.serializers.ByteSizeSerializer
 import dev.mmauro.komposer.serializers.DurationSerializer
 import dev.mmauro.komposer.serializers.IpAddressSerializer
+import dev.mmauro.komposer.serializers.MicrosecondsSerializer
 import dev.mmauro.komposer.serializers.PathSerializer
 import dev.mmauro.komposer.serializers.StringKeyValueListSerializer
 import kotlinx.serialization.Serializable
@@ -89,10 +90,24 @@ public data class Service(
     @Serializable(with = HostAddressesKeyValueListSerializer::class)
     override val extraHosts: Map<String, Set<HostAddress>>? = null,
     override val macAddress: String? = null,
+    override val cpuCount: Long? = null,
+    override val cpuPercent: Int? = null,
+    override val cpuShares: Long? = null,
+    @Serializable(with = MicrosecondsSerializer::class)
+    override val cpuPeriod: Duration? = null,
+    @Serializable(with = MicrosecondsSerializer::class)
+    override val cpuQuota: Duration? = null,
+    @Serializable(with = MicrosecondsSerializer::class)
+    override val cpuRtPeriod: Duration? = null,
+    @Serializable(with = MicrosecondsSerializer::class)
+    override val cpuRtRuntime: Duration? = null,
+    override val cpus: Double? = null,
+    override val cpuset: String? = null,
 ) : Keyed, Workload {
 
     init {
         require(networkMode == null || networks.isNullOrEmpty()) { "network_mode and networks must not be both set" }
+        require(cpuPercent == null || cpuPercent in 0..100) { "cpu_percent must be in 0..100" }
     }
 
     internal object ListKeyedSerializer : KeyedListSerializer<Service>(serializer())

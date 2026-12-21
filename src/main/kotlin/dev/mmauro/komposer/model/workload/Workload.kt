@@ -46,4 +46,13 @@ public interface Workload {
     public val domainname: String?
     public val extraHosts: Map<String, Set<HostAddress>>?
     public val macAddress: String?
+    public val cpuCount: Long?
+    public val cpuPercent: Int?
+    public val cpuShares: Long?
+    public val cpuPeriod: Duration?
+    public val cpuQuota: Duration?
+    public val cpuRtPeriod: Duration?
+    public val cpuRtRuntime: Duration?
+    public val cpus: Double?
+    public val cpuset: String?
 }
