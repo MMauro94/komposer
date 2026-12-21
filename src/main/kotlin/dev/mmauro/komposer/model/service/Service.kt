@@ -6,6 +6,7 @@ import dev.mmauro.komposer.DockerComposeBuilder
 import dev.mmauro.komposer.KomposerDsl
 import dev.mmauro.komposer.model.Keyed
 import dev.mmauro.komposer.model.KeyedListSerializer
+import dev.mmauro.komposer.model.workload.BlkioConfig
 import dev.mmauro.komposer.model.workload.Build
 import dev.mmauro.komposer.model.workload.Capability
 import dev.mmauro.komposer.model.workload.DependsOn
@@ -117,6 +118,8 @@ public data class Service(
     override val oomKillDisable: Boolean? = null,
     override val oomScoreAdj: Int? = null,
     override val pidsLimit: Long? = null,
+    override val blkioConfig: BlkioConfig? = null,
+    override val storageOpt: Map<String, String>? = null,
 ) : Keyed, Workload {
 
     init {

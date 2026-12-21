@@ -62,4 +62,6 @@ public interface Workload {
     public val oomKillDisable: Boolean?
     public val oomScoreAdj: Int?
     public val pidsLimit: Long?
+    public val blkioConfig: BlkioConfig?
+    public val storageOpt: Map<String, String>?
 }

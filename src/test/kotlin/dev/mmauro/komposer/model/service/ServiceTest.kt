@@ -8,6 +8,7 @@ import dev.mmauro.komposer.model.network.ipAddress
 import dev.mmauro.komposer.model.workload.Capability
 import dev.mmauro.komposer.model.workload.DependsOn
 import dev.mmauro.komposer.model.workload.Percent
+import dev.mmauro.komposer.model.workload.blkioConfig
 import dev.mmauro.komposer.model.workload.build
 import dev.mmauro.komposer.model.workload.dependsOn
 import dev.mmauro.komposer.model.workload.device
@@ -123,6 +124,8 @@ private fun Arb.Companion.service(key: String) = arbitrary {
         oomKillDisable = Arb.boolean().orNull().bind(),
         oomScoreAdj = Arb.int(-1000..1000).orNull().bind(),
         pidsLimit = Arb.long(-1L..4096L).orNull().bind(),
+        blkioConfig = Arb.blkioConfig().orNull().bind(),
+        storageOpt = Arb.element(mapOf("size" to "1G"), mapOf("size" to "20G")).orNull().bind(),
     )
 }
 
