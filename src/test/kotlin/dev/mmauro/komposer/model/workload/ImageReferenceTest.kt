@@ -29,4 +29,4 @@ private fun Arb.Companion.registry() = Arb.element(
     "192.168.0.1:1234",
 )
 
-fun Arb.Companion.imageTag() = Arb.pattern("[a-zA-Z0-9_][a-zA-Z0-9_.-]{0,20}")
+private fun Arb.Companion.imageTag() = Arb.pattern("[a-zA-Z0-9_][a-zA-Z0-9_.-]{0,20}")

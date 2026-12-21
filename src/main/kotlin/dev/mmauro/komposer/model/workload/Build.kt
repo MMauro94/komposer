@@ -11,5 +11,5 @@ import java.nio.file.Path
 data class Build(
     @Serializable(with = PathSerializer::class)
     val context: Path? = null,
-    val tags: List<String>? = null,
+    val tags: List<ImageReference>? = null,
 )

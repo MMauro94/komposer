@@ -11,7 +11,7 @@ import kotlin.io.path.Path
 fun Arb.Companion.build() = arbitrary {
     Build(
         context = Arb.context().orNull(0.2).bind(),
-        tags = Arb.list(Arb.imageTag(), range = 0..10).orNull(0.3).bind(),
+        tags = Arb.list(Arb.imageReference(), range = 0..10).orNull(0.3).bind(),
     )
 }
 
