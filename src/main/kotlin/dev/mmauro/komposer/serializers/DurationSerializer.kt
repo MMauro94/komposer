@@ -12,7 +12,7 @@ internal object DurationSerializer : KSerializerUnsupportedDeserialization<Durat
     override val descriptor = PrimitiveSerialDescriptor("Duration", PrimitiveKind.STRING)
 
     override fun serialize(encoder: Encoder, value: Duration) {
-        require(value.isPositive())
+        require(!value.isNegative())
         require(value.isFinite())
 
         val encoded = if (value == Duration.ZERO) {
