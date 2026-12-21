@@ -20,6 +20,7 @@ import dev.mmauro.komposer.model.workload.portBinding
 import dev.mmauro.komposer.model.workload.portExposure
 import dev.mmauro.komposer.model.workload.signal
 import dev.mmauro.komposer.model.workload.ulimits
+import dev.mmauro.komposer.model.workload.user
 import io.kotest.property.Arb
 import io.kotest.property.arbitrary.arbitrary
 import io.kotest.property.arbitrary.boolean
@@ -81,7 +82,7 @@ private fun Arb.Companion.service(key: String) = arbitrary {
         command = Arb.list(Arb.dockerComposeEscapedString(), 0..5).orNull().bind(),
         privileged = Arb.boolean().orNull().bind(),
         shmSize = Arb.long(0L..MAX_SHM_SIZE).map { it.binaryBytes }.orNull().bind(),
-        user = Arb.pattern("[a-z_][a-z0-9_-]{0,15}(:[a-z_][a-z0-9_-]{0,15})?").orNull().bind(),
+        user = Arb.user().orNull().bind(),
         labels = Arb.labels().orNull().bind(),
         entrypoint = Arb.list(Arb.dockerComposeEscapedString(), 0..5).orNull().bind(),
         workingDir = Arb.absolutePath().orNull().bind(),

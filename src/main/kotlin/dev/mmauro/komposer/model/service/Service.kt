@@ -20,6 +20,7 @@ import dev.mmauro.komposer.model.workload.PortBinding
 import dev.mmauro.komposer.model.workload.PortExposure
 import dev.mmauro.komposer.model.workload.Signal
 import dev.mmauro.komposer.model.workload.Ulimits
+import dev.mmauro.komposer.model.workload.User
 import dev.mmauro.komposer.model.workload.Workload
 import dev.mmauro.komposer.serializers.ByteSizeSerializer
 import dev.mmauro.komposer.serializers.DurationSerializer
@@ -59,7 +60,7 @@ data class Service(
     override val privileged: Boolean? = null,
     @Serializable(with = ByteSizeSerializer::class)
     override val shmSize: ByteSize? = null,
-    override val user: String? = null,
+    override val user: User? = null,
     @Serializable(with = KeyValueListSerializer::class)
     override val labels: Map<String, String>? = null,
     override val entrypoint: List<String>? = null,

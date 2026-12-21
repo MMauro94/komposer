@@ -28,7 +28,7 @@ interface Workload {
     val command: List<String>?
     val privileged: Boolean?
     val shmSize: ByteSize?
-    val user: String?
+    val user: User?
     val labels: Map<String, String>?
     val entrypoint: List<String>?
     val workingDir: Path?
