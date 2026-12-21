@@ -4,11 +4,13 @@ import dev.mmauro.komposer.model.ComposeArbsContext
 import dev.mmauro.komposer.model.absolutePath
 import dev.mmauro.komposer.model.dockerComposeEscapedString
 import dev.mmauro.komposer.model.labels
+import dev.mmauro.komposer.model.network.ipAddress
 import dev.mmauro.komposer.model.workload.Capability
 import dev.mmauro.komposer.model.workload.DependsOn
 import dev.mmauro.komposer.model.workload.build
 import dev.mmauro.komposer.model.workload.dependsOn
 import dev.mmauro.komposer.model.workload.device
+import dev.mmauro.komposer.model.workload.extraHosts
 import dev.mmauro.komposer.model.workload.fileMode
 import dev.mmauro.komposer.model.workload.healthCheck
 import dev.mmauro.komposer.model.workload.imageReference
@@ -25,6 +27,7 @@ import io.kotest.property.Arb
 import io.kotest.property.arbitrary.arbitrary
 import io.kotest.property.arbitrary.boolean
 import io.kotest.property.arbitrary.constant
+import io.kotest.property.arbitrary.domain
 import io.kotest.property.arbitrary.element
 import io.kotest.property.arbitrary.enum
 import io.kotest.property.arbitrary.filter
@@ -93,6 +96,12 @@ private fun Arb.Companion.service(key: String) = arbitrary {
         stopSignal = Arb.signal().orNull().bind(),
         stopGracePeriod = Arb.long(1L..MAX_STOP_GRACE_PERIOD_MILLIS).map { it.milliseconds }.orNull().bind(),
         umask = Arb.fileMode().orNull().bind(),
+        dns = Arb.set(Arb.ipAddress(), 0..3).orNull().bind(),
+        dnsOpt = Arb.set(Arb.element("ndots:2", "timeout:1", "attempts:3", "rotate", "use-vc", "edns0"), 0..3).orNull().bind(),
+        dnsSearch = Arb.set(Arb.domain(), 0..3).orNull().bind(),
+        domainname = Arb.domain().orNull().bind(),
+        extraHosts = Arb.extraHosts().orNull().bind(),
+        macAddress = Arb.pattern("([0-9a-f]{2}:){5}[0-9a-f]{2}").orNull().bind(),
     )
 }
 

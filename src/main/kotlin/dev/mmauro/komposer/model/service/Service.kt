@@ -1,5 +1,6 @@
 package dev.mmauro.komposer.model.service
 
+import at.asitplus.cidre.IpAddress
 import com.faendir.kotlin.autodsl.AutoDsl
 import dev.mmauro.komposer.DockerComposeBuilder
 import dev.mmauro.komposer.DockerComposeDsl
@@ -11,6 +12,8 @@ import dev.mmauro.komposer.model.workload.Device
 import dev.mmauro.komposer.model.workload.EnvFile
 import dev.mmauro.komposer.model.workload.FileMode
 import dev.mmauro.komposer.model.workload.HealthCheck
+import dev.mmauro.komposer.model.workload.HostAddress
+import dev.mmauro.komposer.model.workload.HostAddressesKeyValueListSerializer
 import dev.mmauro.komposer.model.workload.ImageReference
 import dev.mmauro.komposer.model.workload.Mount
 import dev.mmauro.komposer.model.workload.NetworkAttachment
@@ -24,6 +27,7 @@ import dev.mmauro.komposer.model.workload.User
 import dev.mmauro.komposer.model.workload.Workload
 import dev.mmauro.komposer.serializers.ByteSizeSerializer
 import dev.mmauro.komposer.serializers.DurationSerializer
+import dev.mmauro.komposer.serializers.IpAddressSerializer
 import dev.mmauro.komposer.serializers.PathSerializer
 import dev.mmauro.komposer.serializers.StringKeyValueListSerializer
 import kotlinx.serialization.Serializable
@@ -74,6 +78,16 @@ data class Service(
     @Serializable(with = DurationSerializer::class)
     override val stopGracePeriod: Duration? = null,
     override val umask: FileMode? = null,
+    override val dns: Set<
+        @Serializable(with = IpAddressSerializer::class)
+        IpAddress<*, *>,
+        >? = null,
+    override val dnsOpt: Set<String>? = null,
+    override val dnsSearch: Set<String>? = null,
+    override val domainname: String? = null,
+    @Serializable(with = HostAddressesKeyValueListSerializer::class)
+    override val extraHosts: Map<String, Set<HostAddress>>? = null,
+    override val macAddress: String? = null,
 ) : Keyed, Workload {
 
     init {

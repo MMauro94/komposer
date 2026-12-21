@@ -1,5 +1,6 @@
 package dev.mmauro.komposer.model.workload
 
+import at.asitplus.cidre.IpAddress
 import me.saket.bytesize.ByteSize
 import java.nio.file.Path
 import kotlin.time.Duration
@@ -39,4 +40,10 @@ interface Workload {
     val stopSignal: Signal?
     val stopGracePeriod: Duration?
     val umask: FileMode?
+    val dns: Set<IpAddress<*, *>>?
+    val dnsOpt: Set<String>?
+    val dnsSearch: Set<String>?
+    val domainname: String?
+    val extraHosts: Map<String, Set<HostAddress>>?
+    val macAddress: String?
 }
