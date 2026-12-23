@@ -46,58 +46,15 @@ private const val MAX_OOM_SCORE_ADJ = 1000
 @AutoDsl(KomposerDsl::class)
 public data class Service(
     override val key: String,
-    override val build: Build? = null,
-    override val image: ImageReference? = null,
     val containerName: String? = null,
     val restart: RestartPolicy? = null,
-    override val dependsOn: Map<String, DependsOn>? = null,
-    override val envFile: List<EnvFile>? = null,
-    @Serializable(with = StringKeyValueListSerializer::class)
-    override val environment: Map<String, String>? = null,
-    override val ports: List<PortBinding>? = null,
-    override val expose: List<PortExposure>? = null,
-    override val volumes: List<Mount>? = null,
-    override val networkMode: NetworkMode? = null,
-    @Serializable(with = NetworkAttachment.ListKeyedSerializer::class)
-    override val networks: List<NetworkAttachment>? = null,
-    override val devices: List<Device>? = null,
-    override val ulimits: Ulimits? = null,
-    override val pid: PidMode? = null,
+    override val blkioConfig: BlkioConfig? = null,
+    override val build: Build? = null,
     override val capAdd: Set<Capability>? = null,
     override val capDrop: Set<Capability>? = null,
-    override val healthcheck: HealthCheck? = null,
-    override val hostname: String? = null,
     override val command: List<String>? = null,
-    override val privileged: Boolean? = null,
-    @Serializable(with = ByteSizeSerializer::class)
-    override val shmSize: ByteSize? = null,
-    override val user: User? = null,
-    @Serializable(with = StringKeyValueListSerializer::class)
-    override val labels: Map<String, String>? = null,
-    override val entrypoint: List<String>? = null,
-    @Serializable(with = PathSerializer::class)
-    override val workingDir: Path? = null,
-    override val init: Boolean? = null,
-    override val readOnly: Boolean? = null,
-    override val stdinOpen: Boolean? = null,
-    override val tty: Boolean? = null,
-    override val stopSignal: Signal? = null,
-    @Serializable(with = DurationSerializer::class)
-    override val stopGracePeriod: Duration? = null,
-    override val umask: FileMode? = null,
-    override val dns: Set<
-        @Serializable(with = IpAddressSerializer::class)
-        IpAddress<*, *>,
-        >? = null,
-    override val dnsOpt: Set<String>? = null,
-    override val dnsSearch: Set<String>? = null,
-    override val domainname: String? = null,
-    @Serializable(with = HostAddressesKeyValueListSerializer::class)
-    override val extraHosts: Map<String, Set<HostAddress>>? = null,
-    override val macAddress: String? = null,
     override val cpuCount: Long? = null,
     override val cpuPercent: Percent? = null,
-    override val cpuShares: Long? = null,
     @Serializable(with = MicrosecondsSerializer::class)
     override val cpuPeriod: Duration? = null,
     @Serializable(with = MicrosecondsSerializer::class)
@@ -108,6 +65,30 @@ public data class Service(
     override val cpuRtRuntime: Duration? = null,
     override val cpus: Double? = null,
     override val cpuset: String? = null,
+    override val cpuShares: Long? = null,
+    override val dependsOn: Map<String, DependsOn>? = null,
+    override val devices: List<Device>? = null,
+    override val dns: Set<
+        @Serializable(with = IpAddressSerializer::class)
+        IpAddress<*, *>,
+        >? = null,
+    override val dnsOpt: Set<String>? = null,
+    override val dnsSearch: Set<String>? = null,
+    override val domainname: String? = null,
+    override val entrypoint: List<String>? = null,
+    override val envFile: List<EnvFile>? = null,
+    @Serializable(with = StringKeyValueListSerializer::class)
+    override val environment: Map<String, String>? = null,
+    override val expose: List<PortExposure>? = null,
+    @Serializable(with = HostAddressesKeyValueListSerializer::class)
+    override val extraHosts: Map<String, Set<HostAddress>>? = null,
+    override val healthcheck: HealthCheck? = null,
+    override val hostname: String? = null,
+    override val image: ImageReference? = null,
+    override val init: Boolean? = null,
+    @Serializable(with = StringKeyValueListSerializer::class)
+    override val labels: Map<String, String>? = null,
+    override val macAddress: String? = null,
     @Serializable(with = ByteSizeSerializer::class)
     override val memLimit: ByteSize? = null,
     @Serializable(with = ByteSizeSerializer::class)
@@ -115,11 +96,30 @@ public data class Service(
     @Serializable(with = ByteSizeSerializer::class)
     override val memswapLimit: ByteSize? = null,
     override val memSwappiness: Percent? = null,
+    override val networkMode: NetworkMode? = null,
+    @Serializable(with = NetworkAttachment.ListKeyedSerializer::class)
+    override val networks: List<NetworkAttachment>? = null,
     override val oomKillDisable: Boolean? = null,
     override val oomScoreAdj: Int? = null,
+    override val pid: PidMode? = null,
     override val pidsLimit: Long? = null,
-    override val blkioConfig: BlkioConfig? = null,
+    override val ports: List<PortBinding>? = null,
+    override val privileged: Boolean? = null,
+    override val readOnly: Boolean? = null,
+    @Serializable(with = ByteSizeSerializer::class)
+    override val shmSize: ByteSize? = null,
+    override val stdinOpen: Boolean? = null,
+    @Serializable(with = DurationSerializer::class)
+    override val stopGracePeriod: Duration? = null,
+    override val stopSignal: Signal? = null,
     override val storageOpt: Map<String, String>? = null,
+    override val tty: Boolean? = null,
+    override val ulimits: Ulimits? = null,
+    override val umask: FileMode? = null,
+    override val user: User? = null,
+    override val volumes: List<Mount>? = null,
+    @Serializable(with = PathSerializer::class)
+    override val workingDir: Path? = null,
 ) : Keyed, Workload {
 
     init {

@@ -11,8 +11,8 @@ import kotlinx.serialization.Serializable
 @AutoDsl(KomposerDsl::class)
 public data class DependsOn(
     val condition: Condition,
-    val restart: Boolean? = null,
     val required: Boolean? = null,
+    val restart: Boolean? = null,
 ) {
     @Serializable
     public enum class Condition {

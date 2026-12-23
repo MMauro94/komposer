@@ -20,13 +20,13 @@ private val JSON = Json {
 @AutoDsl(KomposerDsl::class)
 @Serializable
 public data class DockerCompose(
-    val name: String? = null,
     @Serializable(with = Service.ListKeyedSerializer::class)
     val services: List<Service>,
-    @Serializable(with = Volume.ListKeyedSerializer::class)
-    val volumes: List<Volume>? = null,
+    val name: String? = null,
     @Serializable(with = Network.ListKeyedSerializer::class)
     val networks: List<Network>? = null,
+    @Serializable(with = Volume.ListKeyedSerializer::class)
+    val volumes: List<Volume>? = null,
 ) {
 
     init {

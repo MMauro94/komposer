@@ -17,44 +17,41 @@ import kotlinx.serialization.Serializable
 @Serializable
 public data class Network(
     override val key: String,
-    val name: String? = null,
+    val attachable: Boolean? = null,
     val driver: NetworkDriver? = null,
     val driverOpts: Map<String, String>? = null,
-    val external: Boolean? = null,
-    val attachable: Boolean? = null,
     val enableIpv4: Boolean? = null,
     val enableIpv6: Boolean? = null,
-    val ipam: Ipam? = null,
+    val external: Boolean? = null,
     val internal: Boolean? = null,
+    val ipam: Ipam? = null,
     @Serializable(with = StringKeyValueListSerializer::class)
     val labels: Map<String, String>? = null,
+    val name: String? = null,
 ) : Keyed {
 
     @AutoDsl(KomposerDsl::class)
     @Serializable
     public data class Ipam(
-        val driver: IpamDriver? = null,
         val config: List<Config>? = null,
+        val driver: IpamDriver? = null,
         val options: Map<String, String>? = null,
     ) {
 
         @AutoDsl(KomposerDsl::class)
         @Serializable
         public data class Config(
-            @Serializable(with = IpNetworkSerializer::class)
-            val subnet: IpNetwork<*, *>? = null,
-
-            @Serializable(with = IpNetworkSerializer::class)
-            val ipRange: IpNetwork<*, *>? = null,
-
-            @Serializable(with = IpAddressSerializer::class)
-            val gateway: IpAddress<*, *>? = null,
-
             val auxAddresses: Map<
                 String,
                 @Serializable(with = IpAddressSerializer::class)
                 IpAddress<*, *>,
                 >? = null,
+            @Serializable(with = IpAddressSerializer::class)
+            val gateway: IpAddress<*, *>? = null,
+            @Serializable(with = IpNetworkSerializer::class)
+            val ipRange: IpNetwork<*, *>? = null,
+            @Serializable(with = IpNetworkSerializer::class)
+            val subnet: IpNetwork<*, *>? = null,
         )
     }
 

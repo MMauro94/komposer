@@ -13,16 +13,16 @@ import kotlin.time.Duration
 @Serializable
 @AutoDsl(KomposerDsl::class)
 public data class HealthCheck(
-    val test: Test? = null,
     @Serializable(with = DurationSerializer::class)
     val interval: Duration? = null,
-    @Serializable(with = DurationSerializer::class)
-    val timeout: Duration? = null,
     val retries: Int? = null,
     @Serializable(with = DurationSerializer::class)
-    val startPeriod: Duration? = null,
-    @Serializable(with = DurationSerializer::class)
     val startInterval: Duration? = null,
+    @Serializable(with = DurationSerializer::class)
+    val startPeriod: Duration? = null,
+    val test: Test? = null,
+    @Serializable(with = DurationSerializer::class)
+    val timeout: Duration? = null,
 ) {
 
     /** The command that checks the container. Exit code 0 means healthy, 1 means unhealthy. */

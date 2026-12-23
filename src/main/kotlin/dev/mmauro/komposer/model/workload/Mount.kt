@@ -27,16 +27,16 @@ public sealed interface Mount {
 public data class BindMount(
     val source: Path,
     override val target: Path,
-    override val readOnly: Boolean? = null,
     @SerialName("bind")
     val options: BindOptions? = null,
+    override val readOnly: Boolean? = null,
 ) : Mount {
 
     @Serializable
     @AutoDsl(KomposerDsl::class)
     public data class BindOptions(
-        val propagation: PropagationMode? = null,
         val createHostPath: Boolean? = null,
+        val propagation: PropagationMode? = null,
     )
 
     @Serializable
@@ -68,9 +68,9 @@ public data class VolumeMount(
     @SerialName("source")
     val volumeName: String,
     override val target: Path,
-    override val readOnly: Boolean? = null,
     @SerialName("volume")
     val options: VolumeOptions? = null,
+    override val readOnly: Boolean? = null,
 ) : Mount {
 
     @Serializable
@@ -86,17 +86,17 @@ public data class VolumeMount(
 @AutoDsl(KomposerDsl::class)
 public data class TmpfsMount(
     override val target: Path,
-    override val readOnly: Boolean? = null,
     @SerialName("tmpfs")
     val options: TmpfsOptions? = null,
+    override val readOnly: Boolean? = null,
 ) : Mount {
 
     @Serializable
     @AutoDsl(KomposerDsl::class)
     public data class TmpfsOptions(
+        val mode: FileMode? = null,
         @Serializable(with = ByteSizeSerializer::class)
         val size: ByteSize? = null,
-        val mode: FileMode? = null,
     ) {
         init {
             require(size == null || size.inWholeBytes >= 0) { "tmpfs size must not be negative: $size" }

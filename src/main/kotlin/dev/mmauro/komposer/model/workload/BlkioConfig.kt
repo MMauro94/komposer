@@ -11,12 +11,12 @@ import java.nio.file.Path
 @AutoDsl(KomposerDsl::class)
 @Serializable
 public data class BlkioConfig(
+    val deviceReadBps: List<BpsLimit>? = null,
+    val deviceReadIops: List<IopsLimit>? = null,
+    val deviceWriteBps: List<BpsLimit>? = null,
+    val deviceWriteIops: List<IopsLimit>? = null,
     val weight: BlkioWeight? = null,
     val weightDevice: List<WeightDevice>? = null,
-    val deviceReadBps: List<BpsLimit>? = null,
-    val deviceWriteBps: List<BpsLimit>? = null,
-    val deviceReadIops: List<IopsLimit>? = null,
-    val deviceWriteIops: List<IopsLimit>? = null,
 ) {
 
     @Serializable

@@ -18,7 +18,8 @@ import kotlinx.serialization.Serializable
 public data class NetworkAttachment(
     override val key: String,
     val aliases: List<String>? = null,
-    val useServiceNameAlias: Boolean? = null,
+    val driverOpts: Map<String, String>? = null,
+    val gwPriority: Int? = null,
     val interfaceName: String? = null,
     @Serializable(with = IpV4AddressSerializer::class)
     val ipv4Address: IpAddress.V4? = null,
@@ -29,9 +30,8 @@ public data class NetworkAttachment(
         IpAddress<*, *>,
         >? = null,
     val macAddress: String? = null,
-    val driverOpts: Map<String, String>? = null,
     val priority: Int? = null,
-    val gwPriority: Int? = null,
+    val useServiceNameAlias: Boolean? = null,
 ) : Keyed {
 
     internal object ListKeyedSerializer : KeyedListSerializer<NetworkAttachment>(serializer())
