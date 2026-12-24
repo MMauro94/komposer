@@ -2,6 +2,7 @@ package dev.mmauro.komposer.model.service
 
 import at.asitplus.cidre.IpAddress
 import com.faendir.kotlin.autodsl.AutoDsl
+import com.faendir.kotlin.autodsl.AutoDslSingular
 import dev.mmauro.komposer.DockerComposeBuilder
 import dev.mmauro.komposer.KomposerDsl
 import dev.mmauro.komposer.model.Keyed
@@ -28,6 +29,7 @@ import dev.mmauro.komposer.model.workload.PidMode
 import dev.mmauro.komposer.model.workload.PortBinding
 import dev.mmauro.komposer.model.workload.PortExposure
 import dev.mmauro.komposer.model.workload.Signal
+import dev.mmauro.komposer.model.workload.Tmpfs
 import dev.mmauro.komposer.model.workload.Ulimits
 import dev.mmauro.komposer.model.workload.User
 import dev.mmauro.komposer.model.workload.UsernsMode
@@ -127,6 +129,8 @@ public data class Service(
     override val stopSignal: Signal? = null,
     override val storageOpt: Map<String, String>? = null,
     override val sysctls: Map<String, String>? = null,
+    @AutoDslSingular("tmpfs")
+    override val tmpfs: Set<Tmpfs>? = null,
     override val tty: Boolean? = null,
     override val ulimits: Ulimits? = null,
     override val umask: FileMode? = null,
@@ -140,6 +144,8 @@ public data class Service(
 
     init {
         require(networkMode == null || networks.isNullOrEmpty()) { "network_mode and networks must not be both set" }
+        val targets = volumes.orEmpty().map { it.target } + tmpfs.orEmpty().map { it.path }
+        require(targets.size == targets.toSet().size) { "mount targets must be unique" }
         require(oomScoreAdj == null || oomScoreAdj in MIN_OOM_SCORE_ADJ..MAX_OOM_SCORE_ADJ) {
             "oom_score_adj must be in $MIN_OOM_SCORE_ADJ..$MAX_OOM_SCORE_ADJ"
         }

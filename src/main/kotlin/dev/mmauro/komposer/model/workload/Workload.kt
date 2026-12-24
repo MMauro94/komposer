@@ -67,6 +67,7 @@ public interface Workload {
     public val stopSignal: Signal?
     public val storageOpt: Map<String, String>?
     public val sysctls: Map<String, String>?
+    public val tmpfs: Set<Tmpfs>?
     public val tty: Boolean?
     public val ulimits: Ulimits?
     public val umask: FileMode?

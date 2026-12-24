@@ -28,6 +28,7 @@ import dev.mmauro.komposer.model.workload.pidMode
 import dev.mmauro.komposer.model.workload.portBinding
 import dev.mmauro.komposer.model.workload.portExposure
 import dev.mmauro.komposer.model.workload.signal
+import dev.mmauro.komposer.model.workload.tmpfs
 import dev.mmauro.komposer.model.workload.ulimits
 import dev.mmauro.komposer.model.workload.user
 import io.kotest.property.Arb
@@ -63,6 +64,8 @@ context(context: ComposeArbsContext)
 private fun Arb.Companion.service(key: String) = arbitrary {
     val hasBuild = Arb.boolean().bind()
     val networkMode = Arb.networkMode(context.servicesBefore(key)).orNull().bind()
+    val volumes = Arb.mounts().orNull().bind()
+    val volumeTargets = volumes.orEmpty().map { it.target }.toSet()
 
     Service(
         key = key,
@@ -83,7 +86,7 @@ private fun Arb.Companion.service(key: String) = arbitrary {
         ).orNull().bind(),
         ports = Arb.list(Arb.portBinding(), 0..5).orNull().bind(),
         expose = Arb.list(Arb.portExposure(), 0..5).orNull().bind(),
-        volumes = Arb.mounts().orNull().bind(),
+        volumes = volumes,
         networkMode = networkMode,
         networks = if (networkMode == null) Arb.networkAttachments().bind() else null,
         devices = Arb.list(Arb.device(), 0..5).orNull().bind(),
@@ -148,6 +151,10 @@ private fun Arb.Companion.service(key: String) = arbitrary {
         ).orNull().bind(),
         groupAdd = Arb.set(Arb.element("mail", "video", "audio", "100", "1000"), 0..3).orNull().bind(),
         deviceCgroupRules = Arb.set(Arb.element("c 1:3 mr", "a 7:* rmw", "b 8:0 r"), 0..3).orNull().bind(),
+        tmpfs = Arb.set(Arb.tmpfs(), 0..3)
+            .map { tmpfs -> tmpfs.distinctBy { it.path }.filter { it.path !in volumeTargets }.toSet() }
+            .orNull()
+            .bind(),
     )
 }
 
