@@ -75,5 +75,6 @@ public interface Workload {
     public val usernsMode: UsernsMode?
     public val uts: UtsMode?
     public val volumes: List<Mount>?
+    public val volumesFrom: Set<VolumesFrom>?
     public val workingDir: Path?
 }

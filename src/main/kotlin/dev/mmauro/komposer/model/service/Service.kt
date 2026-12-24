@@ -34,6 +34,7 @@ import dev.mmauro.komposer.model.workload.Ulimits
 import dev.mmauro.komposer.model.workload.User
 import dev.mmauro.komposer.model.workload.UsernsMode
 import dev.mmauro.komposer.model.workload.UtsMode
+import dev.mmauro.komposer.model.workload.VolumesFrom
 import dev.mmauro.komposer.model.workload.Workload
 import dev.mmauro.komposer.serializers.ByteSizeSerializer
 import dev.mmauro.komposer.serializers.DurationSerializer
@@ -138,6 +139,8 @@ public data class Service(
     override val usernsMode: UsernsMode? = null,
     override val uts: UtsMode? = null,
     override val volumes: List<Mount>? = null,
+    @AutoDslSingular("volumesFrom")
+    override val volumesFrom: Set<VolumesFrom>? = null,
     @Serializable(with = PathSerializer::class)
     override val workingDir: Path? = null,
 ) : Keyed, Workload {
@@ -146,6 +149,9 @@ public data class Service(
         require(networkMode == null || networks.isNullOrEmpty()) { "network_mode and networks must not be both set" }
         val targets = volumes.orEmpty().map { it.target } + tmpfs.orEmpty().map { it.path }
         require(targets.size == targets.toSet().size) { "mount targets must be unique" }
+        require(volumesFrom == null || volumesFrom.distinctBy { it.source }.size == volumesFrom.size) {
+            "volumes_from sources must be unique"
+        }
         require(oomScoreAdj == null || oomScoreAdj in MIN_OOM_SCORE_ADJ..MAX_OOM_SCORE_ADJ) {
             "oom_score_adj must be in $MIN_OOM_SCORE_ADJ..$MAX_OOM_SCORE_ADJ"
         }

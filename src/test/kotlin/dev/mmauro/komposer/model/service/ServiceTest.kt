@@ -31,6 +31,7 @@ import dev.mmauro.komposer.model.workload.signal
 import dev.mmauro.komposer.model.workload.tmpfs
 import dev.mmauro.komposer.model.workload.ulimits
 import dev.mmauro.komposer.model.workload.user
+import dev.mmauro.komposer.model.workload.volumesFrom
 import io.kotest.property.Arb
 import io.kotest.property.arbitrary.arbitrary
 import io.kotest.property.arbitrary.boolean
@@ -151,6 +152,10 @@ private fun Arb.Companion.service(key: String) = arbitrary {
         ).orNull().bind(),
         groupAdd = Arb.set(Arb.element("mail", "video", "audio", "100", "1000"), 0..3).orNull().bind(),
         deviceCgroupRules = Arb.set(Arb.element("c 1:3 mr", "a 7:* rmw", "b 8:0 r"), 0..3).orNull().bind(),
+        volumesFrom = Arb.set(Arb.volumesFrom(context.servicesBefore(key)), 0..3)
+            .map { volumesFrom -> volumesFrom.distinctBy { it.source }.toSet() }
+            .orNull()
+            .bind(),
         tmpfs = Arb.set(Arb.tmpfs(), 0..3)
             .map { tmpfs -> tmpfs.distinctBy { it.path }.filter { it.path !in volumeTargets }.toSet() }
             .orNull()
