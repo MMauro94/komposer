@@ -13,6 +13,8 @@ public interface Workload {
     public val build: Build?
     public val capAdd: Set<Capability>?
     public val capDrop: Set<Capability>?
+    public val cgroup: CgroupMode?
+    public val cgroupParent: String?
     public val command: List<String>?
     public val cpuCount: Long?
     public val cpuPercent: Percent?
@@ -24,6 +26,7 @@ public interface Workload {
     public val cpuset: String?
     public val cpuShares: Long?
     public val dependsOn: Map<String, DependsOn>?
+    public val deviceCgroupRules: Set<String>?
     public val devices: List<Device>?
     public val dns: Set<IpAddress<*, *>>?
     public val dnsOpt: Set<String>?
@@ -34,10 +37,13 @@ public interface Workload {
     public val environment: Map<String, String>?
     public val expose: List<PortExposure>?
     public val extraHosts: Map<String, Set<HostAddress>>?
+    public val groupAdd: Set<String>?
     public val healthcheck: HealthCheck?
     public val hostname: String?
     public val image: ImageReference?
     public val init: Boolean?
+    public val ipc: IpcMode?
+    public val isolation: Isolation?
     public val labels: Map<String, String>?
     public val macAddress: String?
     public val memLimit: ByteSize?
@@ -53,15 +59,20 @@ public interface Workload {
     public val ports: List<PortBinding>?
     public val privileged: Boolean?
     public val readOnly: Boolean?
+    public val runtime: String?
+    public val securityOpt: Set<String>?
     public val shmSize: ByteSize?
     public val stdinOpen: Boolean?
     public val stopGracePeriod: Duration?
     public val stopSignal: Signal?
     public val storageOpt: Map<String, String>?
+    public val sysctls: Map<String, String>?
     public val tty: Boolean?
     public val ulimits: Ulimits?
     public val umask: FileMode?
     public val user: User?
+    public val usernsMode: UsernsMode?
+    public val uts: UtsMode?
     public val volumes: List<Mount>?
     public val workingDir: Path?
 }

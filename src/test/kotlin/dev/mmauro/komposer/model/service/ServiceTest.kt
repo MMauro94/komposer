@@ -6,8 +6,12 @@ import dev.mmauro.komposer.model.dockerComposeEscapedString
 import dev.mmauro.komposer.model.labels
 import dev.mmauro.komposer.model.network.ipAddress
 import dev.mmauro.komposer.model.workload.Capability
+import dev.mmauro.komposer.model.workload.CgroupMode
 import dev.mmauro.komposer.model.workload.DependsOn
+import dev.mmauro.komposer.model.workload.Isolation
 import dev.mmauro.komposer.model.workload.Percent
+import dev.mmauro.komposer.model.workload.UsernsMode
+import dev.mmauro.komposer.model.workload.UtsMode
 import dev.mmauro.komposer.model.workload.blkioConfig
 import dev.mmauro.komposer.model.workload.build
 import dev.mmauro.komposer.model.workload.dependsOn
@@ -16,6 +20,7 @@ import dev.mmauro.komposer.model.workload.extraHosts
 import dev.mmauro.komposer.model.workload.fileMode
 import dev.mmauro.komposer.model.workload.healthCheck
 import dev.mmauro.komposer.model.workload.imageReference
+import dev.mmauro.komposer.model.workload.ipcMode
 import dev.mmauro.komposer.model.workload.mounts
 import dev.mmauro.komposer.model.workload.networkAttachments
 import dev.mmauro.komposer.model.workload.networkMode
@@ -126,6 +131,23 @@ private fun Arb.Companion.service(key: String) = arbitrary {
         pidsLimit = Arb.long(-1L..4096L).orNull().bind(),
         blkioConfig = Arb.blkioConfig().orNull().bind(),
         storageOpt = Arb.element(mapOf("size" to "1G"), mapOf("size" to "20G")).orNull().bind(),
+        cgroup = Arb.enum<CgroupMode>().orNull().bind(),
+        cgroupParent = Arb.pattern("[a-z][a-z0-9-]{0,20}").orNull().bind(),
+        ipc = Arb.ipcMode(context.servicesBefore(key)).orNull().bind(),
+        uts = Arb.enum<UtsMode>().orNull().bind(),
+        usernsMode = Arb.enum<UsernsMode>().orNull().bind(),
+        isolation = Arb.enum<Isolation>().orNull().bind(),
+        runtime = Arb.element("runc", "crun", "nvidia", "io.containerd.runc.v2").orNull().bind(),
+        sysctls = Arb.element(
+            mapOf("net.core.somaxconn" to "1024"),
+            mapOf("net.ipv4.tcp_syncookies" to "0", "net.ipv4.ip_forward" to "1"),
+        ).orNull().bind(),
+        securityOpt = Arb.set(
+            Arb.element("no-new-privileges:true", "seccomp:unconfined", "apparmor:unconfined", "label:disable"),
+            0..3,
+        ).orNull().bind(),
+        groupAdd = Arb.set(Arb.element("mail", "video", "audio", "100", "1000"), 0..3).orNull().bind(),
+        deviceCgroupRules = Arb.set(Arb.element("c 1:3 mr", "a 7:* rmw", "b 8:0 r"), 0..3).orNull().bind(),
     )
 }
 
