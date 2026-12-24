@@ -14,7 +14,7 @@ import io.kotest.property.arbitrary.pattern
 fun Arb.Companion.serviceHook() = arbitrary {
     ServiceHook(
         command = Arb.list(Arb.dockerComposeEscapedString(minLength = 1), 1..3).bind(),
-        environment = Arb.map(Arb.pattern("[A-Z_][A-Z0-9_]{0,10}"), Arb.dockerComposeEscapedString(), maxSize = 3).orNull().bind(),
+        environment = Arb.map(Arb.pattern("[A-Z_][A-Z0-9_]{0,10}"), Arb.dockerComposeEscapedString().orNull(), maxSize = 3).orNull().bind(),
         privileged = Arb.boolean().orNull().bind(),
         user = Arb.user().orNull().bind(),
         workingDir = Arb.absolutePath().orNull().bind(),

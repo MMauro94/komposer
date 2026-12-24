@@ -97,7 +97,7 @@ private fun Arb.Companion.service(key: String) = arbitrary {
         environment = Arb.map(
             // the list form splits on '=' and rejects names with trailing spaces
             Arb.dockerComposeEscapedString().filter { it.isNotEmpty() && '=' !in it && it == it.trimEnd() },
-            Arb.dockerComposeEscapedString(),
+            Arb.dockerComposeEscapedString().orNull(),
             maxSize = 10,
         ).orNull().bind(),
         ports = Arb.list(Arb.portBinding(), 0..5).orNull().bind(),

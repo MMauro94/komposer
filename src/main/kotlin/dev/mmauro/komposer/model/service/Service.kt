@@ -42,6 +42,7 @@ import dev.mmauro.komposer.serializers.ByteSizeSerializer
 import dev.mmauro.komposer.serializers.DurationSerializer
 import dev.mmauro.komposer.serializers.IpAddressSerializer
 import dev.mmauro.komposer.serializers.MicrosecondsSerializer
+import dev.mmauro.komposer.serializers.NullableStringKeyValueListSerializer
 import dev.mmauro.komposer.serializers.PathSerializer
 import dev.mmauro.komposer.serializers.StringKeyValueListSerializer
 import kotlinx.serialization.Serializable
@@ -98,8 +99,8 @@ public data class Service(
     override val domainname: String? = null,
     override val entrypoint: List<String>? = null,
     override val envFile: List<EnvFile>? = null,
-    @Serializable(with = StringKeyValueListSerializer::class)
-    override val environment: Map<String, String>? = null,
+    @Serializable(with = NullableStringKeyValueListSerializer::class)
+    override val environment: Map<String, String?>? = null,
     override val expose: List<PortExposure>? = null,
     @Serializable(with = HostAddressesKeyValueListSerializer::class)
     override val extraHosts: Map<String, Set<HostAddress>>? = null,

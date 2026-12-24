@@ -34,7 +34,7 @@ public interface Workload {
     public val domainname: String?
     public val entrypoint: List<String>?
     public val envFile: List<EnvFile>?
-    public val environment: Map<String, String>?
+    public val environment: Map<String, String?>?
     public val expose: List<PortExposure>?
     public val extraHosts: Map<String, Set<HostAddress>>?
     public val groupAdd: Set<String>?
