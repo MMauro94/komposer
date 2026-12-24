@@ -30,6 +30,7 @@ import dev.mmauro.komposer.model.workload.Percent
 import dev.mmauro.komposer.model.workload.PidMode
 import dev.mmauro.komposer.model.workload.PortBinding
 import dev.mmauro.komposer.model.workload.PortExposure
+import dev.mmauro.komposer.model.workload.PullPolicy
 import dev.mmauro.komposer.model.workload.Signal
 import dev.mmauro.komposer.model.workload.Tmpfs
 import dev.mmauro.komposer.model.workload.Ulimits
@@ -128,8 +129,12 @@ public data class Service(
     override val oomScoreAdj: Int? = null,
     override val pid: PidMode? = null,
     override val pidsLimit: Long? = null,
+    override val platform: String? = null,
     override val ports: List<PortBinding>? = null,
     override val privileged: Boolean? = null,
+    override val pullPolicy: PullPolicy? = null,
+    @Serializable(with = DurationSerializer::class)
+    override val pullRefreshAfter: Duration? = null,
     override val readOnly: Boolean? = null,
     override val runtime: String? = null,
     override val securityOpt: Set<String>? = null,
@@ -167,6 +172,9 @@ public data class Service(
         require(targets.size == targets.toSet().size) { "mount targets must be unique" }
         require(volumesFrom == null || volumesFrom.distinctBy { it.source }.size == volumesFrom.size) {
             "volumes_from sources must be unique"
+        }
+        require(platform == null || build?.platforms == null || platform in build.platforms) {
+            "build.platforms must include platform"
         }
         require(scale == null || scale >= 0) { "scale must not be negative" }
         requireSame("scale", scale, "deploy.replicas", deploy?.replicas)

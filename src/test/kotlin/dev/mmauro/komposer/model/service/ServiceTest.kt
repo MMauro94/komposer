@@ -6,6 +6,7 @@ import dev.mmauro.komposer.model.dockerComposeEscapedString
 import dev.mmauro.komposer.model.labels
 import dev.mmauro.komposer.model.network.ipAddress
 import dev.mmauro.komposer.model.orNull
+import dev.mmauro.komposer.model.workload.BUILD_PLATFORMS
 import dev.mmauro.komposer.model.workload.Capability
 import dev.mmauro.komposer.model.workload.CgroupMode
 import dev.mmauro.komposer.model.workload.Isolation
@@ -29,6 +30,7 @@ import dev.mmauro.komposer.model.workload.percent
 import dev.mmauro.komposer.model.workload.pidMode
 import dev.mmauro.komposer.model.workload.portBinding
 import dev.mmauro.komposer.model.workload.portExposure
+import dev.mmauro.komposer.model.workload.pullPolicy
 import dev.mmauro.komposer.model.workload.signal
 import dev.mmauro.komposer.model.workload.tmpfs
 import dev.mmauro.komposer.model.workload.ulimits
@@ -66,6 +68,7 @@ fun Arb.Companion.services() = arbitrary {
 context(context: ComposeArbsContext)
 private fun Arb.Companion.service(key: String) = arbitrary {
     val hasBuild = Arb.boolean().bind()
+    val build = if (hasBuild) Arb.build().bind() else null
     val networkMode = Arb.networkMode(context.servicesBefore(key)).orNull().bind()
     val volumes = Arb.mounts().orNull().bind()
     val containerName = Arb.containerName().orNull(0.3).bind()
@@ -78,7 +81,10 @@ private fun Arb.Companion.service(key: String) = arbitrary {
 
     Service(
         key = key,
-        build = if (hasBuild) Arb.build().bind() else null,
+        build = build,
+        platform = Arb.element(build?.platforms ?: BUILD_PLATFORMS).orNull().bind(),
+        pullPolicy = Arb.pullPolicy().orNull().bind(),
+        pullRefreshAfter = Arb.long(1L..MAX_STOP_GRACE_PERIOD_MILLIS).map { it.milliseconds }.orNull().bind(),
         image = if (hasBuild) {
             Arb.imageReference().orNull(0.5).bind()
         } else {

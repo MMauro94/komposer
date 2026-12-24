@@ -56,8 +56,11 @@ public interface Workload {
     public val oomScoreAdj: Int?
     public val pid: PidMode?
     public val pidsLimit: Long?
+    public val platform: String?
     public val ports: List<PortBinding>?
     public val privileged: Boolean?
+    public val pullPolicy: PullPolicy?
+    public val pullRefreshAfter: Duration?
     public val readOnly: Boolean?
     public val runtime: String?
     public val securityOpt: Set<String>?
