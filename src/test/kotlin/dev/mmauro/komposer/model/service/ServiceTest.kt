@@ -7,25 +7,24 @@ import dev.mmauro.komposer.model.labels
 import dev.mmauro.komposer.model.network.ipAddress
 import dev.mmauro.komposer.model.workload.Capability
 import dev.mmauro.komposer.model.workload.CgroupMode
-import dev.mmauro.komposer.model.workload.DependsOn
 import dev.mmauro.komposer.model.workload.Isolation
-import dev.mmauro.komposer.model.workload.Percent
 import dev.mmauro.komposer.model.workload.UsernsMode
 import dev.mmauro.komposer.model.workload.UtsMode
 import dev.mmauro.komposer.model.workload.blkioConfig
 import dev.mmauro.komposer.model.workload.build
-import dev.mmauro.komposer.model.workload.dependsOn
+import dev.mmauro.komposer.model.workload.dependsOnMap
 import dev.mmauro.komposer.model.workload.device
-import dev.mmauro.komposer.model.workload.externalLink
+import dev.mmauro.komposer.model.workload.externalLinks
 import dev.mmauro.komposer.model.workload.extraHosts
 import dev.mmauro.komposer.model.workload.fileMode
 import dev.mmauro.komposer.model.workload.healthCheck
 import dev.mmauro.komposer.model.workload.imageReference
 import dev.mmauro.komposer.model.workload.ipcMode
-import dev.mmauro.komposer.model.workload.link
+import dev.mmauro.komposer.model.workload.links
 import dev.mmauro.komposer.model.workload.mounts
 import dev.mmauro.komposer.model.workload.networkAttachments
 import dev.mmauro.komposer.model.workload.networkMode
+import dev.mmauro.komposer.model.workload.percent
 import dev.mmauro.komposer.model.workload.pidMode
 import dev.mmauro.komposer.model.workload.portBinding
 import dev.mmauro.komposer.model.workload.portExposure
@@ -37,7 +36,6 @@ import dev.mmauro.komposer.model.workload.volumesFrom
 import io.kotest.property.Arb
 import io.kotest.property.arbitrary.arbitrary
 import io.kotest.property.arbitrary.boolean
-import io.kotest.property.arbitrary.constant
 import io.kotest.property.arbitrary.domain
 import io.kotest.property.arbitrary.element
 import io.kotest.property.arbitrary.enum
@@ -68,9 +66,8 @@ private fun Arb.Companion.service(key: String) = arbitrary {
     val hasBuild = Arb.boolean().bind()
     val networkMode = Arb.networkMode(context.servicesBefore(key)).orNull().bind()
     val volumes = Arb.mounts().orNull().bind()
+    // links can't be used when the network is shared with the host, a service or a container
     val canLink = networkMode == null
-    val linkableServices = context.servicesBefore(key)
-    val volumeTargets = volumes.orEmpty().map { it.target }.toSet()
 
     Service(
         key = key,
@@ -122,7 +119,7 @@ private fun Arb.Companion.service(key: String) = arbitrary {
         extraHosts = Arb.extraHosts().orNull().bind(),
         macAddress = Arb.pattern("([0-9a-f]{2}:){5}[0-9a-f]{2}").orNull().bind(),
         cpuCount = Arb.long(1L..64L).orNull().bind(),
-        cpuPercent = Arb.int(0..100).map { Percent(it) }.orNull().bind(),
+        cpuPercent = Arb.percent().orNull().bind(),
         cpuShares = Arb.long(2L..262_144L).orNull().bind(),
         cpuPeriod = Arb.long(1_000L..1_000_000L).map { it.microseconds }.orNull().bind(),
         cpuQuota = Arb.long(1_000L..1_000_000L).map { it.microseconds }.orNull().bind(),
@@ -133,7 +130,7 @@ private fun Arb.Companion.service(key: String) = arbitrary {
         memLimit = Arb.long(0L..MAX_MEMORY).map { it.binaryBytes }.orNull().bind(),
         memReservation = Arb.long(0L..MAX_MEMORY).map { it.binaryBytes }.orNull().bind(),
         memswapLimit = Arb.long(0L..MAX_MEMORY).map { it.binaryBytes }.orNull().bind(),
-        memSwappiness = Arb.int(0..100).map { Percent(it) }.orNull().bind(),
+        memSwappiness = Arb.percent().orNull().bind(),
         oomKillDisable = Arb.boolean().orNull().bind(),
         oomScoreAdj = Arb.int(-1000..1000).orNull().bind(),
         pidsLimit = Arb.long(-1L..4096L).orNull().bind(),
@@ -156,33 +153,12 @@ private fun Arb.Companion.service(key: String) = arbitrary {
         ).orNull().bind(),
         groupAdd = Arb.set(Arb.element("mail", "video", "audio", "100", "1000"), 0..3).orNull().bind(),
         deviceCgroupRules = Arb.set(Arb.element("c 1:3 mr", "a 7:* rmw", "b 8:0 r"), 0..3).orNull().bind(),
-        links = if (canLink && linkableServices.isNotEmpty()) {
-            Arb.set(Arb.link(linkableServices), 0..3).orNull().bind()
-        } else {
-            null
-        },
-        externalLinks = if (canLink) Arb.set(Arb.externalLink(), 0..3).orNull().bind() else null,
-        volumesFrom = Arb.set(Arb.volumesFrom(context.servicesBefore(key)), 0..3)
-            .map { volumesFrom -> volumesFrom.distinctBy { it.source }.toSet() }
-            .orNull()
-            .bind(),
-        tmpfs = Arb.set(Arb.tmpfs(), 0..3)
-            .map { tmpfs -> tmpfs.distinctBy { it.path }.filter { it.path !in volumeTargets }.toSet() }
-            .orNull()
-            .bind(),
+        links = if (canLink) Arb.links(context.servicesBefore(key)).orNull().bind() else null,
+        externalLinks = if (canLink) Arb.externalLinks().orNull().bind() else null,
+        volumesFrom = Arb.volumesFrom(context.servicesBefore(key)).orNull().bind(),
+        tmpfs = Arb.tmpfs(volumes.orEmpty().map { it.target }.toSet()).orNull().bind(),
     )
 }
-
-private fun Arb.Companion.dependsOnMap(availableServices: List<String>): Arb<Map<String, DependsOn>?> =
-    if (availableServices.isEmpty()) {
-        Arb.constant(null)
-    } else {
-        Arb.map(
-            Arb.element(availableServices),
-            Arb.dependsOn(),
-            maxSize = minOf(10, availableServices.size),
-        ).orNull()
-    }
 
 private fun Arb.Companion.containerName() = Arb.pattern("[a-zA-Z0-9][a-zA-Z0-9_.-]{1,62}")
 
