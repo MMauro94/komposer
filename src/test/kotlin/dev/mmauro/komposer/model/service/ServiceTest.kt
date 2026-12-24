@@ -52,6 +52,7 @@ import io.kotest.property.arbitrary.orNull
 import io.kotest.property.arbitrary.pattern
 import io.kotest.property.arbitrary.set
 import me.saket.bytesize.binaryBytes
+import kotlin.io.path.Path
 import kotlin.time.Duration.Companion.microseconds
 import kotlin.time.Duration.Companion.milliseconds
 
@@ -123,6 +124,10 @@ private fun Arb.Companion.service(key: String) = arbitrary {
         shmSize = Arb.long(0L..MAX_SHM_SIZE).map { it.binaryBytes }.orNull().bind(),
         user = Arb.user().orNull().bind(),
         labels = Arb.labels().orNull().bind(),
+        annotations = Arb.labels().orNull().bind(),
+        // label files must exist
+        labelFile = Arb.list(Arb.element(Path("/dev/null")), 1..2).orNull().bind(),
+        profiles = Arb.set(Arb.pattern("[a-zA-Z0-9][a-zA-Z0-9_.-]{0,15}"), 0..3).orNull().bind(),
         entrypoint = Arb.list(Arb.dockerComposeEscapedString(), 0..5).orNull().bind(),
         workingDir = Arb.absolutePath().orNull().bind(),
         init = Arb.boolean().orNull().bind(),

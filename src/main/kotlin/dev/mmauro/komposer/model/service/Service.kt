@@ -68,6 +68,8 @@ public data class Service(
     val preStop: List<ServiceHook>? = null,
     val restart: RestartPolicy? = null,
     val scale: Int? = null,
+    @Serializable(with = StringKeyValueListSerializer::class)
+    override val annotations: Map<String, String>? = null,
     override val blkioConfig: BlkioConfig? = null,
     override val build: Build? = null,
     override val capAdd: Set<Capability>? = null,
@@ -112,6 +114,10 @@ public data class Service(
     override val init: Boolean? = null,
     override val ipc: IpcMode? = null,
     override val isolation: Isolation? = null,
+    override val labelFile: List<
+        @Serializable(with = PathSerializer::class)
+        Path,
+        >? = null,
     @Serializable(with = StringKeyValueListSerializer::class)
     override val labels: Map<String, String>? = null,
     override val macAddress: String? = null,
@@ -132,6 +138,7 @@ public data class Service(
     override val platform: String? = null,
     override val ports: List<PortBinding>? = null,
     override val privileged: Boolean? = null,
+    override val profiles: Set<String>? = null,
     override val pullPolicy: PullPolicy? = null,
     @Serializable(with = DurationSerializer::class)
     override val pullRefreshAfter: Duration? = null,

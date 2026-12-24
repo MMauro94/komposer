@@ -20,6 +20,9 @@ suspend fun DockerCompose.validate() {
             "compose",
             "-f",
             file.toString(),
+            // services with profiles are left out unless their profile is active
+            "--profile",
+            "*",
             "config",
             "--quiet",
         )

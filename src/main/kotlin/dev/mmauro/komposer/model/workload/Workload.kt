@@ -9,6 +9,7 @@ import kotlin.time.Duration
  * Properties shared by services and jobs (`container_spec` and `workload_spec` in the compose spec).
  */
 public interface Workload {
+    public val annotations: Map<String, String>?
     public val blkioConfig: BlkioConfig?
     public val build: Build?
     public val capAdd: Set<Capability>?
@@ -44,6 +45,7 @@ public interface Workload {
     public val init: Boolean?
     public val ipc: IpcMode?
     public val isolation: Isolation?
+    public val labelFile: List<Path>?
     public val labels: Map<String, String>?
     public val macAddress: String?
     public val memLimit: ByteSize?
@@ -59,6 +61,7 @@ public interface Workload {
     public val platform: String?
     public val ports: List<PortBinding>?
     public val privileged: Boolean?
+    public val profiles: Set<String>?
     public val pullPolicy: PullPolicy?
     public val pullRefreshAfter: Duration?
     public val readOnly: Boolean?
