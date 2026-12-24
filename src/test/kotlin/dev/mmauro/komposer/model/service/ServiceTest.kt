@@ -16,11 +16,13 @@ import dev.mmauro.komposer.model.workload.blkioConfig
 import dev.mmauro.komposer.model.workload.build
 import dev.mmauro.komposer.model.workload.dependsOn
 import dev.mmauro.komposer.model.workload.device
+import dev.mmauro.komposer.model.workload.externalLink
 import dev.mmauro.komposer.model.workload.extraHosts
 import dev.mmauro.komposer.model.workload.fileMode
 import dev.mmauro.komposer.model.workload.healthCheck
 import dev.mmauro.komposer.model.workload.imageReference
 import dev.mmauro.komposer.model.workload.ipcMode
+import dev.mmauro.komposer.model.workload.link
 import dev.mmauro.komposer.model.workload.mounts
 import dev.mmauro.komposer.model.workload.networkAttachments
 import dev.mmauro.komposer.model.workload.networkMode
@@ -66,6 +68,8 @@ private fun Arb.Companion.service(key: String) = arbitrary {
     val hasBuild = Arb.boolean().bind()
     val networkMode = Arb.networkMode(context.servicesBefore(key)).orNull().bind()
     val volumes = Arb.mounts().orNull().bind()
+    val canLink = networkMode == null
+    val linkableServices = context.servicesBefore(key)
     val volumeTargets = volumes.orEmpty().map { it.target }.toSet()
 
     Service(
@@ -152,6 +156,12 @@ private fun Arb.Companion.service(key: String) = arbitrary {
         ).orNull().bind(),
         groupAdd = Arb.set(Arb.element("mail", "video", "audio", "100", "1000"), 0..3).orNull().bind(),
         deviceCgroupRules = Arb.set(Arb.element("c 1:3 mr", "a 7:* rmw", "b 8:0 r"), 0..3).orNull().bind(),
+        links = if (canLink && linkableServices.isNotEmpty()) {
+            Arb.set(Arb.link(linkableServices), 0..3).orNull().bind()
+        } else {
+            null
+        },
+        externalLinks = if (canLink) Arb.set(Arb.externalLink(), 0..3).orNull().bind() else null,
         volumesFrom = Arb.set(Arb.volumesFrom(context.servicesBefore(key)), 0..3)
             .map { volumesFrom -> volumesFrom.distinctBy { it.source }.toSet() }
             .orNull()

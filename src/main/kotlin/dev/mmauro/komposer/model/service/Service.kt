@@ -14,6 +14,7 @@ import dev.mmauro.komposer.model.workload.CgroupMode
 import dev.mmauro.komposer.model.workload.DependsOn
 import dev.mmauro.komposer.model.workload.Device
 import dev.mmauro.komposer.model.workload.EnvFile
+import dev.mmauro.komposer.model.workload.ExternalLink
 import dev.mmauro.komposer.model.workload.FileMode
 import dev.mmauro.komposer.model.workload.HealthCheck
 import dev.mmauro.komposer.model.workload.HostAddress
@@ -21,6 +22,7 @@ import dev.mmauro.komposer.model.workload.HostAddressesKeyValueListSerializer
 import dev.mmauro.komposer.model.workload.ImageReference
 import dev.mmauro.komposer.model.workload.IpcMode
 import dev.mmauro.komposer.model.workload.Isolation
+import dev.mmauro.komposer.model.workload.Link
 import dev.mmauro.komposer.model.workload.Mount
 import dev.mmauro.komposer.model.workload.NetworkAttachment
 import dev.mmauro.komposer.model.workload.NetworkMode
@@ -55,6 +57,8 @@ private const val MAX_OOM_SCORE_ADJ = 1000
 public data class Service(
     override val key: String,
     val containerName: String? = null,
+    val externalLinks: Set<ExternalLink>? = null,
+    val links: Set<Link>? = null,
     val restart: RestartPolicy? = null,
     override val blkioConfig: BlkioConfig? = null,
     override val build: Build? = null,
@@ -147,6 +151,10 @@ public data class Service(
 
     init {
         require(networkMode == null || networks.isNullOrEmpty()) { "network_mode and networks must not be both set" }
+        val sharesNetwork = networkMode is NetworkMode.Host || networkMode is NetworkMode.Service || networkMode is NetworkMode.Container
+        require(!sharesNetwork || (links.isNullOrEmpty() && externalLinks.isNullOrEmpty())) {
+            "links need the service to have its own network"
+        }
         val targets = volumes.orEmpty().map { it.target } + tmpfs.orEmpty().map { it.path }
         require(targets.size == targets.toSet().size) { "mount targets must be unique" }
         require(volumesFrom == null || volumesFrom.distinctBy { it.source }.size == volumesFrom.size) {
