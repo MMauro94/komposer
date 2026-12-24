@@ -56,10 +56,16 @@ private const val MAX_OOM_SCORE_ADJ = 1000
 @AutoDsl(KomposerDsl::class)
 public data class Service(
     override val key: String,
+    val attach: Boolean? = null,
     val containerName: String? = null,
+    val deploy: Deploy? = null,
+    val develop: Develop? = null,
     val externalLinks: Set<ExternalLink>? = null,
     val links: Set<Link>? = null,
+    val postStart: List<ServiceHook>? = null,
+    val preStop: List<ServiceHook>? = null,
     val restart: RestartPolicy? = null,
+    val scale: Int? = null,
     override val blkioConfig: BlkioConfig? = null,
     override val build: Build? = null,
     override val capAdd: Set<Capability>? = null,
@@ -139,6 +145,7 @@ public data class Service(
     override val tty: Boolean? = null,
     override val ulimits: Ulimits? = null,
     override val umask: FileMode? = null,
+    override val useApiSocket: Boolean? = null,
     override val user: User? = null,
     override val usernsMode: UsernsMode? = null,
     override val uts: UtsMode? = null,
@@ -160,12 +167,25 @@ public data class Service(
         require(volumesFrom == null || volumesFrom.distinctBy { it.source }.size == volumesFrom.size) {
             "volumes_from sources must be unique"
         }
+        require(scale == null || scale >= 0) { "scale must not be negative" }
+        requireSame("scale", scale, "deploy.replicas", deploy?.replicas)
+        require(containerName == null || (scale ?: deploy?.replicas ?: 1) <= 1) { "container_name needs a single replica" }
+        val limits = deploy?.resources?.limits
+        val reservations = deploy?.resources?.reservations
+        requireSame("cpus", cpus, "deploy.resources.limits.cpus", limits?.cpus)
+        requireSame("mem_limit", memLimit, "deploy.resources.limits.memory", limits?.memory)
+        requireSame("pids_limit", pidsLimit, "deploy.resources.limits.pids", limits?.pids)
+        requireSame("mem_reservation", memReservation, "deploy.resources.reservations.memory", reservations?.memory)
         require(oomScoreAdj == null || oomScoreAdj in MIN_OOM_SCORE_ADJ..MAX_OOM_SCORE_ADJ) {
             "oom_score_adj must be in $MIN_OOM_SCORE_ADJ..$MAX_OOM_SCORE_ADJ"
         }
     }
 
     internal object ListKeyedSerializer : KeyedListSerializer<Service>(serializer())
+}
+
+private fun <T : Any> requireSame(name: String, value: T?, otherName: String, other: T?) {
+    require(value == null || other == null || value == other) { "$name and $otherName must not differ" }
 }
 
 public fun DockerComposeBuilder.service(key: String, initializer: ServiceBuilder.() -> Unit): Service {

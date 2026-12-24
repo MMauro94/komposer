@@ -5,6 +5,7 @@ import dev.mmauro.komposer.model.absolutePath
 import dev.mmauro.komposer.model.dockerComposeEscapedString
 import dev.mmauro.komposer.model.labels
 import dev.mmauro.komposer.model.network.ipAddress
+import dev.mmauro.komposer.model.orNull
 import dev.mmauro.komposer.model.workload.Capability
 import dev.mmauro.komposer.model.workload.CgroupMode
 import dev.mmauro.komposer.model.workload.Isolation
@@ -36,6 +37,7 @@ import dev.mmauro.komposer.model.workload.volumesFrom
 import io.kotest.property.Arb
 import io.kotest.property.arbitrary.arbitrary
 import io.kotest.property.arbitrary.boolean
+import io.kotest.property.arbitrary.constant
 import io.kotest.property.arbitrary.domain
 import io.kotest.property.arbitrary.element
 import io.kotest.property.arbitrary.enum
@@ -66,6 +68,11 @@ private fun Arb.Companion.service(key: String) = arbitrary {
     val hasBuild = Arb.boolean().bind()
     val networkMode = Arb.networkMode(context.servicesBefore(key)).orNull().bind()
     val volumes = Arb.mounts().orNull().bind()
+    val containerName = Arb.containerName().orNull(0.3).bind()
+    // container_name needs a single replica
+    val deploy = Arb.deploy(singleReplica = containerName != null).orNull().bind()
+    // service-level resource fields must match deploy.resources, so only one of them is set
+    val hasDeployResources = deploy?.resources != null
     // links can't be used when the network is shared with the host, a service or a container
     val canLink = networkMode == null
 
@@ -77,7 +84,14 @@ private fun Arb.Companion.service(key: String) = arbitrary {
         } else {
             Arb.imageReference().bind()
         },
-        containerName = Arb.containerName().orNull(0.3).bind(),
+        containerName = containerName,
+        attach = Arb.boolean().orNull().bind(),
+        deploy = deploy,
+        develop = Arb.develop().orNull().bind(),
+        postStart = Arb.list(Arb.serviceHook(), 0..2).orNull().bind(),
+        preStop = Arb.list(Arb.serviceHook(), 0..2).orNull().bind(),
+        scale = Arb.scale(deploy, singleReplica = containerName != null).bind(),
+        useApiSocket = Arb.boolean().orNull().bind(),
         restart = Arb.restartPolicy().orNull().bind(),
         dependsOn = Arb.dependsOnMap(context.servicesBefore(key)).bind(),
         environment = Arb.map(
@@ -125,15 +139,15 @@ private fun Arb.Companion.service(key: String) = arbitrary {
         cpuQuota = Arb.long(1_000L..1_000_000L).map { it.microseconds }.orNull().bind(),
         cpuRtPeriod = Arb.long(1_000L..1_000_000L).map { it.microseconds }.orNull().bind(),
         cpuRtRuntime = Arb.long(1_000L..1_000_000L).map { it.microseconds }.orNull().bind(),
-        cpus = Arb.int(1..800).map { it / 100.0 }.orNull().bind(),
+        cpus = Arb.int(1..800).map { it / 100.0 }.orNull(forceNull = hasDeployResources).bind(),
         cpuset = Arb.element("0", "0-3", "0,2", "1-2,4").orNull().bind(),
-        memLimit = Arb.long(0L..MAX_MEMORY).map { it.binaryBytes }.orNull().bind(),
-        memReservation = Arb.long(0L..MAX_MEMORY).map { it.binaryBytes }.orNull().bind(),
+        memLimit = Arb.long(0L..MAX_MEMORY).map { it.binaryBytes }.orNull(forceNull = hasDeployResources).bind(),
+        memReservation = Arb.long(0L..MAX_MEMORY).map { it.binaryBytes }.orNull(forceNull = hasDeployResources).bind(),
         memswapLimit = Arb.long(0L..MAX_MEMORY).map { it.binaryBytes }.orNull().bind(),
         memSwappiness = Arb.percent().orNull().bind(),
         oomKillDisable = Arb.boolean().orNull().bind(),
         oomScoreAdj = Arb.int(-1000..1000).orNull().bind(),
-        pidsLimit = Arb.long(-1L..4096L).orNull().bind(),
+        pidsLimit = Arb.long(-1L..4096L).orNull(forceNull = hasDeployResources).bind(),
         blkioConfig = Arb.blkioConfig().orNull().bind(),
         storageOpt = Arb.element(mapOf("size" to "1G"), mapOf("size" to "20G")).orNull().bind(),
         cgroup = Arb.enum<CgroupMode>().orNull().bind(),
@@ -153,11 +167,18 @@ private fun Arb.Companion.service(key: String) = arbitrary {
         ).orNull().bind(),
         groupAdd = Arb.set(Arb.element("mail", "video", "audio", "100", "1000"), 0..3).orNull().bind(),
         deviceCgroupRules = Arb.set(Arb.element("c 1:3 mr", "a 7:* rmw", "b 8:0 r"), 0..3).orNull().bind(),
-        links = if (canLink) Arb.links(context.servicesBefore(key)).orNull().bind() else null,
-        externalLinks = if (canLink) Arb.externalLinks().orNull().bind() else null,
+        links = Arb.links(context.servicesBefore(key)).orNull(forceNull = !canLink).bind(),
+        externalLinks = Arb.externalLinks().orNull(forceNull = !canLink).bind(),
         volumesFrom = Arb.volumesFrom(context.servicesBefore(key)).orNull().bind(),
         tmpfs = Arb.tmpfs(volumes.orEmpty().map { it.target }.toSet()).orNull().bind(),
     )
+}
+
+/** Matches [Deploy.replicas], and is only set for replicated modes. */
+private fun Arb.Companion.scale(deploy: Deploy?, singleReplica: Boolean): Arb<Int?> = when {
+    deploy?.replicas != null -> Arb.element(deploy.replicas, null)
+    deploy?.mode == Deploy.Mode.GLOBAL || deploy?.mode == Deploy.Mode.GLOBAL_JOB -> Arb.constant(null)
+    else -> Arb.int(0..if (singleReplica) 1 else 3).orNull()
 }
 
 private fun Arb.Companion.containerName() = Arb.pattern("[a-zA-Z0-9][a-zA-Z0-9_.-]{1,62}")

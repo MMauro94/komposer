@@ -71,6 +71,7 @@ public interface Workload {
     public val tty: Boolean?
     public val ulimits: Ulimits?
     public val umask: FileMode?
+    public val useApiSocket: Boolean?
     public val user: User?
     public val usernsMode: UsernsMode?
     public val uts: UtsMode?
