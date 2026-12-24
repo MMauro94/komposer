@@ -16,7 +16,7 @@ private val UNITS = listOf(
 
 /**
  * Serializes a [ByteSize] as a compose byte value: `"1gb"` when it is an exact number of GiB, MiB or KiB, otherwise
- * as its number of bytes.
+ * as its number of bytes. Always a string, since some fields (e.g. `deploy.resources.limits.memory`) reject numbers.
  */
 internal object ByteSizeSerializer : KSerializerUnsupportedDeserialization<ByteSize> {
     override val descriptor = PrimitiveSerialDescriptor("ByteSize", PrimitiveKind.STRING)
@@ -25,7 +25,7 @@ internal object ByteSizeSerializer : KSerializerUnsupportedDeserialization<ByteS
         val bytes = value.inWholeBytes
         val unit = UNITS.firstOrNull { (_, multiplier) -> bytes != 0L && bytes % multiplier == 0L }
         if (unit == null) {
-            encoder.encodeLong(bytes)
+            encoder.encodeString(bytes.toString())
         } else {
             val (suffix, multiplier) = unit
             encoder.encodeString("${bytes / multiplier}$suffix")
