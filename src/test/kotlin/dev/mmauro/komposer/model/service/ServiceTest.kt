@@ -24,6 +24,7 @@ import dev.mmauro.komposer.model.workload.healthCheck
 import dev.mmauro.komposer.model.workload.imageReference
 import dev.mmauro.komposer.model.workload.ipcMode
 import dev.mmauro.komposer.model.workload.links
+import dev.mmauro.komposer.model.workload.logging
 import dev.mmauro.komposer.model.workload.mounts
 import dev.mmauro.komposer.model.workload.networkAttachments
 import dev.mmauro.komposer.model.workload.networkMode
@@ -143,6 +144,7 @@ private fun Arb.Companion.service(key: String) = arbitrary {
         dnsSearch = Arb.set(Arb.domain(), 0..3).orNull().bind(),
         domainname = Arb.domain().orNull().bind(),
         extraHosts = Arb.extraHosts().orNull().bind(),
+        logging = Arb.logging().orNull().bind(),
         macAddress = Arb.pattern("([0-9a-f]{2}:){5}[0-9a-f]{2}").orNull().bind(),
         cpuCount = Arb.long(1L..64L).orNull().bind(),
         cpuPercent = Arb.percent().orNull().bind(),

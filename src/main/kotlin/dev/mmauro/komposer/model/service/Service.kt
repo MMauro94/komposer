@@ -24,6 +24,7 @@ import dev.mmauro.komposer.model.workload.ImageReference
 import dev.mmauro.komposer.model.workload.IpcMode
 import dev.mmauro.komposer.model.workload.Isolation
 import dev.mmauro.komposer.model.workload.Link
+import dev.mmauro.komposer.model.workload.Logging
 import dev.mmauro.komposer.model.workload.Mount
 import dev.mmauro.komposer.model.workload.NetworkAttachment
 import dev.mmauro.komposer.model.workload.NetworkMode
@@ -122,6 +123,7 @@ public data class Service(
         >? = null,
     @Serializable(with = StringKeyValueListSerializer::class)
     override val labels: Map<String, String>? = null,
+    override val logging: Logging? = null,
     override val macAddress: String? = null,
     @Serializable(with = ByteSizeSerializer::class)
     override val memLimit: ByteSize? = null,

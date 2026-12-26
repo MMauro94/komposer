@@ -48,6 +48,7 @@ public interface Workload {
     public val isolation: Isolation?
     public val labelFile: List<Path>?
     public val labels: Map<String, String>?
+    public val logging: Logging?
     public val macAddress: String?
     public val memLimit: ByteSize?
     public val memReservation: ByteSize?
