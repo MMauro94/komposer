@@ -154,6 +154,17 @@ public data class ImageMount(
 }
 
 @Serializable
+@SerialName("cluster")
+@AutoDsl(KomposerDsl::class)
+public data class ClusterMount(
+    @SerialName("source")
+    val volumeName: String,
+    override val target: Path,
+    override val consistency: Mount.Consistency? = null,
+    override val readOnly: Boolean? = null,
+) : Mount
+
+@Serializable
 @SerialName("npipe")
 @AutoDsl(KomposerDsl::class)
 public data class NpipeMount(
@@ -218,6 +229,12 @@ public fun Volume.mount(initializer: VolumeMountBuilder.() -> Unit): VolumeMount
 
 public fun ServiceBuilder.imageMount(initializer: ImageMountBuilder.() -> Unit): ImageMount {
     return ImageMountBuilder().apply(initializer).build().also {
+        volumes = volumes.orEmpty() + it
+    }
+}
+
+public fun ServiceBuilder.clusterMount(initializer: ClusterMountBuilder.() -> Unit): ClusterMount {
+    return ClusterMountBuilder().apply(initializer).build().also {
         volumes = volumes.orEmpty() + it
     }
 }

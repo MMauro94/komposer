@@ -4,6 +4,7 @@ import dev.mmauro.komposer.model.ComposeArbsContext
 import dev.mmauro.komposer.model.absolutePath
 import dev.mmauro.komposer.model.labels
 import dev.mmauro.komposer.model.relativePath
+import dev.mmauro.komposer.model.volume.volumeKey
 import io.kotest.property.Arb
 import io.kotest.property.arbitrary.arbitrary
 import io.kotest.property.arbitrary.boolean
@@ -23,12 +24,15 @@ private const val MAX_TMPFS_SIZE = 1L shl 30
 /** Mounts with unique targets. Volume mounts only reference volumes in [ComposeArbsContext.volumeKeys]. */
 context(context: ComposeArbsContext)
 fun Arb.Companion.mounts(): Arb<List<Mount>> {
-    val mount = if (context.volumeKeys.isEmpty()) {
-        Arb.choice(Arb.bindMount(), Arb.imageMount(), Arb.npipeMount(), Arb.tmpfsMount())
-    } else {
-        Arb.choice(Arb.bindMount(), Arb.volumeMount(context.volumeKeys), Arb.imageMount(), Arb.npipeMount(), Arb.tmpfsMount())
-    }
-    return Arb.list(mount, 0..5).map { mounts -> mounts.distinctBy { it.target } }
+    val choices = listOfNotNull<Arb<Mount>>(
+        Arb.bindMount(),
+        if (context.volumeKeys.isEmpty()) null else Arb.volumeMount(context.volumeKeys),
+        Arb.imageMount(),
+        Arb.clusterMount(),
+        Arb.npipeMount(),
+        Arb.tmpfsMount(),
+    )
+    return Arb.list(Arb.choice(choices), 0..5).map { mounts -> mounts.distinctBy { it.target } }
 }
 
 private fun Arb.Companion.bindMount() = arbitrary {
@@ -82,6 +86,15 @@ private fun Arb.Companion.imageMount() = arbitrary {
                 subpath = Arb.relativePath().orNull().bind(),
             )
         }.orNull().bind(),
+    )
+}
+
+private fun Arb.Companion.clusterMount() = arbitrary {
+    ClusterMount(
+        volumeName = Arb.choice(Arb.volumeKey(), Arb.volumeKey().map { "group:$it" }).bind(),
+        target = Arb.absolutePath().bind(),
+        readOnly = Arb.boolean().orNull().bind(),
+        consistency = Arb.enum<Mount.Consistency>().orNull().bind(),
     )
 }
 
