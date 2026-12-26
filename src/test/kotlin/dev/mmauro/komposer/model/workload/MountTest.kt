@@ -45,6 +45,7 @@ private fun Arb.Companion.bindMount() = arbitrary {
                 propagation = Arb.enum<BindMount.PropagationMode>().orNull().bind(),
                 createHostPath = Arb.boolean().orNull().bind(),
                 recursive = Arb.element(recursiveModes).orNull().bind(),
+                selinux = Arb.enum<BindMount.SelinuxRelabel>().orNull().bind(),
             )
         }.orNull().bind(),
     )

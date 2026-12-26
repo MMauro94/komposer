@@ -43,6 +43,7 @@ public data class BindMount(
         val createHostPath: Boolean? = null,
         val propagation: PropagationMode? = null,
         val recursive: RecursiveMode? = null,
+        val selinux: SelinuxRelabel? = null,
     )
 
     @Serializable
@@ -58,6 +59,15 @@ public data class BindMount(
 
         @SerialName("readonly")
         READONLY,
+    }
+
+    @Serializable
+    public enum class SelinuxRelabel {
+        @SerialName("z")
+        SHARED,
+
+        @SerialName("Z")
+        PRIVATE,
     }
 
     @Serializable
