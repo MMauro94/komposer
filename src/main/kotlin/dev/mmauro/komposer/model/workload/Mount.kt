@@ -32,12 +32,33 @@ public data class BindMount(
     override val readOnly: Boolean? = null,
 ) : Mount {
 
+    init {
+        val readOnlyModes = setOf(RecursiveMode.WRITABLE, RecursiveMode.READONLY)
+        require(options?.recursive !in readOnlyModes || readOnly == true) { "recursive ${options?.recursive} needs read_only" }
+    }
+
     @Serializable
     @AutoDsl(KomposerDsl::class)
     public data class BindOptions(
         val createHostPath: Boolean? = null,
         val propagation: PropagationMode? = null,
+        val recursive: RecursiveMode? = null,
     )
+
+    @Serializable
+    public enum class RecursiveMode {
+        @SerialName("enabled")
+        ENABLED,
+
+        @SerialName("disabled")
+        DISABLED,
+
+        @SerialName("writable")
+        WRITABLE,
+
+        @SerialName("readonly")
+        READONLY,
+    }
 
     @Serializable
     public enum class PropagationMode {

@@ -29,14 +29,22 @@ fun Arb.Companion.mounts(): Arb<List<Mount>> {
 }
 
 private fun Arb.Companion.bindMount() = arbitrary {
+    val readOnly = Arb.boolean().orNull().bind()
+    // writable and readonly recursive modes need a read-only mount
+    val recursiveModes = if (readOnly == true) {
+        BindMount.RecursiveMode.entries
+    } else {
+        listOf(BindMount.RecursiveMode.ENABLED, BindMount.RecursiveMode.DISABLED)
+    }
     BindMount(
         source = Arb.absolutePath().bind(),
         target = Arb.absolutePath().bind(),
-        readOnly = Arb.boolean().orNull().bind(),
+        readOnly = readOnly,
         options = arbitrary {
             BindMount.BindOptions(
                 propagation = Arb.enum<BindMount.PropagationMode>().orNull().bind(),
                 createHostPath = Arb.boolean().orNull().bind(),
+                recursive = Arb.element(recursiveModes).orNull().bind(),
             )
         }.orNull().bind(),
     )
