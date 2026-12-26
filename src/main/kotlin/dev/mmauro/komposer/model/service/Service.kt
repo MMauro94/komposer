@@ -69,6 +69,7 @@ public data class Service(
     val links: Set<Link>? = null,
     val postStart: List<ServiceHook>? = null,
     val preStop: List<ServiceHook>? = null,
+    val provider: Provider? = null,
     val restart: RestartPolicy? = null,
     val scale: Int? = null,
     @Serializable(with = StringKeyValueListSerializer::class)

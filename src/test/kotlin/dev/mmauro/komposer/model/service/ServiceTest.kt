@@ -98,6 +98,7 @@ private fun Arb.Companion.service(key: String) = arbitrary {
         deploy = deploy,
         develop = Arb.develop().orNull().bind(),
         postStart = Arb.list(Arb.serviceHook(), 0..2).orNull().bind(),
+        provider = Arb.provider().orNull().bind(),
         preStop = Arb.list(Arb.serviceHook(), 0..2).orNull().bind(),
         scale = Arb.scale(deploy, singleReplica = containerName != null).bind(),
         useApiSocket = Arb.boolean().orNull().bind(),
