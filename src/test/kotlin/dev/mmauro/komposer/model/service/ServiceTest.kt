@@ -46,6 +46,7 @@ import io.kotest.property.arbitrary.domain
 import io.kotest.property.arbitrary.element
 import io.kotest.property.arbitrary.enum
 import io.kotest.property.arbitrary.filter
+import io.kotest.property.arbitrary.flatMap
 import io.kotest.property.arbitrary.int
 import io.kotest.property.arbitrary.list
 import io.kotest.property.arbitrary.long
@@ -67,9 +68,15 @@ fun Arb.Companion.services() = arbitrary {
     context.serviceKeys.map { key -> service(key).bind() }
 }
 
-@Suppress("LongMethod")
+/** Built in parts, since a single `arbitrary` block with every field is too large for the JVM. */
 context(context: ComposeArbsContext)
-private fun Arb.Companion.service(key: String) = arbitrary {
+private fun Arb.Companion.service(key: String) = Arb.serviceCore(key)
+    .flatMap { Arb.withProcessFields(it) }
+    .flatMap { Arb.withKernelFields(it) }
+
+/** The fields that depend on each other or on other services. */
+context(context: ComposeArbsContext)
+private fun Arb.Companion.serviceCore(key: String) = arbitrary {
     val hasBuild = Arb.boolean().bind()
     val build = if (hasBuild) Arb.build().bind() else null
     val networkMode = Arb.networkMode(context.servicesBefore(key)).orNull().bind()
@@ -104,6 +111,24 @@ private fun Arb.Companion.service(key: String) = arbitrary {
         useApiSocket = Arb.boolean().orNull().bind(),
         restart = Arb.restartPolicy().orNull().bind(),
         dependsOn = Arb.dependsOnMap(context.servicesBefore(key)).bind(),
+        volumes = volumes,
+        networkMode = networkMode,
+        networks = if (networkMode == null) Arb.networkAttachments().bind() else null,
+        cpus = Arb.int(1..800).map { it / 100.0 }.orNull(forceNull = hasDeployResources).bind(),
+        memLimit = Arb.long(0L..MAX_MEMORY).map { it.binaryBytes }.orNull(forceNull = hasDeployResources).bind(),
+        memReservation = Arb.long(0L..MAX_MEMORY).map { it.binaryBytes }.orNull(forceNull = hasDeployResources).bind(),
+        pidsLimit = Arb.long(-1L..4096L).orNull(forceNull = hasDeployResources).bind(),
+        ipc = Arb.ipcMode(context.servicesBefore(key)).orNull().bind(),
+        links = Arb.links(context.servicesBefore(key)).orNull(forceNull = !canLink).bind(),
+        externalLinks = Arb.externalLinks().orNull(forceNull = !canLink).bind(),
+        volumesFrom = Arb.volumesFrom(context.servicesBefore(key)).orNull().bind(),
+        tmpfs = Arb.tmpfs(volumes.orEmpty().map { it.target }.toSet()).orNull().bind(),
+    )
+}
+
+context(context: ComposeArbsContext)
+private fun Arb.Companion.withProcessFields(service: Service) = arbitrary {
+    service.copy(
         environment = Arb.map(
             // the list form splits on '=' and rejects names with trailing spaces
             Arb.dockerComposeEscapedString().filter { it.isNotEmpty() && '=' !in it && it == it.trimEnd() },
@@ -112,9 +137,6 @@ private fun Arb.Companion.service(key: String) = arbitrary {
         ).orNull().bind(),
         ports = Arb.list(Arb.portBinding(), 0..5).orNull().bind(),
         expose = Arb.list(Arb.portExposure(), 0..5).orNull().bind(),
-        volumes = volumes,
-        networkMode = networkMode,
-        networks = if (networkMode == null) Arb.networkAttachments().bind() else null,
         devices = Arb.list(Arb.device(), 0..5).orNull().bind(),
         ulimits = Arb.ulimits().orNull().bind(),
         pid = Arb.pidMode().orNull().bind(),
@@ -147,6 +169,12 @@ private fun Arb.Companion.service(key: String) = arbitrary {
         extraHosts = Arb.extraHosts().orNull().bind(),
         logging = Arb.logging().orNull().bind(),
         macAddress = Arb.pattern("([0-9a-f]{2}:){5}[0-9a-f]{2}").orNull().bind(),
+        gpus = Arb.gpus().orNull().bind(),
+    )
+}
+
+private fun Arb.Companion.withKernelFields(service: Service) = arbitrary {
+    service.copy(
         cpuCount = Arb.long(1L..64L).orNull().bind(),
         cpuPercent = Arb.percent().orNull().bind(),
         cpuShares = Arb.long(2L..262_144L).orNull().bind(),
@@ -154,20 +182,15 @@ private fun Arb.Companion.service(key: String) = arbitrary {
         cpuQuota = Arb.long(1_000L..1_000_000L).map { it.microseconds }.orNull().bind(),
         cpuRtPeriod = Arb.long(1_000L..1_000_000L).map { it.microseconds }.orNull().bind(),
         cpuRtRuntime = Arb.long(1_000L..1_000_000L).map { it.microseconds }.orNull().bind(),
-        cpus = Arb.int(1..800).map { it / 100.0 }.orNull(forceNull = hasDeployResources).bind(),
         cpuset = Arb.element("0", "0-3", "0,2", "1-2,4").orNull().bind(),
-        memLimit = Arb.long(0L..MAX_MEMORY).map { it.binaryBytes }.orNull(forceNull = hasDeployResources).bind(),
-        memReservation = Arb.long(0L..MAX_MEMORY).map { it.binaryBytes }.orNull(forceNull = hasDeployResources).bind(),
         memswapLimit = Arb.long(0L..MAX_MEMORY).map { it.binaryBytes }.orNull().bind(),
         memSwappiness = Arb.percent().orNull().bind(),
         oomKillDisable = Arb.boolean().orNull().bind(),
         oomScoreAdj = Arb.int(-1000..1000).orNull().bind(),
-        pidsLimit = Arb.long(-1L..4096L).orNull(forceNull = hasDeployResources).bind(),
         blkioConfig = Arb.blkioConfig().orNull().bind(),
         storageOpt = Arb.element(mapOf("size" to "1G"), mapOf("size" to "20G")).orNull().bind(),
         cgroup = Arb.enum<CgroupMode>().orNull().bind(),
         cgroupParent = Arb.pattern("[a-z][a-z0-9-]{0,20}").orNull().bind(),
-        ipc = Arb.ipcMode(context.servicesBefore(key)).orNull().bind(),
         uts = Arb.enum<UtsMode>().orNull().bind(),
         usernsMode = Arb.enum<UsernsMode>().orNull().bind(),
         isolation = Arb.enum<Isolation>().orNull().bind(),
@@ -180,13 +203,8 @@ private fun Arb.Companion.service(key: String) = arbitrary {
             Arb.element("no-new-privileges:true", "seccomp:unconfined", "apparmor:unconfined", "label:disable"),
             0..3,
         ).orNull().bind(),
-        gpus = Arb.gpus().orNull().bind(),
         groupAdd = Arb.set(Arb.element("mail", "video", "audio", "100", "1000"), 0..3).orNull().bind(),
         deviceCgroupRules = Arb.set(Arb.element("c 1:3 mr", "a 7:* rmw", "b 8:0 r"), 0..3).orNull().bind(),
-        links = Arb.links(context.servicesBefore(key)).orNull(forceNull = !canLink).bind(),
-        externalLinks = Arb.externalLinks().orNull(forceNull = !canLink).bind(),
-        volumesFrom = Arb.volumesFrom(context.servicesBefore(key)).orNull().bind(),
-        tmpfs = Arb.tmpfs(volumes.orEmpty().map { it.target }.toSet()).orNull().bind(),
     )
 }
 
