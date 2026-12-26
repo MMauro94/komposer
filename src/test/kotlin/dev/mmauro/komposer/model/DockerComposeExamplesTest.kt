@@ -27,6 +27,7 @@ import io.kotest.matchers.shouldBe
 import io.kotest.matchers.types.shouldBeInstanceOf
 import java.nio.file.Path
 import kotlin.io.path.Path
+import kotlin.io.path.writeText
 
 class DockerComposeExamplesTest : FunSpec(
     {
@@ -81,6 +82,29 @@ class DockerComposeExamplesTest : FunSpec(
             val compose = dockerCompose {
                 val base = service("base") { imageName = "alpine" }
                 service("app") { extends = Extends(base) }
+            }
+
+            compose.validate()
+        }
+
+        // included files must exist, so include is tested here instead of with arbitrary models
+        test("include") {
+            val included = tempfile(suffix = ".yaml").toPath()
+            included.writeText(
+                """
+                    services:
+                      other:
+                        image: alpine
+                """.trimIndent(),
+            )
+            val env = tempfile().toPath()
+            val compose = dockerCompose {
+                include {
+                    path = setOf(included)
+                    envFile = setOf(env)
+                    projectDirectory = included.parent
+                }
+                service("app") { imageName = "alpine" }
             }
 
             compose.validate()

@@ -1,8 +1,10 @@
 package dev.mmauro.komposer
 
 import com.faendir.kotlin.autodsl.AutoDsl
+import com.faendir.kotlin.autodsl.AutoDslSingular
 import dev.mmauro.komposer.model.Keyed
 import dev.mmauro.komposer.model.config.Config
+import dev.mmauro.komposer.model.include.Include
 import dev.mmauro.komposer.model.model.Model
 import dev.mmauro.komposer.model.network.Network
 import dev.mmauro.komposer.model.secret.Secret
@@ -27,6 +29,8 @@ public data class DockerCompose(
     val services: List<Service>,
     @Serializable(with = Config.ListKeyedSerializer::class)
     val configs: List<Config>? = null,
+    @AutoDslSingular("include")
+    val include: List<Include>? = null,
     @Serializable(with = Model.ListKeyedSerializer::class)
     val models: List<Model>? = null,
     val name: String? = null,
