@@ -22,9 +22,9 @@ private const val MAX_TMPFS_SIZE = 1L shl 30
 context(context: ComposeArbsContext)
 fun Arb.Companion.mounts(): Arb<List<Mount>> {
     val mount = if (context.volumeKeys.isEmpty()) {
-        Arb.choice(Arb.bindMount(), Arb.tmpfsMount())
+        Arb.choice(Arb.bindMount(), Arb.imageMount(), Arb.tmpfsMount())
     } else {
-        Arb.choice(Arb.bindMount(), Arb.volumeMount(context.volumeKeys), Arb.tmpfsMount())
+        Arb.choice(Arb.bindMount(), Arb.volumeMount(context.volumeKeys), Arb.imageMount(), Arb.tmpfsMount())
     }
     return Arb.list(mount, 0..5).map { mounts -> mounts.distinctBy { it.target } }
 }
@@ -63,6 +63,20 @@ private fun Arb.Companion.volumeMount(volumeKeys: List<String>) = arbitrary {
             VolumeMount.VolumeOptions(
                 labels = Arb.labels().orNull().bind(),
                 nocopy = Arb.boolean().orNull().bind(),
+                subpath = Arb.relativePath().orNull().bind(),
+            )
+        }.orNull().bind(),
+    )
+}
+
+private fun Arb.Companion.imageMount() = arbitrary {
+    ImageMount(
+        image = Arb.imageReference().bind(),
+        target = Arb.absolutePath().bind(),
+        readOnly = Arb.boolean().orNull().bind(),
+        consistency = Arb.enum<Mount.Consistency>().orNull().bind(),
+        options = arbitrary {
+            ImageMount.ImageOptions(
                 subpath = Arb.relativePath().orNull().bind(),
             )
         }.orNull().bind(),

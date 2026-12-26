@@ -134,6 +134,26 @@ public data class VolumeMount(
 }
 
 @Serializable
+@SerialName("image")
+@AutoDsl(KomposerDsl::class)
+public data class ImageMount(
+    @SerialName("source")
+    val image: ImageReference,
+    override val target: Path,
+    @SerialName("image")
+    val options: ImageOptions? = null,
+    override val consistency: Mount.Consistency? = null,
+    override val readOnly: Boolean? = null,
+) : Mount {
+
+    @Serializable
+    @AutoDsl(KomposerDsl::class)
+    public data class ImageOptions(
+        val subpath: Path? = null,
+    )
+}
+
+@Serializable
 @SerialName("tmpfs")
 @AutoDsl(KomposerDsl::class)
 public data class TmpfsMount(
@@ -183,6 +203,12 @@ public fun Volume.mount(initializer: VolumeMountBuilder.() -> Unit): VolumeMount
     return serviceBuilder.volumeMount {
         this.volumeName = volumeName
         initializer()
+    }
+}
+
+public fun ServiceBuilder.imageMount(initializer: ImageMountBuilder.() -> Unit): ImageMount {
+    return ImageMountBuilder().apply(initializer).build().also {
+        volumes = volumes.orEmpty() + it
     }
 }
 
