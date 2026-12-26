@@ -10,9 +10,9 @@ import io.kotest.property.arbitrary.arbitrary
 import io.kotest.property.arbitrary.boolean
 import io.kotest.property.arbitrary.constant
 import io.kotest.property.arbitrary.int
-import io.kotest.property.arbitrary.list
 import io.kotest.property.arbitrary.orNull
 import io.kotest.property.arbitrary.pattern
+import io.kotest.property.arbitrary.set
 import io.kotest.property.arbitrary.subsequence
 
 /** Networks attached to a workload. They only reference networks in [ComposeArbsContext.networkKeys]. */
@@ -28,12 +28,12 @@ fun Arb.Companion.networkAttachments(): Arb<List<NetworkAttachment>?> = if (cont
 private fun Arb.Companion.networkAttachment(key: String) = arbitrary {
     NetworkAttachment(
         key = key,
-        aliases = Arb.list(Arb.pattern("[a-zA-Z0-9][a-zA-Z0-9_.-]{0,30}"), 0..3).orNull().bind(),
+        aliases = Arb.set(Arb.pattern("[a-zA-Z0-9][a-zA-Z0-9_.-]{0,30}"), 0..3).orNull().bind(),
         useServiceNameAlias = Arb.boolean().orNull().bind(),
         interfaceName = Arb.pattern("[a-z][a-z0-9]{0,14}").orNull().bind(),
         ipv4Address = Arb.ipv4Address().orNull().bind(),
         ipv6Address = Arb.ipv6Address().orNull().bind(),
-        linkLocalIps = Arb.list(Arb.ipAddress(), 0..3).orNull().bind(),
+        linkLocalIps = Arb.set(Arb.ipAddress(), 0..3).orNull().bind(),
         macAddress = Arb.macAddress().orNull().bind(),
         driverOpts = Arb.driverOpts().orNull().bind(),
         priority = Arb.int(-1000..1000).orNull().bind(),

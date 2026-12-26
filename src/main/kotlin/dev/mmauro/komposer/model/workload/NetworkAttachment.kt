@@ -17,7 +17,7 @@ import kotlinx.serialization.Serializable
 @AutoDsl(KomposerDsl::class)
 public data class NetworkAttachment(
     override val key: String,
-    val aliases: List<String>? = null,
+    val aliases: Set<String>? = null,
     val driverOpts: Map<String, String>? = null,
     val gwPriority: Int? = null,
     val interfaceName: String? = null,
@@ -25,7 +25,7 @@ public data class NetworkAttachment(
     val ipv4Address: IpAddress.V4? = null,
     @Serializable(with = IpV6AddressSerializer::class)
     val ipv6Address: IpAddress.V6? = null,
-    val linkLocalIps: List<
+    val linkLocalIps: Set<
         @Serializable(with = IpAddressSerializer::class)
         IpAddress<*, *>,
         >? = null,
