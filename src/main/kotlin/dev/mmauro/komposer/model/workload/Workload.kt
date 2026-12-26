@@ -37,6 +37,7 @@ public interface Workload {
     public val envFile: List<EnvFile>?
     public val environment: Map<String, String?>?
     public val expose: List<PortExposure>?
+    public val extends: Extends?
     public val extraHosts: Map<String, Set<HostAddress>>?
     public val gpus: Gpus?
     public val groupAdd: Set<String>?

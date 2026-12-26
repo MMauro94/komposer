@@ -14,6 +14,7 @@ import dev.mmauro.komposer.model.workload.CgroupMode
 import dev.mmauro.komposer.model.workload.DependsOn
 import dev.mmauro.komposer.model.workload.Device
 import dev.mmauro.komposer.model.workload.EnvFile
+import dev.mmauro.komposer.model.workload.Extends
 import dev.mmauro.komposer.model.workload.ExternalLink
 import dev.mmauro.komposer.model.workload.FileMode
 import dev.mmauro.komposer.model.workload.Gpus
@@ -107,6 +108,7 @@ public data class Service(
     @Serializable(with = NullableStringKeyValueListSerializer::class)
     override val environment: Map<String, String?>? = null,
     override val expose: List<PortExposure>? = null,
+    override val extends: Extends? = null,
     @Serializable(with = HostAddressesKeyValueListSerializer::class)
     override val extraHosts: Map<String, Set<HostAddress>>? = null,
     override val gpus: Gpus? = null,
@@ -174,6 +176,7 @@ public data class Service(
 ) : Keyed, Workload {
 
     init {
+        require(extends == null || extends.file != null || extends.service != key) { "a service can't extend itself" }
         require(networkMode == null || networks.isNullOrEmpty()) { "network_mode and networks must not be both set" }
         val sharesNetwork = networkMode is NetworkMode.Host || networkMode is NetworkMode.Service || networkMode is NetworkMode.Container
         require(!sharesNetwork || (links.isNullOrEmpty() && externalLinks.isNullOrEmpty())) {

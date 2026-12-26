@@ -6,6 +6,7 @@ import dev.mmauro.komposer.model.service.service
 import dev.mmauro.komposer.model.volume.volume
 import dev.mmauro.komposer.model.workload.BindMount
 import dev.mmauro.komposer.model.workload.DependsOn.Condition.HEALTHY
+import dev.mmauro.komposer.model.workload.Extends
 import dev.mmauro.komposer.model.workload.VolumeMount
 import dev.mmauro.komposer.model.workload.bindMount
 import dev.mmauro.komposer.model.workload.dependsOn
@@ -72,6 +73,17 @@ class DockerComposeExamplesTest : FunSpec(
                 it.environment shouldBe mapOf("ENV" to "value")
                 it.volumes.shouldNotBeNull().shouldBeSingle().shouldBeInstanceOf<VolumeMount>()
             }
+        }
+
+        // extends merges another service into this one, so it's tested here instead of with arbitrary services,
+        // where the merged fields could clash
+        test("extends") {
+            val compose = dockerCompose {
+                val base = service("base") { imageName = "alpine" }
+                service("app") { extends = Extends(base) }
+            }
+
+            compose.validate()
         }
     },
 )
