@@ -37,4 +37,4 @@ public data class NetworkAttachment(
     internal object ListKeyedSerializer : KeyedListSerializer<NetworkAttachment>(serializer())
 }
 
-public fun Workload.hasNetwork(key: String): Boolean = networks.orEmpty().any { it.key == key }
+public fun ContainerSpec.hasNetwork(key: String): Boolean = networks.orEmpty().any { it.key == key }

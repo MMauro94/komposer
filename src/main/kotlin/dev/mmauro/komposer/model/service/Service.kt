@@ -46,6 +46,7 @@ import dev.mmauro.komposer.model.workload.UsernsMode
 import dev.mmauro.komposer.model.workload.UtsMode
 import dev.mmauro.komposer.model.workload.VolumesFrom
 import dev.mmauro.komposer.model.workload.Workload
+import dev.mmauro.komposer.model.workload.requireValidWorkload
 import dev.mmauro.komposer.serializers.ByteSizeSerializer
 import dev.mmauro.komposer.serializers.DurationSerializer
 import dev.mmauro.komposer.serializers.IpAddressSerializer
@@ -57,9 +58,6 @@ import kotlinx.serialization.Serializable
 import me.saket.bytesize.ByteSize
 import java.nio.file.Path
 import kotlin.time.Duration
-
-private const val MIN_OOM_SCORE_ADJ = -1000
-private const val MAX_OOM_SCORE_ADJ = 1000
 
 @Serializable
 @AutoDsl(KomposerDsl::class)
@@ -79,7 +77,6 @@ public data class Service(
     @Serializable(with = StringKeyValueListSerializer::class)
     override val annotations: Map<String, String>? = null,
     override val blkioConfig: BlkioConfig? = null,
-    override val build: Build? = null,
     override val capAdd: Set<Capability>? = null,
     override val capDrop: Set<Capability>? = null,
     override val cgroup: CgroupMode? = null,
@@ -100,7 +97,6 @@ public data class Service(
     override val cpuset: String? = null,
     override val cpuShares: Long? = null,
     override val credentialSpec: CredentialSpec? = null,
-    override val dependsOn: Map<String, DependsOn>? = null,
     override val deviceCgroupRules: Set<String>? = null,
     override val devices: List<Device>? = null,
     override val dns: Set<
@@ -114,13 +110,10 @@ public data class Service(
     override val envFile: List<EnvFile>? = null,
     @Serializable(with = NullableStringKeyValueListSerializer::class)
     override val environment: Map<String, String?>? = null,
-    override val expose: List<PortExposure>? = null,
-    override val extends: Extends? = null,
     @Serializable(with = HostAddressesKeyValueListSerializer::class)
     override val extraHosts: Map<String, Set<HostAddress>>? = null,
     override val gpus: Gpus? = null,
     override val groupAdd: Set<String>? = null,
-    override val healthcheck: HealthCheck? = null,
     override val hostname: String? = null,
     override val image: ImageReference? = null,
     override val init: Boolean? = null,
@@ -150,9 +143,7 @@ public data class Service(
     override val pid: PidMode? = null,
     override val pidsLimit: Long? = null,
     override val platform: String? = null,
-    override val ports: List<PortBinding>? = null,
     override val privileged: Boolean? = null,
-    override val profiles: Set<String>? = null,
     override val pullPolicy: PullPolicy? = null,
     @Serializable(with = DurationSerializer::class)
     override val pullRefreshAfter: Duration? = null,
@@ -162,7 +153,6 @@ public data class Service(
     override val securityOpt: Set<String>? = null,
     @Serializable(with = ByteSizeSerializer::class)
     override val shmSize: ByteSize? = null,
-    override val stdinOpen: Boolean? = null,
     @Serializable(with = DurationSerializer::class)
     override val stopGracePeriod: Duration? = null,
     override val stopSignal: Signal? = null,
@@ -170,7 +160,6 @@ public data class Service(
     override val sysctls: Map<String, String>? = null,
     @AutoDslSingular("tmpfs")
     override val tmpfs: Set<Tmpfs>? = null,
-    override val tty: Boolean? = null,
     override val ulimits: Ulimits? = null,
     override val umask: FileMode? = null,
     override val useApiSocket: Boolean? = null,
@@ -182,22 +171,23 @@ public data class Service(
     override val volumesFrom: Set<VolumesFrom>? = null,
     @Serializable(with = PathSerializer::class)
     override val workingDir: Path? = null,
+    override val build: Build? = null,
+    override val dependsOn: Map<String, DependsOn>? = null,
+    override val expose: List<PortExposure>? = null,
+    override val extends: Extends? = null,
+    override val healthcheck: HealthCheck? = null,
+    override val ports: List<PortBinding>? = null,
+    override val profiles: Set<String>? = null,
+    override val stdinOpen: Boolean? = null,
+    override val tty: Boolean? = null,
 ) : Keyed, Workload {
 
     init {
+        requireValidWorkload()
         require(extends == null || extends.file != null || extends.service != key) { "a service can't extend itself" }
-        require(networkMode == null || networks.isNullOrEmpty()) { "network_mode and networks must not be both set" }
         val sharesNetwork = networkMode is NetworkMode.Host || networkMode is NetworkMode.Service || networkMode is NetworkMode.Container
         require(!sharesNetwork || (links.isNullOrEmpty() && externalLinks.isNullOrEmpty())) {
             "links need the service to have its own network"
-        }
-        val targets = volumes.orEmpty().map { it.target } + tmpfs.orEmpty().map { it.path }
-        require(targets.size == targets.toSet().size) { "mount targets must be unique" }
-        require(volumesFrom == null || volumesFrom.distinctBy { it.source }.size == volumesFrom.size) {
-            "volumes_from sources must be unique"
-        }
-        require(platform == null || build?.platforms == null || platform in build.platforms) {
-            "build.platforms must include platform"
         }
         require(scale == null || scale >= 0) { "scale must not be negative" }
         requireSame("scale", scale, "deploy.replicas", deploy?.replicas)
@@ -208,9 +198,6 @@ public data class Service(
         requireSame("mem_limit", memLimit, "deploy.resources.limits.memory", limits?.memory)
         requireSame("pids_limit", pidsLimit, "deploy.resources.limits.pids", limits?.pids)
         requireSame("mem_reservation", memReservation, "deploy.resources.reservations.memory", reservations?.memory)
-        require(oomScoreAdj == null || oomScoreAdj in MIN_OOM_SCORE_ADJ..MAX_OOM_SCORE_ADJ) {
-            "oom_score_adj must be in $MIN_OOM_SCORE_ADJ..$MAX_OOM_SCORE_ADJ"
-        }
     }
 
     internal object ListKeyedSerializer : KeyedListSerializer<Service>(serializer())
