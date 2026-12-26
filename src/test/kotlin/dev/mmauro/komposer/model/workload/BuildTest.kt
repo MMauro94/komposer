@@ -1,5 +1,6 @@
 package dev.mmauro.komposer.model.workload
 
+import dev.mmauro.komposer.model.ComposeArbsContext
 import dev.mmauro.komposer.model.dockerComposeEscapedString
 import dev.mmauro.komposer.model.labels
 import dev.mmauro.komposer.model.relativePath
@@ -26,6 +27,7 @@ private const val NAME_PATTERN = "[a-zA-Z][a-zA-Z0-9_-]{0,15}"
 val BUILD_PLATFORMS = listOf("linux/amd64", "linux/arm64", "linux/arm/v7")
 
 @Suppress("LongMethod")
+context(context: ComposeArbsContext)
 fun Arb.Companion.build() = arbitrary {
     val inlineDockerfile = Arb.boolean().bind()
     Build(
@@ -53,6 +55,7 @@ fun Arb.Companion.build() = arbitrary {
         provenance = Arb.element("true", "false", "mode=min", "mode=max").orNull().bind(),
         pull = Arb.boolean().orNull().bind(),
         sbom = Arb.element("true", "false").orNull().bind(),
+        secrets = Arb.serviceSecrets().orNull().bind(),
         shmSize = Arb.long(0L..MAX_SHM_SIZE).map { it.binaryBytes }.orNull().bind(),
         ssh = Arb.ssh().orNull().bind(),
         // tags name a new image, so they can't have a digest

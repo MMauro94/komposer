@@ -1,6 +1,7 @@
 package dev.mmauro.komposer.model
 
 import dev.mmauro.komposer.model.network.networkKey
+import dev.mmauro.komposer.model.secret.secretKey
 import dev.mmauro.komposer.model.service.serviceKey
 import dev.mmauro.komposer.model.volume.volumeKey
 import io.kotest.property.Arb
@@ -11,6 +12,7 @@ data class ComposeArbsContext(
     val serviceKeys: List<String>,
     val volumeKeys: List<String>,
     val networkKeys: List<String>,
+    val secretKeys: List<String>,
 ) {
 
     fun servicesBefore(key: String): List<String> {
@@ -23,5 +25,6 @@ fun Arb.Companion.composeArbsContext() = arbitrary {
         serviceKeys = Arb.set(Arb.serviceKey(), range = 0..10).bind().toList(),
         volumeKeys = Arb.set(Arb.volumeKey(), range = 0..10).bind().toList(),
         networkKeys = Arb.set(Arb.networkKey(), range = 0..10).bind().toList(),
+        secretKeys = Arb.set(Arb.secretKey(), range = 0..5).bind().toList(),
     )
 }

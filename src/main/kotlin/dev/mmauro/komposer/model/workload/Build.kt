@@ -37,6 +37,7 @@ public data class Build(
     val provenance: String? = null,
     val pull: Boolean? = null,
     val sbom: String? = null,
+    val secrets: List<ServiceSecret>? = null,
     @Serializable(with = ByteSizeSerializer::class)
     val shmSize: ByteSize? = null,
     @Serializable(with = NullableStringKeyValueListSerializer::class)

@@ -2,6 +2,7 @@ package dev.mmauro.komposer.model
 
 import dev.mmauro.komposer.DockerCompose
 import dev.mmauro.komposer.model.network.networks
+import dev.mmauro.komposer.model.secret.secrets
 import dev.mmauro.komposer.model.service.services
 import dev.mmauro.komposer.model.volume.volumes
 import dev.mmauro.komposer.validate
@@ -37,6 +38,8 @@ private fun Arb.Companion.dockerCompose() = arbitrary {
             volumes = if (context.volumeKeys.isEmpty()) Arb.volumes().orNull().bind() else Arb.volumes().bind(),
             // Services may reference these networks, so they can only be omitted when there are none
             networks = if (context.networkKeys.isEmpty()) Arb.networks().orNull().bind() else Arb.networks().bind(),
+            // Services may reference these secrets, so they can only be omitted when there are none
+            secrets = if (context.secretKeys.isEmpty()) Arb.secrets().orNull().bind() else Arb.secrets().bind(),
         )
     }
 }

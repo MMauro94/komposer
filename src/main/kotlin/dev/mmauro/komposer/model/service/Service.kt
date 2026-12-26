@@ -34,6 +34,7 @@ import dev.mmauro.komposer.model.workload.PidMode
 import dev.mmauro.komposer.model.workload.PortBinding
 import dev.mmauro.komposer.model.workload.PortExposure
 import dev.mmauro.komposer.model.workload.PullPolicy
+import dev.mmauro.komposer.model.workload.ServiceSecret
 import dev.mmauro.komposer.model.workload.Signal
 import dev.mmauro.komposer.model.workload.Tmpfs
 import dev.mmauro.komposer.model.workload.Ulimits
@@ -151,6 +152,7 @@ public data class Service(
     override val pullRefreshAfter: Duration? = null,
     override val readOnly: Boolean? = null,
     override val runtime: String? = null,
+    override val secrets: List<ServiceSecret>? = null,
     override val securityOpt: Set<String>? = null,
     @Serializable(with = ByteSizeSerializer::class)
     override val shmSize: ByteSize? = null,

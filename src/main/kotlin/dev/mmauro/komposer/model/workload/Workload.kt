@@ -69,6 +69,7 @@ public interface Workload {
     public val pullRefreshAfter: Duration?
     public val readOnly: Boolean?
     public val runtime: String?
+    public val secrets: List<ServiceSecret>?
     public val securityOpt: Set<String>?
     public val shmSize: ByteSize?
     public val stdinOpen: Boolean?
