@@ -9,6 +9,7 @@ import dev.mmauro.komposer.model.service.service
 import dev.mmauro.komposer.model.volume.Volume
 import dev.mmauro.komposer.serializers.ByteSizeSerializer
 import dev.mmauro.komposer.serializers.PathSerializer
+import dev.mmauro.komposer.serializers.StringKeyValueListSerializer
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.UseSerializers
@@ -107,6 +108,8 @@ public data class VolumeMount(
     @Serializable
     @AutoDsl(KomposerDsl::class)
     public data class VolumeOptions(
+        @Serializable(with = StringKeyValueListSerializer::class)
+        val labels: Map<String, String>? = null,
         val nocopy: Boolean? = null,
         val subpath: Path? = null,
     )

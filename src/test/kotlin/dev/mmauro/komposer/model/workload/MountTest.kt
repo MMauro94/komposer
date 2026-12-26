@@ -2,6 +2,7 @@ package dev.mmauro.komposer.model.workload
 
 import dev.mmauro.komposer.model.ComposeArbsContext
 import dev.mmauro.komposer.model.absolutePath
+import dev.mmauro.komposer.model.labels
 import dev.mmauro.komposer.model.relativePath
 import io.kotest.property.Arb
 import io.kotest.property.arbitrary.arbitrary
@@ -58,6 +59,7 @@ private fun Arb.Companion.volumeMount(volumeKeys: List<String>) = arbitrary {
         readOnly = Arb.boolean().orNull().bind(),
         options = arbitrary {
             VolumeMount.VolumeOptions(
+                labels = Arb.labels().orNull().bind(),
                 nocopy = Arb.boolean().orNull().bind(),
                 subpath = Arb.relativePath().orNull().bind(),
             )
