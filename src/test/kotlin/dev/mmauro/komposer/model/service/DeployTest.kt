@@ -1,11 +1,10 @@
 package dev.mmauro.komposer.model.service
 
 import dev.mmauro.komposer.model.labels
+import dev.mmauro.komposer.model.workload.deviceCount
 import io.kotest.property.Arb
 import io.kotest.property.arbitrary.arbitrary
 import io.kotest.property.arbitrary.boolean
-import io.kotest.property.arbitrary.choice
-import io.kotest.property.arbitrary.constant
 import io.kotest.property.arbitrary.element
 import io.kotest.property.arbitrary.enum
 import io.kotest.property.arbitrary.filter
@@ -77,10 +76,7 @@ private fun Arb.Companion.deviceReservation() = arbitrary {
     Deploy.Resources.DeviceReservation(
         capabilities = Arb.set(Arb.element("gpu", "compute", "utility", "video"), 1..3).bind(),
         count = if (byCount) {
-            Arb.choice(
-                Arb.constant(Deploy.Resources.DeviceReservation.Count.All),
-                Arb.int(0..4).map { Deploy.Resources.DeviceReservation.Count.Exactly(it) },
-            ).orNull().bind()
+            Arb.deviceCount().orNull().bind()
         } else {
             null
         },

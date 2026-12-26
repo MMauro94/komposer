@@ -2,15 +2,12 @@ package dev.mmauro.komposer.model.service
 
 import com.faendir.kotlin.autodsl.AutoDsl
 import dev.mmauro.komposer.KomposerDsl
+import dev.mmauro.komposer.model.workload.DeviceCount
 import dev.mmauro.komposer.serializers.ByteSizeSerializer
 import dev.mmauro.komposer.serializers.DurationSerializer
-import dev.mmauro.komposer.serializers.KSerializerUnsupportedDeserialization
 import dev.mmauro.komposer.serializers.StringKeyValueListSerializer
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
-import kotlinx.serialization.descriptors.PrimitiveKind
-import kotlinx.serialization.descriptors.PrimitiveSerialDescriptor
-import kotlinx.serialization.encoding.Encoder
 import me.saket.bytesize.ByteSize
 import kotlin.time.Duration
 
@@ -115,7 +112,7 @@ public data class Deploy(
         @AutoDsl(KomposerDsl::class)
         public data class DeviceReservation(
             val capabilities: Set<String>,
-            val count: Count? = null,
+            val count: DeviceCount? = null,
             val deviceIds: Set<String>? = null,
             val driver: String? = null,
             val options: Map<String, String>? = null,
@@ -123,28 +120,6 @@ public data class Deploy(
             init {
                 require(capabilities.isNotEmpty()) { "capabilities must not be empty" }
                 require(count == null || deviceIds == null) { "count and device_ids must not be both set" }
-            }
-
-            @Serializable(with = CountSerializer::class)
-            public sealed interface Count {
-                public data object All : Count
-
-                public data class Exactly(val value: Int) : Count {
-                    init {
-                        require(value >= 0) { "count must not be negative" }
-                    }
-                }
-            }
-
-            internal object CountSerializer : KSerializerUnsupportedDeserialization<Count> {
-                override val descriptor = PrimitiveSerialDescriptor("DeviceCount", PrimitiveKind.STRING)
-
-                override fun serialize(encoder: Encoder, value: Count) {
-                    when (value) {
-                        Count.All -> encoder.encodeString("all")
-                        is Count.Exactly -> encoder.encodeInt(value.value)
-                    }
-                }
             }
         }
 
