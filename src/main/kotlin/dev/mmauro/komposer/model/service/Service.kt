@@ -70,6 +70,7 @@ public data class Service(
     val externalLinks: Set<ExternalLink>? = null,
     val links: Set<Link>? = null,
     val postStart: List<ServiceHook>? = null,
+    val preStart: List<PreStartHook>? = null,
     val preStop: List<ServiceHook>? = null,
     val provider: Provider? = null,
     val restart: RestartPolicy? = null,

@@ -41,4 +41,4 @@ private fun Arb.Companion.networkAttachment(key: String) = arbitrary {
     )
 }
 
-private fun Arb.Companion.macAddress() = Arb.pattern("([0-9a-f]{2}:){5}[0-9a-f]{2}")
+fun Arb.Companion.macAddress() = Arb.pattern("([0-9a-f]{2}:){5}[0-9a-f]{2}")
