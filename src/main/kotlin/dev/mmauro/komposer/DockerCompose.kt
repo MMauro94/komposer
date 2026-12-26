@@ -3,6 +3,7 @@ package dev.mmauro.komposer
 import com.faendir.kotlin.autodsl.AutoDsl
 import dev.mmauro.komposer.model.Keyed
 import dev.mmauro.komposer.model.config.Config
+import dev.mmauro.komposer.model.model.Model
 import dev.mmauro.komposer.model.network.Network
 import dev.mmauro.komposer.model.secret.Secret
 import dev.mmauro.komposer.model.service.Service
@@ -26,6 +27,8 @@ public data class DockerCompose(
     val services: List<Service>,
     @Serializable(with = Config.ListKeyedSerializer::class)
     val configs: List<Config>? = null,
+    @Serializable(with = Model.ListKeyedSerializer::class)
+    val models: List<Model>? = null,
     val name: String? = null,
     @Serializable(with = Network.ListKeyedSerializer::class)
     val networks: List<Network>? = null,
@@ -38,6 +41,7 @@ public data class DockerCompose(
     init {
         requireNoDuplicates("services", services)
         requireNoDuplicates("configs", configs)
+        requireNoDuplicates("models", models)
         requireNoDuplicates("volumes", volumes)
         requireNoDuplicates("networks", networks)
         requireNoDuplicates("secrets", secrets)

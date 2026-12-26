@@ -34,6 +34,7 @@ import dev.mmauro.komposer.model.workload.portBinding
 import dev.mmauro.komposer.model.workload.portExposure
 import dev.mmauro.komposer.model.workload.pullPolicy
 import dev.mmauro.komposer.model.workload.serviceConfigs
+import dev.mmauro.komposer.model.workload.serviceModels
 import dev.mmauro.komposer.model.workload.serviceSecrets
 import dev.mmauro.komposer.model.workload.signal
 import dev.mmauro.komposer.model.workload.tmpfs
@@ -172,6 +173,7 @@ private fun Arb.Companion.withProcessFields(service: Service) = arbitrary {
         logging = Arb.logging().orNull().bind(),
         macAddress = Arb.pattern("([0-9a-f]{2}:){5}[0-9a-f]{2}").orNull().bind(),
         configs = Arb.serviceConfigs().orNull().bind(),
+        models = Arb.serviceModels().orNull().bind(),
         secrets = Arb.serviceSecrets().orNull().bind(),
         gpus = Arb.gpus().orNull().bind(),
     )

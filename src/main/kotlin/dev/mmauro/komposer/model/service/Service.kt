@@ -35,6 +35,7 @@ import dev.mmauro.komposer.model.workload.PortBinding
 import dev.mmauro.komposer.model.workload.PortExposure
 import dev.mmauro.komposer.model.workload.PullPolicy
 import dev.mmauro.komposer.model.workload.ServiceConfig
+import dev.mmauro.komposer.model.workload.ServiceModel
 import dev.mmauro.komposer.model.workload.ServiceSecret
 import dev.mmauro.komposer.model.workload.Signal
 import dev.mmauro.komposer.model.workload.Tmpfs
@@ -138,6 +139,7 @@ public data class Service(
     @Serializable(with = ByteSizeSerializer::class)
     override val memswapLimit: ByteSize? = null,
     override val memSwappiness: Percent? = null,
+    override val models: Map<String, ServiceModel>? = null,
     override val networkMode: NetworkMode? = null,
     @Serializable(with = NetworkAttachment.ListKeyedSerializer::class)
     override val networks: List<NetworkAttachment>? = null,

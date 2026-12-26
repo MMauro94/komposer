@@ -56,6 +56,7 @@ public interface Workload {
     public val memReservation: ByteSize?
     public val memswapLimit: ByteSize?
     public val memSwappiness: Percent?
+    public val models: Map<String, ServiceModel>?
     public val networkMode: NetworkMode?
     public val networks: List<NetworkAttachment>?
     public val oomKillDisable: Boolean?
