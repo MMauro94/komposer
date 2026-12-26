@@ -41,6 +41,7 @@ private fun Arb.Companion.bindMount() = arbitrary {
         source = Arb.absolutePath().bind(),
         target = Arb.absolutePath().bind(),
         readOnly = readOnly,
+        consistency = Arb.enum<Mount.Consistency>().orNull().bind(),
         options = arbitrary {
             BindMount.BindOptions(
                 propagation = Arb.enum<BindMount.PropagationMode>().orNull().bind(),
@@ -57,6 +58,7 @@ private fun Arb.Companion.volumeMount(volumeKeys: List<String>) = arbitrary {
         volumeName = Arb.element(volumeKeys).bind(),
         target = Arb.absolutePath().bind(),
         readOnly = Arb.boolean().orNull().bind(),
+        consistency = Arb.enum<Mount.Consistency>().orNull().bind(),
         options = arbitrary {
             VolumeMount.VolumeOptions(
                 labels = Arb.labels().orNull().bind(),
@@ -71,6 +73,7 @@ private fun Arb.Companion.tmpfsMount() = arbitrary {
     TmpfsMount(
         target = Arb.absolutePath().bind(),
         readOnly = Arb.boolean().orNull().bind(),
+        consistency = Arb.enum<Mount.Consistency>().orNull().bind(),
         options = arbitrary {
             TmpfsMount.TmpfsOptions(
                 size = Arb.long(0L..MAX_TMPFS_SIZE).map { it.binaryBytes }.orNull().bind(),

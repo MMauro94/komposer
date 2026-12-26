@@ -19,7 +19,23 @@ import java.nio.file.Path
 @Serializable
 public sealed interface Mount {
     public val target: Path
+    public val consistency: Consistency?
     public val readOnly: Boolean?
+
+    @Serializable
+    public enum class Consistency {
+        @SerialName("default")
+        DEFAULT,
+
+        @SerialName("consistent")
+        CONSISTENT,
+
+        @SerialName("cached")
+        CACHED,
+
+        @SerialName("delegated")
+        DELEGATED,
+    }
 }
 
 @Serializable
@@ -30,6 +46,7 @@ public data class BindMount(
     override val target: Path,
     @SerialName("bind")
     val options: BindOptions? = null,
+    override val consistency: Mount.Consistency? = null,
     override val readOnly: Boolean? = null,
 ) : Mount {
 
@@ -102,6 +119,7 @@ public data class VolumeMount(
     override val target: Path,
     @SerialName("volume")
     val options: VolumeOptions? = null,
+    override val consistency: Mount.Consistency? = null,
     override val readOnly: Boolean? = null,
 ) : Mount {
 
@@ -122,6 +140,7 @@ public data class TmpfsMount(
     override val target: Path,
     @SerialName("tmpfs")
     val options: TmpfsOptions? = null,
+    override val consistency: Mount.Consistency? = null,
     override val readOnly: Boolean? = null,
 ) : Mount {
 
