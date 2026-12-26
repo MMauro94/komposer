@@ -2,6 +2,7 @@ package dev.mmauro.komposer.model
 
 import dev.mmauro.komposer.DockerCompose
 import dev.mmauro.komposer.model.config.configs
+import dev.mmauro.komposer.model.job.jobs
 import dev.mmauro.komposer.model.model.models
 import dev.mmauro.komposer.model.network.networks
 import dev.mmauro.komposer.model.secret.secrets
@@ -38,6 +39,7 @@ private fun Arb.Companion.dockerCompose() = arbitrary {
             configs = if (context.configKeys.isEmpty()) Arb.configs().orNull().bind() else Arb.configs().bind(),
             // Services may reference these models, so they can only be omitted when there are none
             models = if (context.modelKeys.isEmpty()) Arb.models().orNull().bind() else Arb.models().bind(),
+            jobs = Arb.jobs().orNull().bind(),
             name = Arb.dockerProjectName().bind(),
             services = Arb.services().bind(),
             // Services may reference these volumes, so they can only be omitted when there are none
