@@ -16,6 +16,7 @@ import dev.mmauro.komposer.model.workload.Device
 import dev.mmauro.komposer.model.workload.EnvFile
 import dev.mmauro.komposer.model.workload.ExternalLink
 import dev.mmauro.komposer.model.workload.FileMode
+import dev.mmauro.komposer.model.workload.Gpus
 import dev.mmauro.komposer.model.workload.HealthCheck
 import dev.mmauro.komposer.model.workload.HostAddress
 import dev.mmauro.komposer.model.workload.HostAddressesKeyValueListSerializer
@@ -107,6 +108,7 @@ public data class Service(
     override val expose: List<PortExposure>? = null,
     @Serializable(with = HostAddressesKeyValueListSerializer::class)
     override val extraHosts: Map<String, Set<HostAddress>>? = null,
+    override val gpus: Gpus? = null,
     override val groupAdd: Set<String>? = null,
     override val healthcheck: HealthCheck? = null,
     override val hostname: String? = null,

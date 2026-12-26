@@ -19,6 +19,7 @@ import dev.mmauro.komposer.model.workload.device
 import dev.mmauro.komposer.model.workload.externalLinks
 import dev.mmauro.komposer.model.workload.extraHosts
 import dev.mmauro.komposer.model.workload.fileMode
+import dev.mmauro.komposer.model.workload.gpus
 import dev.mmauro.komposer.model.workload.healthCheck
 import dev.mmauro.komposer.model.workload.imageReference
 import dev.mmauro.komposer.model.workload.ipcMode
@@ -176,6 +177,7 @@ private fun Arb.Companion.service(key: String) = arbitrary {
             Arb.element("no-new-privileges:true", "seccomp:unconfined", "apparmor:unconfined", "label:disable"),
             0..3,
         ).orNull().bind(),
+        gpus = Arb.gpus().orNull().bind(),
         groupAdd = Arb.set(Arb.element("mail", "video", "audio", "100", "1000"), 0..3).orNull().bind(),
         deviceCgroupRules = Arb.set(Arb.element("c 1:3 mr", "a 7:* rmw", "b 8:0 r"), 0..3).orNull().bind(),
         links = Arb.links(context.servicesBefore(key)).orNull(forceNull = !canLink).bind(),
