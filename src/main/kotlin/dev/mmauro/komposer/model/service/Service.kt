@@ -11,6 +11,7 @@ import dev.mmauro.komposer.model.workload.BlkioConfig
 import dev.mmauro.komposer.model.workload.Build
 import dev.mmauro.komposer.model.workload.Capability
 import dev.mmauro.komposer.model.workload.CgroupMode
+import dev.mmauro.komposer.model.workload.CredentialSpec
 import dev.mmauro.komposer.model.workload.DependsOn
 import dev.mmauro.komposer.model.workload.Device
 import dev.mmauro.komposer.model.workload.EnvFile
@@ -98,6 +99,7 @@ public data class Service(
     override val cpus: Double? = null,
     override val cpuset: String? = null,
     override val cpuShares: Long? = null,
+    override val credentialSpec: CredentialSpec? = null,
     override val dependsOn: Map<String, DependsOn>? = null,
     override val deviceCgroupRules: Set<String>? = null,
     override val devices: List<Device>? = null,

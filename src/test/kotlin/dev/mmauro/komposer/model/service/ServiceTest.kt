@@ -14,6 +14,7 @@ import dev.mmauro.komposer.model.workload.UsernsMode
 import dev.mmauro.komposer.model.workload.UtsMode
 import dev.mmauro.komposer.model.workload.blkioConfig
 import dev.mmauro.komposer.model.workload.build
+import dev.mmauro.komposer.model.workload.credentialSpec
 import dev.mmauro.komposer.model.workload.dependsOnMap
 import dev.mmauro.komposer.model.workload.device
 import dev.mmauro.komposer.model.workload.externalLinks
@@ -173,6 +174,7 @@ private fun Arb.Companion.withProcessFields(service: Service) = arbitrary {
         logging = Arb.logging().orNull().bind(),
         macAddress = Arb.pattern("([0-9a-f]{2}:){5}[0-9a-f]{2}").orNull().bind(),
         configs = Arb.serviceConfigs().orNull().bind(),
+        credentialSpec = Arb.credentialSpec().orNull().bind(),
         models = Arb.serviceModels().orNull().bind(),
         secrets = Arb.serviceSecrets().orNull().bind(),
         gpus = Arb.gpus().orNull().bind(),

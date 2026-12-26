@@ -27,6 +27,7 @@ public interface Workload {
     public val cpus: Double?
     public val cpuset: String?
     public val cpuShares: Long?
+    public val credentialSpec: CredentialSpec?
     public val dependsOn: Map<String, DependsOn>?
     public val deviceCgroupRules: Set<String>?
     public val devices: List<Device>?
