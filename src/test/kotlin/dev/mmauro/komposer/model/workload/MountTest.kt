@@ -14,7 +14,9 @@ import io.kotest.property.arbitrary.list
 import io.kotest.property.arbitrary.long
 import io.kotest.property.arbitrary.map
 import io.kotest.property.arbitrary.orNull
+import io.kotest.property.arbitrary.pattern
 import me.saket.bytesize.binaryBytes
+import kotlin.io.path.Path
 
 private const val MAX_TMPFS_SIZE = 1L shl 30
 
@@ -22,9 +24,9 @@ private const val MAX_TMPFS_SIZE = 1L shl 30
 context(context: ComposeArbsContext)
 fun Arb.Companion.mounts(): Arb<List<Mount>> {
     val mount = if (context.volumeKeys.isEmpty()) {
-        Arb.choice(Arb.bindMount(), Arb.imageMount(), Arb.tmpfsMount())
+        Arb.choice(Arb.bindMount(), Arb.imageMount(), Arb.npipeMount(), Arb.tmpfsMount())
     } else {
-        Arb.choice(Arb.bindMount(), Arb.volumeMount(context.volumeKeys), Arb.imageMount(), Arb.tmpfsMount())
+        Arb.choice(Arb.bindMount(), Arb.volumeMount(context.volumeKeys), Arb.imageMount(), Arb.npipeMount(), Arb.tmpfsMount())
     }
     return Arb.list(mount, 0..5).map { mounts -> mounts.distinctBy { it.target } }
 }
@@ -82,6 +84,17 @@ private fun Arb.Companion.imageMount() = arbitrary {
         }.orNull().bind(),
     )
 }
+
+private fun Arb.Companion.npipeMount() = arbitrary {
+    NpipeMount(
+        source = Arb.pipePath().bind(),
+        target = Arb.pipePath().bind(),
+        readOnly = Arb.boolean().orNull().bind(),
+        consistency = Arb.enum<Mount.Consistency>().orNull().bind(),
+    )
+}
+
+private fun Arb.Companion.pipePath() = Arb.pattern("[a-z][a-z0-9_]{0,15}").map { Path("""\\.\pipe\$it""") }
 
 private fun Arb.Companion.tmpfsMount() = arbitrary {
     TmpfsMount(
