@@ -1,5 +1,8 @@
 package dev.mmauro.komposer.model.workload
 
+import kotlinx.serialization.Serializable
+
+@Serializable
 @JvmInline
 public value class Port(public val value: UShort) : Comparable<Port> {
 

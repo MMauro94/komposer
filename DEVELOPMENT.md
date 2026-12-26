@@ -17,6 +17,7 @@ Interfaces (e.g. `Workload`) list non-null properties first, then the rest, each
 
 ### Exceptions
 
-- Classes that are serialized as a single Compose string (e.g. `CdiDevice`, `PortBinding`, `DeviceBinding`, `ImageReference`) keep the
-  order of the parts in that string (e.g. `vendor/class=name`).
+- Classes that have a Compose string form (e.g. `CdiDevice`, `PortBinding`, `DeviceBinding`, `ImageReference`) keep the order of the
+  parts in that string (e.g. `vendor/class=name`). This holds even when the class is serialized in another form (e.g. `PortBinding`,
+  written in the long syntax). Fields that don't appear in the string come after, sorted alphabetically.
 - Classes without `@AutoDsl`, meant to be constructed directly (e.g. `PortRange`, `Ulimits.Limit`, `User`), keep their natural order.
