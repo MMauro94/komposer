@@ -6,6 +6,7 @@ import dev.mmauro.komposer.model.service.service
 import dev.mmauro.komposer.model.volume.volume
 import dev.mmauro.komposer.model.workload.BindMount
 import dev.mmauro.komposer.model.workload.DependsOn.Condition.HEALTHY
+import dev.mmauro.komposer.model.workload.EnvFile
 import dev.mmauro.komposer.model.workload.Extends
 import dev.mmauro.komposer.model.workload.VolumeMount
 import dev.mmauro.komposer.model.workload.bindMount
@@ -82,6 +83,22 @@ class DockerComposeExamplesTest : FunSpec(
             val compose = dockerCompose {
                 val base = service("base") { imageName = "alpine" }
                 service("app") { extends = Extends(base) }
+            }
+
+            compose.validate()
+        }
+
+        // env files must exist, so they are tested here instead of with arbitrary services
+        test("env_file format") {
+            val env = tempfile().toPath()
+            val compose = dockerCompose {
+                service("app") {
+                    imageName = "alpine"
+                    envFile {
+                        path = env
+                        format = EnvFile.Format.RAW
+                    }
+                }
             }
 
             compose.validate()
