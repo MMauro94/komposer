@@ -2,6 +2,7 @@ package dev.mmauro.komposer
 
 import com.faendir.kotlin.autodsl.AutoDsl
 import dev.mmauro.komposer.model.Keyed
+import dev.mmauro.komposer.model.config.Config
 import dev.mmauro.komposer.model.network.Network
 import dev.mmauro.komposer.model.secret.Secret
 import dev.mmauro.komposer.model.service.Service
@@ -23,6 +24,8 @@ private val JSON = Json {
 public data class DockerCompose(
     @Serializable(with = Service.ListKeyedSerializer::class)
     val services: List<Service>,
+    @Serializable(with = Config.ListKeyedSerializer::class)
+    val configs: List<Config>? = null,
     val name: String? = null,
     @Serializable(with = Network.ListKeyedSerializer::class)
     val networks: List<Network>? = null,
@@ -34,6 +37,7 @@ public data class DockerCompose(
 
     init {
         requireNoDuplicates("services", services)
+        requireNoDuplicates("configs", configs)
         requireNoDuplicates("volumes", volumes)
         requireNoDuplicates("networks", networks)
         requireNoDuplicates("secrets", secrets)

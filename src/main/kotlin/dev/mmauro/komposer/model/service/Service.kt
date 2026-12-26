@@ -34,6 +34,7 @@ import dev.mmauro.komposer.model.workload.PidMode
 import dev.mmauro.komposer.model.workload.PortBinding
 import dev.mmauro.komposer.model.workload.PortExposure
 import dev.mmauro.komposer.model.workload.PullPolicy
+import dev.mmauro.komposer.model.workload.ServiceConfig
 import dev.mmauro.komposer.model.workload.ServiceSecret
 import dev.mmauro.komposer.model.workload.Signal
 import dev.mmauro.komposer.model.workload.Tmpfs
@@ -82,6 +83,7 @@ public data class Service(
     override val cgroup: CgroupMode? = null,
     override val cgroupParent: String? = null,
     override val command: List<String>? = null,
+    override val configs: List<ServiceConfig>? = null,
     override val cpuCount: Long? = null,
     override val cpuPercent: Percent? = null,
     @Serializable(with = MicrosecondsSerializer::class)

@@ -17,6 +17,7 @@ public interface Workload {
     public val cgroup: CgroupMode?
     public val cgroupParent: String?
     public val command: List<String>?
+    public val configs: List<ServiceConfig>?
     public val cpuCount: Long?
     public val cpuPercent: Percent?
     public val cpuPeriod: Duration?
