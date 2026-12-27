@@ -40,12 +40,6 @@ jobs:
         run: ./gradlew detektAll --scan
 
   test:
-    strategy:
-      matrix:
-        config: [
-          { target: "JVM", os: "ubuntu-latest", tasks: "jvmTest" },
-          { target: "JS (Node)", os: "ubuntu-latest", tasks: "jsNodeTest" },
-        ]
     runs-on: ubuntu-latest
     name: Run unit tests
     needs: [abi, ktlint, detekt]
