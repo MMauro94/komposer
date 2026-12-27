@@ -1,0 +1,74 @@
+name: Build and test
+
+on:
+  pull_request:
+    branches: [ "main" ]
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  abi:
+    name: "Check ABI"
+    runs-on: ubuntu-latest
+    steps:
+      - name: Setup project
+        uses: $/.github/actions/setup
+
+      - name: Binary Compatibility Validation
+        run: ./gradlew checkKotlinAbi --scan
+
+  ktlint:
+    name: "Check Ktlint"
+    runs-on: ubuntu-latest
+    steps:
+      - name: Setup project
+        uses: $/.github/actions/setup
+
+      - name: Run Ktlint
+        run: ./gradlew ktlintCheck --scan
+
+  detekt:
+    name: "Check Detekt"
+    runs-on: ubuntu-latest
+    steps:
+      - name: Setup project
+        uses: $/.github/actions/setup
+
+      - name: Run Detekt
+        run: ./gradlew detektAll --scan
+
+  test:
+    strategy:
+      matrix:
+        config: [
+          { target: "JVM", os: "ubuntu-latest", tasks: "jvmTest" },
+          { target: "JS (Node)", os: "ubuntu-latest", tasks: "jsNodeTest" },
+        ]
+    runs-on: ubuntu-latest
+    name: Run unit tests
+    needs: [abi, ktlint, detekt]
+    steps:
+      - name: Setup project
+        uses: $/.github/actions/setup
+
+      - name: Run unit tests
+        run: ./gradlew test --scan
+
+      - name: Upload HTML test report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: kotest-html-report
+          path: build/reports/tests/test/
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Test Report
+        uses: dorny/test-reporter@v3
+        if: always()
+        with:
+          name: Kotest Results
+          path: '**/build/test-results/test/*.xml'
+          reporter: java-junit
