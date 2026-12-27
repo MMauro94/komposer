@@ -49,7 +49,6 @@ dependencies {
     implementation(libs.kotlinx.serialization.json)
 
     // Other Kotlinx libs
-    implementation(libs.kotlinx.datetime)
     dokkaHtmlPlugin(libs.dokka.versioning)
 
     // AutoDSL
