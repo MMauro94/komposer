@@ -15,18 +15,15 @@ import dev.mmauro.komposer.model.workload.envFile
 import dev.mmauro.komposer.model.workload.environment
 import dev.mmauro.komposer.model.workload.imageName
 import dev.mmauro.komposer.model.workload.mount
-import dev.mmauro.komposer.model.workload.volumeMount
 import dev.mmauro.komposer.validate
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.engine.spec.tempfile
-import io.kotest.matchers.collections.shouldBeEmpty
 import io.kotest.matchers.collections.shouldBeSingle
 import io.kotest.matchers.collections.shouldHaveSize
 import io.kotest.matchers.nulls.shouldNotBeNull
 import io.kotest.matchers.should
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.types.shouldBeInstanceOf
-import java.nio.file.Path
 import kotlin.io.path.Path
 import kotlin.io.path.writeText
 

@@ -82,7 +82,7 @@ public data class Ulimits(
     }
 
     /** Writes a [Limit] as `{soft, hard}` in the unit given by [toLong], with `-1` for unlimited. */
-    internal abstract class LimitSerializer<T : Comparable<T>>(
+    internal open class LimitSerializer<T : Comparable<T>>(
         serialName: String,
         private val toLong: (T) -> Long,
     ) : KSerializerUnsupportedDeserialization<Limit<T>> {

@@ -144,7 +144,6 @@ private class ComposeSpecChecker(private val root: JsonSchema) {
     private fun SerialDescriptor.fields(): Map<String, Field> = when (kind) {
         PolymorphicKind.SEALED -> getElementDescriptor(1).elementDescriptors
             .fold(mapOf("type" to Field(getElementDescriptor(0), deprecated = false))) { result, subclass -> result + subclass.fields() }
-
         else -> (0 until elementsCount).associate { index ->
             val name = JsonNamingStrategy.SnakeCase.serialNameForJson(this, index, getElementName(index))
             val deprecated = getElementAnnotations(index).any { it is DeprecatedInSpec }
@@ -155,9 +154,12 @@ private class ComposeSpecChecker(private val root: JsonSchema) {
     /** The forms [this] can take: one for each choice of `oneOf`/`anyOf`. The `false` schema takes none. */
     private fun Schema.forms(): List<Form> {
         if (this == Schema.False) return emptyList()
+
         val parts = parts()
-        val choices = parts.firstNotNullOfOrNull { it.oneOf ?: it.anyOf } ?: return listOf(Form(parts))
-        return choices.flatMap { choice -> choice.forms().map { Form(parts + it.parts) } }
+        return parts
+            .firstNotNullOfOrNull { it.oneOf ?: it.anyOf }
+            ?.flatMap { choice -> choice.forms().map { Form(parts + it.parts) } }
+            ?: listOf(Form(parts))
     }
 
     /** [this], with the definition named by its `$ref` before it and its `allOf` schemas after it, recursively. */
@@ -166,7 +168,6 @@ private class ComposeSpecChecker(private val root: JsonSchema) {
             val definition = ref?.let { rootDefinitions.getValue(it.substringAfterLast('/')).parts() }.orEmpty()
             definition + this + allOf.orEmpty().flatMap { it.parts() }
         }
-
         else -> emptyList()
     }
 }

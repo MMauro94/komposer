@@ -7,7 +7,6 @@ import dev.mmauro.komposer.DockerComposeBuilder
 import dev.mmauro.komposer.KomposerDsl
 import dev.mmauro.komposer.model.Keyed
 import dev.mmauro.komposer.model.KeyedListSerializer
-import dev.mmauro.komposer.model.service.Service
 import dev.mmauro.komposer.serializers.IpAddressSerializer
 import dev.mmauro.komposer.serializers.IpNetworkSerializer
 import dev.mmauro.komposer.serializers.StringKeyValueListSerializer

@@ -63,7 +63,6 @@ import io.kotest.property.arbitrary.boolean
 import io.kotest.property.arbitrary.domain
 import io.kotest.property.arbitrary.enum
 import io.kotest.property.arbitrary.flatMap
-import io.kotest.property.arbitrary.map
 import io.kotest.property.arbitrary.orNull
 
 /** Built in parts, since a single `arbitrary` block with every field is too large for the JVM. */

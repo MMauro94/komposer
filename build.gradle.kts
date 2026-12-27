@@ -1,4 +1,6 @@
+import dev.detekt.gradle.Detekt
 import org.jetbrains.kotlin.gradle.dsl.abi.ExperimentalAbiValidation
+import kotlin.io.path.Path
 import kotlin.io.path.div
 
 plugins {
@@ -107,4 +109,25 @@ mavenPublishing {
             developerConnection = "scm:git:ssh://github.com:MMauro94/komposer.git"
         }
     }
+}
+
+tasks.withType<Detekt> {
+    exclude {
+        // Exclude auto generated files
+        it.file.toPath().contains(Path("build"))
+    }
+}
+
+tasks.register("detektAll") {
+    group = "verification"
+    description = "Runs full Detekt analysis across all source sets"
+
+    dependsOn(
+        tasks.matching {
+            it is Detekt &&
+                it.name != "detekt" && // avoid main "detekt" task, as it runs without type resolution
+                !it.name.endsWith("SourceSet") && // SourceSet tasks run without type resolution
+                it.name != name // must not be this task, avoid dependency on itself
+        },
+    )
 }

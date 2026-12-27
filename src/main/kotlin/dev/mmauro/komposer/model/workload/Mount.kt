@@ -5,7 +5,6 @@ package dev.mmauro.komposer.model.workload
 import com.faendir.kotlin.autodsl.AutoDsl
 import dev.mmauro.komposer.KomposerDsl
 import dev.mmauro.komposer.model.service.ServiceBuilder
-import dev.mmauro.komposer.model.service.service
 import dev.mmauro.komposer.model.volume.Volume
 import dev.mmauro.komposer.serializers.ByteSizeSerializer
 import dev.mmauro.komposer.serializers.PathSerializer

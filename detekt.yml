@@ -1,8 +1,7 @@
-complexity:
-  LongParameterList:
+coroutines:
+  InjectDispatcher:
     excludes:
-      - '**/*Test/**'
-    ignoreDefaultParameters: true
+      - '**/src/test/**'
 naming:
   NoNameShadowing:
     active: false

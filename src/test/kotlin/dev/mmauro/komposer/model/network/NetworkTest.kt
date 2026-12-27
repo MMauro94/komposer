@@ -4,7 +4,6 @@ import at.asitplus.cidre.IpNetwork
 import dev.mmauro.komposer.driverOpts
 import dev.mmauro.komposer.model.ComposeArbsContext
 import dev.mmauro.komposer.model.labels
-import dev.mmauro.komposer.model.volume.volume
 import dev.mmauro.komposer.pluginName
 import io.kotest.property.Arb
 import io.kotest.property.arbitrary.arbitrary
