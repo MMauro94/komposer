@@ -1,3 +1,4 @@
+import org.jetbrains.kotlin.gradle.dsl.abi.ExperimentalAbiValidation
 import kotlin.io.path.div
 
 plugins {
@@ -31,6 +32,8 @@ kotlin {
     compilerOptions {
         allWarningsAsErrors = true
     }
+    @OptIn(ExperimentalAbiValidation::class)
+    abiValidation()
     explicitApi()
 }
 
