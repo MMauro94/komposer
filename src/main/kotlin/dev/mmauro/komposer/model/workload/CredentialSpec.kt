@@ -2,9 +2,10 @@ package dev.mmauro.komposer.model.workload
 
 import dev.mmauro.komposer.serializers.KSerializerUnsupportedDeserialization
 import kotlinx.serialization.Serializable
-import kotlinx.serialization.builtins.MapSerializer
-import kotlinx.serialization.builtins.serializer
+import kotlinx.serialization.descriptors.buildClassSerialDescriptor
+import kotlinx.serialization.descriptors.element
 import kotlinx.serialization.encoding.Encoder
+import kotlinx.serialization.encoding.encodeStructure
 import java.nio.file.Path
 import kotlin.io.path.invariantSeparatorsPathString
 import dev.mmauro.komposer.model.config.Config as ComposeConfig
@@ -21,16 +22,22 @@ public sealed interface CredentialSpec {
     public data class Registry(val name: String) : CredentialSpec
 }
 
+/** Writes the one key that is set, like `{config: name}`. */
 internal object CredentialSpecSerializer : KSerializerUnsupportedDeserialization<CredentialSpec> {
-    private val mapSerializer = MapSerializer(String.serializer(), String.serializer())
-    override val descriptor = mapSerializer.descriptor
+    override val descriptor = buildClassSerialDescriptor("CredentialSpec") {
+        element<String>("config", isOptional = true)
+        element<String>("file", isOptional = true)
+        element<String>("registry", isOptional = true)
+    }
 
     override fun serialize(encoder: Encoder, value: CredentialSpec) {
-        val entry = when (value) {
-            is CredentialSpec.Config -> "config" to value.name
-            is CredentialSpec.File -> "file" to value.path.invariantSeparatorsPathString
-            is CredentialSpec.Registry -> "registry" to value.name
+        val (index, string) = when (value) {
+            is CredentialSpec.Config -> 0 to value.name
+            is CredentialSpec.File -> 1 to value.path.invariantSeparatorsPathString
+            is CredentialSpec.Registry -> 2 to value.name
         }
-        encoder.encodeSerializableValue(mapSerializer, mapOf(entry))
+        encoder.encodeStructure(descriptor) {
+            encodeStringElement(descriptor, index, string)
+        }
     }
 }
