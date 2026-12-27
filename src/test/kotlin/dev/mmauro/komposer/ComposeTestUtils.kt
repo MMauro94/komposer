@@ -1,5 +1,6 @@
 package dev.mmauro.komposer
 
+import dev.mmauro.komposer.model.DockerCompose
 import io.kotest.assertions.withClue
 import io.kotest.core.TestConfiguration
 import io.kotest.engine.spec.tempfile

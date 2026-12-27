@@ -1,8 +1,8 @@
-package dev.mmauro.komposer
+package dev.mmauro.komposer.model
 
 import com.faendir.kotlin.autodsl.AutoDsl
 import com.faendir.kotlin.autodsl.AutoDslSingular
-import dev.mmauro.komposer.model.Keyed
+import dev.mmauro.komposer.KomposerDsl
 import dev.mmauro.komposer.model.config.Config
 import dev.mmauro.komposer.model.include.Include
 import dev.mmauro.komposer.model.job.Job

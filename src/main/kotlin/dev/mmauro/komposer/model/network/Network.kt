@@ -3,8 +3,8 @@ package dev.mmauro.komposer.model.network
 import at.asitplus.cidre.IpAddress
 import at.asitplus.cidre.IpNetwork
 import com.faendir.kotlin.autodsl.AutoDsl
-import dev.mmauro.komposer.DockerComposeBuilder
 import dev.mmauro.komposer.KomposerDsl
+import dev.mmauro.komposer.model.DockerComposeBuilder
 import dev.mmauro.komposer.model.Keyed
 import dev.mmauro.komposer.model.KeyedListSerializer
 import dev.mmauro.komposer.serializers.IpAddressSerializer
