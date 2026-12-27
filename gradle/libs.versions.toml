@@ -2,6 +2,7 @@
 autodsl = "3.3.0"
 bytesize = "2.4.0"
 cidre = "0.4.0"
+compose-spec = "2.17.0"
 detekt = "2.0.0-alpha.7"
 dokka = "2.3.1"
 gitver = "0.3.0"
@@ -13,6 +14,7 @@ kotest = "6.2.7"
 ksp = "2.3.16"
 ktlint-plugin = "15.0.0"
 mavenPublish = "0.37.0"
+xemantic-json-schema = "0.3.0"
 
 [libraries]
 autodsl-annotations = { module = "com.faendir.kotlin.autodsl:annotations", version.ref = "autodsl" }
@@ -27,6 +29,7 @@ kotest-runner-junit6 = { module = "io.kotest:kotest-runner-junit6", version.ref 
 kotlinx-datetime = { module = "org.jetbrains.kotlinx:kotlinx-datetime", version.ref = "kotlinx-datetime" }
 kotlinx-serialization-core = { module = "org.jetbrains.kotlinx:kotlinx-serialization-core", version.ref = "kotlinx-serialization" }
 kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinx-serialization" }
+xemantic-json-schema = { module = "com.xemantic.json:xemantic-json-schema-core", version.ref = "xemantic-json-schema" }
 
 [plugins]
 detekt = { id = "dev.detekt", version.ref = "detekt" }

@@ -5,6 +5,7 @@ plugins {
     alias(libs.plugins.kotlin.jvm)
     alias(libs.plugins.ksp)
     alias(libs.plugins.kotlinx.serialization)
+    id("komposer.compose-spec")
 
     // Code quality
     alias(libs.plugins.detekt)
@@ -57,6 +58,7 @@ dependencies {
     testImplementation(libs.kotest.framework)
     testImplementation(libs.kotest.property)
     testImplementation(libs.kotest.runner.junit6)
+    testImplementation(libs.xemantic.json.schema)
 }
 
 detekt {
