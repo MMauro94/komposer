@@ -2,8 +2,9 @@
 autodsl = "3.3.0"
 bytesize = "2.4.0"
 cidre = "0.4.0"
-compose-spec = "2.17.0"
 detekt = "2.0.0-alpha.7"
+# the Docker Compose version used by the tests, and whose Compose spec the tests check
+docker-compose = "5.8.1"
 dokka = "2.3.1"
 gitver = "0.3.0"
 gitver-dokka-versioning = "0.1.0"

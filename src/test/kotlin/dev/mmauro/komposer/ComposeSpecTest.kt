@@ -28,7 +28,7 @@ private val SKIPPED = mapOf(
     "jobs.*.healthcheck.disable" to "same as test = NONE",
 )
 
-/** Checks that the model can write every property of the Compose spec version in `libs.versions.toml`. */
+/** Checks that the model can write every property of the Compose spec used by the Docker Compose version in `libs.versions.toml`. */
 class ComposeSpecTest : FunSpec(
     {
         val problems by lazy {
