@@ -47,6 +47,15 @@ jobs:
       - name: Setup project
         uses: $/.github/actions/setup
 
+      - name: Install Docker Compose
+        run: |
+          version=$(sed -n 's/^docker-compose = "\(.*\)"$/\1/p' gradle/libs.versions.toml)
+          mkdir -p ~/.docker/cli-plugins
+          curl -fsSL -o ~/.docker/cli-plugins/docker-compose \
+            "https://github.com/docker/compose/releases/download/v$version/docker-compose-linux-x86_64"
+          chmod +x ~/.docker/cli-plugins/docker-compose
+          docker compose version
+
       - name: Run unit tests
         run: ./gradlew test --scan
 
