@@ -1,8 +1,8 @@
 package dev.mmauro.komposer.model.model
 
 import com.faendir.kotlin.autodsl.AutoDsl
-import dev.mmauro.komposer.DockerComposeBuilder
 import dev.mmauro.komposer.KomposerDsl
+import dev.mmauro.komposer.model.DockerComposeBuilder
 import dev.mmauro.komposer.model.Keyed
 import dev.mmauro.komposer.model.KeyedListSerializer
 import kotlinx.serialization.Serializable

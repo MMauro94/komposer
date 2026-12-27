@@ -1,5 +1,8 @@
-public final class dev/mmauro/komposer/DockerCompose {
-	public static final field Companion Ldev/mmauro/komposer/DockerCompose$Companion;
+public abstract interface annotation class dev/mmauro/komposer/KomposerDsl : java/lang/annotation/Annotation {
+}
+
+public final class dev/mmauro/komposer/model/DockerCompose {
+	public static final field Companion Ldev/mmauro/komposer/model/DockerCompose$Companion;
 	public fun <init> (Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/List;)V
 	public synthetic fun <init> (Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1 ()Ljava/util/List;
@@ -11,8 +14,8 @@ public final class dev/mmauro/komposer/DockerCompose {
 	public final fun component7 ()Ljava/util/List;
 	public final fun component8 ()Ljava/util/List;
 	public final fun component9 ()Ljava/util/List;
-	public final fun copy (Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/List;)Ldev/mmauro/komposer/DockerCompose;
-	public static synthetic fun copy$default (Ldev/mmauro/komposer/DockerCompose;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/List;ILjava/lang/Object;)Ldev/mmauro/komposer/DockerCompose;
+	public final fun copy (Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/List;)Ldev/mmauro/komposer/model/DockerCompose;
+	public static synthetic fun copy$default (Ldev/mmauro/komposer/model/DockerCompose;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/List;ILjava/lang/Object;)Ldev/mmauro/komposer/model/DockerCompose;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getConfigs ()Ljava/util/List;
 	public final fun getInclude ()Ljava/util/List;
@@ -29,24 +32,24 @@ public final class dev/mmauro/komposer/DockerCompose {
 	public fun toString ()Ljava/lang/String;
 }
 
-public final synthetic class dev/mmauro/komposer/DockerCompose$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
-	public static final field INSTANCE Ldev/mmauro/komposer/DockerCompose$$serializer;
+public final synthetic class dev/mmauro/komposer/model/DockerCompose$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Ldev/mmauro/komposer/model/DockerCompose$$serializer;
 	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
-	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ldev/mmauro/komposer/DockerCompose;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ldev/mmauro/komposer/model/DockerCompose;
 	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
 	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
-	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Ldev/mmauro/komposer/DockerCompose;)V
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Ldev/mmauro/komposer/model/DockerCompose;)V
 	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
 	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
 }
 
-public final class dev/mmauro/komposer/DockerCompose$Companion {
+public final class dev/mmauro/komposer/model/DockerCompose$Companion {
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
-public final class dev/mmauro/komposer/DockerComposeBuilder {
+public final class dev/mmauro/komposer/model/DockerComposeBuilder {
 	public fun <init> ()V
-	public final fun build ()Ldev/mmauro/komposer/DockerCompose;
+	public final fun build ()Ldev/mmauro/komposer/model/DockerCompose;
 	public final fun config (Lkotlin/jvm/functions/Function1;)Ldev/mmauro/komposer/model/config/Config;
 	public final fun getConfigs ()Ljava/util/List;
 	public final fun getInclude ()Ljava/util/List;
@@ -73,30 +76,27 @@ public final class dev/mmauro/komposer/DockerComposeBuilder {
 	public final fun setServices (Ljava/util/List;)V
 	public final fun setVolumes (Ljava/util/List;)V
 	public final fun volume (Lkotlin/jvm/functions/Function1;)Ldev/mmauro/komposer/model/volume/Volume;
-	public final fun withConfigs (Ljava/util/List;)Ldev/mmauro/komposer/DockerComposeBuilder;
-	public final fun withConfigs ([Ldev/mmauro/komposer/model/config/Config;)Ldev/mmauro/komposer/DockerComposeBuilder;
-	public final fun withInclude (Ljava/util/List;)Ldev/mmauro/komposer/DockerComposeBuilder;
-	public final fun withInclude ([Ldev/mmauro/komposer/model/include/Include;)Ldev/mmauro/komposer/DockerComposeBuilder;
-	public final fun withJobs (Ljava/util/List;)Ldev/mmauro/komposer/DockerComposeBuilder;
-	public final fun withJobs ([Ldev/mmauro/komposer/model/job/Job;)Ldev/mmauro/komposer/DockerComposeBuilder;
-	public final fun withModels (Ljava/util/List;)Ldev/mmauro/komposer/DockerComposeBuilder;
-	public final fun withModels ([Ldev/mmauro/komposer/model/model/Model;)Ldev/mmauro/komposer/DockerComposeBuilder;
-	public final fun withName (Ljava/lang/String;)Ldev/mmauro/komposer/DockerComposeBuilder;
-	public final fun withNetworks (Ljava/util/List;)Ldev/mmauro/komposer/DockerComposeBuilder;
-	public final fun withNetworks ([Ldev/mmauro/komposer/model/network/Network;)Ldev/mmauro/komposer/DockerComposeBuilder;
-	public final fun withSecrets (Ljava/util/List;)Ldev/mmauro/komposer/DockerComposeBuilder;
-	public final fun withSecrets ([Ldev/mmauro/komposer/model/secret/Secret;)Ldev/mmauro/komposer/DockerComposeBuilder;
-	public final fun withServices (Ljava/util/List;)Ldev/mmauro/komposer/DockerComposeBuilder;
-	public final fun withServices ([Ldev/mmauro/komposer/model/service/Service;)Ldev/mmauro/komposer/DockerComposeBuilder;
-	public final fun withVolumes (Ljava/util/List;)Ldev/mmauro/komposer/DockerComposeBuilder;
-	public final fun withVolumes ([Ldev/mmauro/komposer/model/volume/Volume;)Ldev/mmauro/komposer/DockerComposeBuilder;
+	public final fun withConfigs (Ljava/util/List;)Ldev/mmauro/komposer/model/DockerComposeBuilder;
+	public final fun withConfigs ([Ldev/mmauro/komposer/model/config/Config;)Ldev/mmauro/komposer/model/DockerComposeBuilder;
+	public final fun withInclude (Ljava/util/List;)Ldev/mmauro/komposer/model/DockerComposeBuilder;
+	public final fun withInclude ([Ldev/mmauro/komposer/model/include/Include;)Ldev/mmauro/komposer/model/DockerComposeBuilder;
+	public final fun withJobs (Ljava/util/List;)Ldev/mmauro/komposer/model/DockerComposeBuilder;
+	public final fun withJobs ([Ldev/mmauro/komposer/model/job/Job;)Ldev/mmauro/komposer/model/DockerComposeBuilder;
+	public final fun withModels (Ljava/util/List;)Ldev/mmauro/komposer/model/DockerComposeBuilder;
+	public final fun withModels ([Ldev/mmauro/komposer/model/model/Model;)Ldev/mmauro/komposer/model/DockerComposeBuilder;
+	public final fun withName (Ljava/lang/String;)Ldev/mmauro/komposer/model/DockerComposeBuilder;
+	public final fun withNetworks (Ljava/util/List;)Ldev/mmauro/komposer/model/DockerComposeBuilder;
+	public final fun withNetworks ([Ldev/mmauro/komposer/model/network/Network;)Ldev/mmauro/komposer/model/DockerComposeBuilder;
+	public final fun withSecrets (Ljava/util/List;)Ldev/mmauro/komposer/model/DockerComposeBuilder;
+	public final fun withSecrets ([Ldev/mmauro/komposer/model/secret/Secret;)Ldev/mmauro/komposer/model/DockerComposeBuilder;
+	public final fun withServices (Ljava/util/List;)Ldev/mmauro/komposer/model/DockerComposeBuilder;
+	public final fun withServices ([Ldev/mmauro/komposer/model/service/Service;)Ldev/mmauro/komposer/model/DockerComposeBuilder;
+	public final fun withVolumes (Ljava/util/List;)Ldev/mmauro/komposer/model/DockerComposeBuilder;
+	public final fun withVolumes ([Ldev/mmauro/komposer/model/volume/Volume;)Ldev/mmauro/komposer/model/DockerComposeBuilder;
 }
 
-public final class dev/mmauro/komposer/DockerComposeDslKt {
-	public static final fun dockerCompose (Lkotlin/jvm/functions/Function1;)Ldev/mmauro/komposer/DockerCompose;
-}
-
-public abstract interface annotation class dev/mmauro/komposer/KomposerDsl : java/lang/annotation/Annotation {
+public final class dev/mmauro/komposer/model/DockerComposeDslKt {
+	public static final fun dockerCompose (Lkotlin/jvm/functions/Function1;)Ldev/mmauro/komposer/model/DockerCompose;
 }
 
 public abstract interface class dev/mmauro/komposer/model/Keyed {
@@ -179,7 +179,7 @@ public final class dev/mmauro/komposer/model/config/ConfigDslKt {
 }
 
 public final class dev/mmauro/komposer/model/config/ConfigKt {
-	public static final fun config (Ldev/mmauro/komposer/DockerComposeBuilder;Ljava/lang/String;Lkotlin/jvm/functions/Function1;)Ldev/mmauro/komposer/model/config/Config;
+	public static final fun config (Ldev/mmauro/komposer/model/DockerComposeBuilder;Ljava/lang/String;Lkotlin/jvm/functions/Function1;)Ldev/mmauro/komposer/model/config/Config;
 }
 
 public final class dev/mmauro/komposer/model/include/Include {
@@ -728,7 +728,7 @@ public final class dev/mmauro/komposer/model/job/JobDslKt {
 }
 
 public final class dev/mmauro/komposer/model/job/JobKt {
-	public static final fun job (Ldev/mmauro/komposer/DockerComposeBuilder;Ljava/lang/String;Lkotlin/jvm/functions/Function1;)Ldev/mmauro/komposer/model/job/Job;
+	public static final fun job (Ldev/mmauro/komposer/model/DockerComposeBuilder;Ljava/lang/String;Lkotlin/jvm/functions/Function1;)Ldev/mmauro/komposer/model/job/Job;
 }
 
 public final class dev/mmauro/komposer/model/job/Schedule {
@@ -922,7 +922,7 @@ public final class dev/mmauro/komposer/model/model/ModelDslKt {
 }
 
 public final class dev/mmauro/komposer/model/model/ModelKt {
-	public static final fun model (Ldev/mmauro/komposer/DockerComposeBuilder;Ljava/lang/String;Lkotlin/jvm/functions/Function1;)Ldev/mmauro/komposer/model/model/Model;
+	public static final fun model (Ldev/mmauro/komposer/model/DockerComposeBuilder;Ljava/lang/String;Lkotlin/jvm/functions/Function1;)Ldev/mmauro/komposer/model/model/Model;
 }
 
 public abstract interface class dev/mmauro/komposer/model/network/IpamDriver {
@@ -1213,7 +1213,7 @@ public final class dev/mmauro/komposer/model/network/NetworkIpamDslKt {
 }
 
 public final class dev/mmauro/komposer/model/network/NetworkKt {
-	public static final fun network (Ldev/mmauro/komposer/DockerComposeBuilder;Ljava/lang/String;Lkotlin/jvm/functions/Function1;)Ldev/mmauro/komposer/model/network/Network;
+	public static final fun network (Ldev/mmauro/komposer/model/DockerComposeBuilder;Ljava/lang/String;Lkotlin/jvm/functions/Function1;)Ldev/mmauro/komposer/model/network/Network;
 }
 
 public final class dev/mmauro/komposer/model/secret/Secret : dev/mmauro/komposer/model/Keyed {
@@ -1297,7 +1297,7 @@ public final class dev/mmauro/komposer/model/secret/SecretDslKt {
 }
 
 public final class dev/mmauro/komposer/model/secret/SecretKt {
-	public static final fun secret (Ldev/mmauro/komposer/DockerComposeBuilder;Ljava/lang/String;Lkotlin/jvm/functions/Function1;)Ldev/mmauro/komposer/model/secret/Secret;
+	public static final fun secret (Ldev/mmauro/komposer/model/DockerComposeBuilder;Ljava/lang/String;Lkotlin/jvm/functions/Function1;)Ldev/mmauro/komposer/model/secret/Secret;
 }
 
 public final class dev/mmauro/komposer/model/service/Deploy {
@@ -3251,7 +3251,7 @@ public final class dev/mmauro/komposer/model/service/ServiceHookDslKt {
 }
 
 public final class dev/mmauro/komposer/model/service/ServiceKt {
-	public static final fun service (Ldev/mmauro/komposer/DockerComposeBuilder;Ljava/lang/String;Lkotlin/jvm/functions/Function1;)Ldev/mmauro/komposer/model/service/Service;
+	public static final fun service (Ldev/mmauro/komposer/model/DockerComposeBuilder;Ljava/lang/String;Lkotlin/jvm/functions/Function1;)Ldev/mmauro/komposer/model/service/Service;
 }
 
 public final class dev/mmauro/komposer/model/volume/Volume : dev/mmauro/komposer/model/Keyed {
@@ -3346,7 +3346,7 @@ public final class dev/mmauro/komposer/model/volume/VolumeDslKt {
 }
 
 public final class dev/mmauro/komposer/model/volume/VolumeKt {
-	public static final fun volume (Ldev/mmauro/komposer/DockerComposeBuilder;Ljava/lang/String;Lkotlin/jvm/functions/Function1;)Ldev/mmauro/komposer/model/volume/Volume;
+	public static final fun volume (Ldev/mmauro/komposer/model/DockerComposeBuilder;Ljava/lang/String;Lkotlin/jvm/functions/Function1;)Ldev/mmauro/komposer/model/volume/Volume;
 }
 
 public final class dev/mmauro/komposer/model/workload/BindMount : dev/mmauro/komposer/model/workload/Mount {

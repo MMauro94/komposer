@@ -1,6 +1,5 @@
 package dev.mmauro.komposer.model
 
-import dev.mmauro.komposer.DockerCompose
 import dev.mmauro.komposer.model.config.configs
 import dev.mmauro.komposer.model.job.jobs
 import dev.mmauro.komposer.model.model.models

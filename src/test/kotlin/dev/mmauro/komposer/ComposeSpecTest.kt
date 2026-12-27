@@ -5,6 +5,7 @@ package dev.mmauro.komposer
 import com.xemantic.json.schema.JsonSchema
 import com.xemantic.json.schema.JsonType
 import com.xemantic.json.schema.Schema
+import dev.mmauro.komposer.model.DockerCompose
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.shouldBe
 import kotlinx.serialization.ExperimentalSerializationApi

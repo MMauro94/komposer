@@ -3,8 +3,8 @@ package dev.mmauro.komposer.model.job
 import at.asitplus.cidre.IpAddress
 import com.faendir.kotlin.autodsl.AutoDsl
 import com.faendir.kotlin.autodsl.AutoDslSingular
-import dev.mmauro.komposer.DockerComposeBuilder
 import dev.mmauro.komposer.KomposerDsl
+import dev.mmauro.komposer.model.DockerComposeBuilder
 import dev.mmauro.komposer.model.Keyed
 import dev.mmauro.komposer.model.KeyedListSerializer
 import dev.mmauro.komposer.model.workload.BlkioConfig

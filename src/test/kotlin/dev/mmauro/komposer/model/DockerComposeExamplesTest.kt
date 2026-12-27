@@ -1,6 +1,5 @@
 package dev.mmauro.komposer.model
 
-import dev.mmauro.komposer.dockerCompose
 import dev.mmauro.komposer.model.service.RestartPolicy.UnlessStopped
 import dev.mmauro.komposer.model.service.service
 import dev.mmauro.komposer.model.volume.volume
