@@ -45,7 +45,7 @@ ktlint {
 
 dependencies {
     // Serialization
-    implementation(libs.kotlinx.serialization.core)
+    api(libs.kotlinx.serialization.core)
     implementation(libs.kotlinx.serialization.json)
 
     // Other Kotlinx libs
@@ -98,8 +98,8 @@ mavenPublishing {
                 name = "Mauro Molin"
                 email = "molin.mauro@gmail.com"
                 url = "https://github.com/MMauro94"
-                organization = "Mauro94"
-                organizationUrl = "https://github.com/Mauro94"
+                organization = "MMauro94"
+                organizationUrl = "https://github.com/MMauro94"
             }
         }
         scm {
