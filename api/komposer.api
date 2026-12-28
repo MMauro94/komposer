@@ -5433,6 +5433,8 @@ public final class dev/mmauro/komposer/model/workload/Port$Companion {
 
 public final class dev/mmauro/komposer/model/workload/PortBinding {
 	public static final field Companion Ldev/mmauro/komposer/model/workload/PortBinding$Companion;
+	public synthetic fun <init> (Lat/asitplus/cidre/IpAddress;Ldev/mmauro/komposer/model/workload/PortRange;Ldev/mmauro/komposer/model/workload/Port;Ldev/mmauro/komposer/model/workload/NetworkProtocol;Ljava/lang/String;Ldev/mmauro/komposer/model/workload/PortBinding$Mode;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Lat/asitplus/cidre/IpAddress;Ldev/mmauro/komposer/model/workload/PortRange;Ldev/mmauro/komposer/model/workload/Port;Ldev/mmauro/komposer/model/workload/NetworkProtocol;Ljava/lang/String;Ldev/mmauro/komposer/model/workload/PortBinding$Mode;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public synthetic fun <init> (Lat/asitplus/cidre/IpAddress;Ldev/mmauro/komposer/model/workload/PortRange;SLdev/mmauro/komposer/model/workload/NetworkProtocol;Ljava/lang/String;Ldev/mmauro/komposer/model/workload/PortBinding$Mode;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public synthetic fun <init> (Lat/asitplus/cidre/IpAddress;Ldev/mmauro/komposer/model/workload/PortRange;SLdev/mmauro/komposer/model/workload/NetworkProtocol;Ljava/lang/String;Ldev/mmauro/komposer/model/workload/PortBinding$Mode;Ljava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1 ()Lat/asitplus/cidre/IpAddress;
