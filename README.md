@@ -84,6 +84,7 @@ val compose = dockerCompose {
             tag = "18"
         }
         restart = UnlessStopped
+        environment("POSTGRES_PASSWORD", "secret")
 
         bindMount(source = Path("/path/on/host"), target = Path("/path/in/container"))
     }
@@ -96,7 +97,6 @@ val compose = dockerCompose {
             condition = HEALTHY
         }
         envFile(Path("my.env"))
-        environment("POSTGRES_PASSWORD", "secret")
 
         dataVolume.mount {
             target = Path("/data")
