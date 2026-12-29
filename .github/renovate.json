@@ -1,7 +1,9 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "description": "Only updates the Docker Compose version used by the tests. Dependabot handles everything else.",
-  "dependencyDashboard": false,
+  "dependencyDashboard": {
+    "enabled": false
+  },
   "enabledManagers": ["custom.regex"],
   "customManagers": [
     {
